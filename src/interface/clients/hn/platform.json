@@ -1,0 +1,16 @@
+{
+  "key": "hn",
+  "label": "Hacker News",
+  "tool": "hn_api",
+  "auth": "none",
+  "needs": [],
+  "doc": "agent-specs/平台参考/hn.md",
+  "base": "https://hn.algolia.com",
+  "endpointCount": 3,
+  "loss": [
+    "响应体超过 4000 字被截断",
+    "只取首页 20 条，不翻页（要更多用 hitsPerPage 或 page 参数）",
+    "响应头只留白名单，其余丢弃",
+    "Algolia 返回的 points/num_comments 是抓取时刻的快照，不实时"
+  ]
+}

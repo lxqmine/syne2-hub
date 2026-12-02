@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-11-13 反腐从严治党_利率换锚_货币起源（原文/逐字稿）</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 23pt;
+  --track: -0.5pt;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 12pt;
+  --body-lh: 20pt;
+  --title-size: 18pt;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 15pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14pt;
+  line-height: 21pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 10.5pt;
+  line-height: 16pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 12pt;
+  line-height: 20pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+body { background:#fff; margin:0; }
+article.doc { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+article.doc h1 { font-size: 20px; }
+article.doc .meta { color:#666; font-size: 12px; margin-bottom: 16px; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>来源：https://www.bilibili.com/video/BV1LRWd6jE7q</li>
+<li>时长：24:51</li>
+<li>抓取方式：音频下载 + faster-whisper small 转写（无 AI 字幕，充电专属）</li>
+<li>抓取时间：2026-11-25</li>
+<li>处理：仅去空行，未改字；同音字错误保留，见总结里的&quot;我的打靶&quot;</li>
+</ul>
+<p>---</p>
+<p>[00:00] 还有哪个事件值得看呢?[00:02] 从严制党,你看《求是网》在9月6号在《五中全会》召回之前[00:07] 提了一句话,说,管党制党会影响经济社会发展吗?[00:13] 为啥呢?因为原来有一句话叫《腐败是交易的润滑计》[00:18] 你现在这个润滑计有还是没了?[00:20] 没了,从严制党啊,对不对?[00:22] 所以,9月6号的时候《求是网》就发了这篇文章[00:26] 那你想想,老百姓关心的是啥?肯定是经济嘛[00:29] 对不对?所以文章直接将盐管束缚干部手脚[00:34] 影响干事、积极性等说法定性为叫认识偏差[00:39] 就是,管党制党不会影响经济的发展[00:42] 怎么解决套?[00:43] 然后《五中全会》上呢[00:45] 高层又对这个问题做出了直接回应[00:47] 明确,盐对发展的影响是积极的,而不是消极的[00:51] 并抢掉坚持盐的积调[00:54] 啥意思呢?你不要指望[00:56] 咱们八样规律为抓手的反腐[00:58] 将来就让位于经济的发展[01:01] 不会的,要更严[01:03] 后来地方党媒理论媒体曾曾跟进[01:05] 讲山东的大众日报专门围绕这段开展评论[01:09] 重庆料望呢,逐项反驳散战说法[01:11] 说腐败能润滑经济,看到了吗?[01:14] 反腐是正体不敢交往[01:16] 高压反腐,让干部不愿做事[01:19] 你们知道吗?已经出现至少三年了[01:22] 就是多干多错[01:24] 少干少错,不做,不错[01:26] 然后到每年的中央经济会议的时候[01:29] 对于这些现象都会提出批评[01:31] 那你说这事应该怎么看?[01:33] 首先你必得有个认知[01:35] 你知道吗?原来有一句话叫[01:37] 我们的地方政府的官员[01:38] 人人都是经济学家[01:40] 也就意味着中国地方官员[01:42] 对经济有非常特殊的作用[01:43] 比如有招商、引资、协调、融资[01:46] 组织产业等职能直接进入经济[01:49] 某种程度承担着企业家的角色[01:51] 地方经济的活力相当程度上[01:53] 取决于他们愿意是否主动决策承担风险[01:57] 这就是他的重要性[01:58] 那你说,这不是挺好的吗?[02:01] 关键,你知道问题在哪吗?[02:03] 就是问责风险是明确的[02:07] 屡职回报免责边界缺模糊[02:09] 等待与避责就可能成为务实的选择[02:13] 所以现在新的正确的政绩官[02:15] 有原则要求[02:16] 但具体套,投资失败如何定责[02:19] 增长与化债如何取舍[02:21] 发展经济的探索是否会被鼓励[02:22] 容许清晰尺度[02:24] 这些才能真正影响经济的活力[02:26] 所以总来说[02:28] 常态化严管大趋势[02:30] 五中全会[02:31] 我们上次跟大家说了[02:33] 明确绝不允许有铁帽子王丹书铁券[02:36] 我不知道大家将来要不要去当公务员[02:40] 我很早就了解到[02:42] 他们那边其实有一些特别好的做法[02:45] 你比如说,苏州朋友讲过我听的案例[02:48] 他们想要对接一个比如说外贸项目的话[02:52] 他们就自己就把[02:53] 比如你在哪儿谈判[02:55] 他们就把自己相关的人员去安排到那[02:58] 完了以后[02:59] 就是对方国外的常商出现什么样的问题的时候[03:02] 咱们这边的[03:04] 就是负责海关的人员立马就进行对接[03:07] 他讲了这么一个案例[03:08] 然后还讲了什么案例呢[03:10] 你们知道[03:11] 原来有好多的[03:12] 像苏州无锡去跑到上海去发人家抢脚[03:15] 听出过吗[03:16] 因为上海成本高嘛[03:18] 把那些好的产业挖到他们哪儿去[03:21] 挖的时候你就要见面[03:23] 他们当地政府会拉着记文人去[03:25] 所以你说[03:27] 以后到底会形成什么样的一个局面[03:30] 今天我们在言着上次跟大家讲的[03:34] 《五中全会》不是讲那公报吗[03:36] 后来其实还有一句话是[03:38] 就是规范一把手职责权限[03:41] 一把手莫位表态制[03:43] 啥意思[03:43] 就是要强制推行这样的一个表态[03:47] 本质上是指[03:49] 许中央集权不允许地方专权[03:52] 就是目的就是把各级一把手[03:55] 降为党委班子这个总协调员[03:58] 让付出局机委书记组织部长[04:00] 形成相互盯防的合议制[04:02] 防止中下层官员私制调用资源[04:05] 或建立人身的依附[04:06] 什么意思[04:07] 如果说都是一把手说了算的话[04:09] 你觉得他说把所有的资源[04:11] 权力就会独占了[04:13] 对吧[04:13] 那你说这个是从哪儿来的呢[04:15] 应该来说[04:16] 关条体制是有模仿本能的[04:18] 当中央抢掉集中统一领导的时候[04:21] 省市县的国企一把手等等[04:23] 都会认为自己是干嘛呀[04:25] 我就是当地的一把手[04:28] 明白了吗[04:28] 其实这种做法非常不对[04:30] 就是为什么我们要抢掉[04:32] 集中统一领导[04:34] 我问大家能不能理解[04:36] 我个人认为[04:37] 你比如拿我们原来讲过[04:39] 西方式的一人票的民主的时候[04:41] 是不是砸齐砸半的人都能投票[04:43] 那你投票的时候[04:44] 投票越分散[04:45] 改革的决定好做吗[04:48] 肯定不好做嘛[04:49] 所以我们当时说[04:50] 西方的一人一票的民主[04:52] 也是一种有这个弊端的[04:54] 那么我们当下[04:56] 如果是经济转型的话[04:57] 常常是需要[04:58] 叫有举国体制啊[05:00] 集中力量办大事啊[05:01] 以及你知道我们很多问题来追哪吗[05:03] 比如说[05:04] 就是新能源车为什么这么的多[05:07] 光服企业为什么那么的多[05:10] 你们知道吗[05:11] 就是跟购建全国统一大市场[05:13] 连在一起的[05:14] 咱们国家的这个干部体制[05:17] 更像暗幕型[05:19] 什么意思呢[05:20] 省长 省委书记是谁任命的[05:22] 是不是国家层面[05:24] 然后脏下的话[05:25] 市一级的是由谁任命的[05:27] 省管吗[05:28] 一级一级的[05:29] 那你想想[05:29] 你要是一个市的领导[05:31] 你想往上走的话[05:32] 你该怎么办[05:33] GDP违上论[05:34] 所以你要抓经济嘛[05:35] 我说以前在GDP违上论的时候[05:37] 现在考核的标准[05:39] 其实更复杂更多了[05:41] 那大家想想[05:42] 你是不是要跟你旁边的那个市要拼经济[05:45] 他有光服[05:46] 你也得干嘛[05:47] 上光服[05:49] 所以当大家把这些[05:50] 翻离都打开了之后[05:52] 要构建全国统一大市场[05:53] 突然发现你的生产的光服[05:55] 新能源汽车干嘛呀[05:57] 太多 太多 太多 太多了[06:00] 这里也是一种不好的机制[06:02] M型的这个机制[06:04] 这个我们多说一句[06:05] 你知道苏联是啥吗[06:06] 优行 失业布置[06:09] 你能猜到优行 失业布置[06:10] 他们有什么不好的地方吗[06:12] 就是中央从上直接管道下[06:15] 中间这些机器性有还是没有了[06:19] 没有了呀[06:19] 所以就是集权到这了吗[06:21] 而我们是这样的[06:22] 那当大家都在内卷[06:24] 都在把东西生产越来越便宜的时候[06:26] 你觉得我们对外提价[06:28] 根本就没有动力吧[06:29] 所以有的时候是需要来[06:31] 抢掉集中统一领导[06:33] 然后接下来[06:34] 过去几年[06:35] 基层权力完全集中在一把手身上[06:37] 存在经济的基建和躺平两个极端的[06:40] 那就要对正下要[06:42] 这个极端是什么呢[06:43] 第一 要么就是胆大妄为[06:45] 盲目举债搞正义工程[06:46] 因为权力太大了[06:47] 要么就是班子成员[06:49] 把所有责任推给一把手[06:51] 集体躺平看戏[06:52] 这对经济是非常不好的[06:55] 所以结果就是腐败和政治隐患的表现[06:57] 一把手大权独揽[06:58] 带坏整个班子或者行政独立王国[07:01] 所以未来政治改革的方向[07:02] 就是推动基层去一把手权威化[07:05] 强化委员会合议和封攻负责制[07:08] 目的就是在于风险贡单责任捆绑[07:11] 但是我们还是那句话[07:12] 如果要是只有确定它的风险的话[07:16] 怎么办[07:16] 反而目前想是划定班子的[07:19] 职责重大决策综绅负责制[07:21] 班子集体意识规则[07:23] 迫使地方领导班子共同调研[07:25] 共同投票共同负责把负责和基层干部的基性[07:30] 调动起来[07:31] 其实大家怎么[07:32] 如果是你看到[07:34] 所谓的一把手职责权限那么的大[07:38] 然后大家都不表态的话[07:40] 你觉得对经济来说[07:41] 是不是就缺乏活力吗[07:42] 现在干嘛[07:43] 把它推到了集体的这种决策[07:45] 就是所谓的民主集中制[07:48] 这有点像什么[07:49] 就是顶层极大强化集中[07:52] 确保核心的绝对领行权与战略决定力[07:55] 在刺激与基层极大强化民主[07:58] 用下层的合议制来拱位顶层的集中制[08:01] 并提供中下层的流动性[08:03] 大家给了这么一个[08:04] 就是其实为了让中国老抢掉中庸[08:08] 你做什么怎么做[08:10] 怎么才能又保护自己[08:11] 又拉动经济[08:12] 其实挺难的[08:13] 现在的核心是什么[08:14] 就是一把手[08:16] 要么就是为了自己的利益[08:17] 对吧[08:17] 他去干很多的事[08:18] 贪腐这些[08:19] 然后下面的人[08:20] 他的班子里头人就躺平[08:22] 就把这个事就推给他[08:24] 或者他们也不会形成合力去干一件事[08:27] 那原来会怎么解决这些问题[08:30] 你能不能想一个办法[08:31] 比如说我就是通过AI[08:33] 因为AI是平权的知识[08:35] 也平权的信息[08:37] 我能不能把这个东西的决策[08:38] 作为更加科学和规范的[08:41] 因为我们在通过大数据反腐[08:43] 是不是可行[08:44] 然后还有件事情[08:46] 就是利率[08:47] 我不知道大家有没有关心这话题[08:48] 就是最近的政策利率从7天逆回购[08:51] 1.4%切换成隔夜逆回购1.25%[08:55] 讲过这事吧[08:56] 我们的利率已经在切实下降了[08:59] 就是换毛[09:00] 原来是7天逆回购[09:01] 现在要隔夜逆回购[09:03] 隔夜就是一天[09:04] 7天就是7天[09:05] 然后换毛当天就是1月2号的时候[09:07] 咱们的10年期的国债税率[09:11] 就降到了1.6左右了[09:12] 所以就意味着[09:14] 这次换毛的其实就变相脏细[09:17] 接下来的话[09:18] 我们的无风险利率下行是长期趋势[09:22] 所以大家最近如果看投资什么的话[09:25] 基本上是很难[09:26] 为什么我们的下行是长期趋势[09:29] 就是因为企业居民借钱一元弱[09:31] 这跟什么有关系[09:32] 你去看最近的CPI也不太好[09:34] 还是0.7[09:36] 就是资金共大于求[09:38] 还有老龄化加深的话[09:40] 储蓄的多[09:41] 消费变少[09:42] 所以首先会经历过利率往下走[09:46] 咱们现在利率还是正的[09:47] 以后利率会降成负的[09:49] 什么时候呢[09:49] 2032年[09:51] 因为2032年[09:52] 咱们5个人当中有1个人超过65岁[09:56] 这就是日本欧洲这些国家的经验[09:58] 就只要是5个人当中有1个人超过65岁[10:01] 这国家会正式进入富率时代[10:03] 所以接下来[10:04] 央行换贸后利率调供从按周变成按天[10:08] 你觉得哪个调整会更加顺畅呢[10:10] 当然是按天嘛[10:11] 对吧[10:12] 时间接国家收益率是全社会的利率水位[10:15] 银行存款大额存单[10:16] 理财收益都会跟着讲[10:18] 所以一年期的定期存款在1%[10:20] 大额定单存款破2%[10:22] 还会谈底[10:23] 就是利率往下走是必然的了[10:25] 你说那怎么办呢[10:26] 在这种情况下[10:28] 这有点像现在的[10:29] 只要有一种说法叫[10:31] 你们去查[10:32] 就叫流动性偏好陷阱[10:34] 然后接下来我们还讲上次的课[10:37] 还记得讲的什么CPI[10:39] CPI代表的就是[10:40] 你把它的[10:41] 比如说跟上个月的[10:44] 或者去年9月份的[10:46] 今年9月跟去年9月比[10:47] 这不是同比吗[10:49] 然后你可以算出一个通货膨胀率[10:50] 咱们的CPI就是怎么来算的[10:52] 我记得今年10月[10:54] 咱们的CPI同比增速是0.7%[10:58] 反正也不算特别高[10:59] PPI也在往下走[11:01] 反正现在两个差别还是比较大的[11:03] 那么从这个通账力的用途方面的话[11:06] 实际利率等于名率减通账率[11:09] 然后这个事情跟什么有关系[11:11] 跟黄金关系[11:13] 或者说还有一个实际利率[11:15] 如果是[11:16] 大家算一算[11:16] 现在的实际利率是多少[11:18] 你要按照0.7的[11:20] 刚刚的CPI利率的话[11:22] 那不就0.3吗[11:23] 你知道有一段时间[11:24] 我们的实际利率是负的[11:28] 实际利率是负的[11:30] 诺问大家[11:30] 实际利率为负的话[11:32] 这说明什么[11:32] 越存钱越干嘛[11:34] 越存钱越赔钱[11:36] 然后越贷款干嘛[11:38] 越挣钱[11:39] 所以解决债务压力[11:42] 可能有一个办法[11:43] 真的就是让通账起来[11:45] 因为通账花债[11:47] 居然是一个办法[11:48] 还有什么可以花债呢[11:50] 打仗也可以花债嘛[11:52] 对不对[11:53] 你们有没有印象[11:54] 给大家讲过拖欠账款的问题[11:56] 就是你本来[11:58] 这个就是商业银行[11:59] 更喜欢把钱借给一个[12:01] 使用更好的[12:02] 哪怕利率不要高的[12:04] 然后通过这个[12:05] 央企国企把这个平台[12:06] 才把钱借给别人[12:08] 他可以这么干[12:08] 他中间倒一手的话[12:09] 肯定是有成本的嘛[12:11] 所以相当于到了民企的时候[12:12] 借钱成本就高了[12:14] 这肯定是对于他们来说[12:15] 是不公的嘛[12:16] 然后就会大量拖欠账款[12:18] 因为你要知道[12:19] 央企国企把钱[12:20] 一点点拨给你的话[12:21] 它是需要很长时间的[12:23] 这是实际利率[12:25] 然后跟什么有关系[12:27] 它跟黄金会有关系[12:29] 一般而言[12:30] 美国实际利率[12:31] 只要走高的时候[12:32] 黄金的价格就会走低[12:34] 那大家知道[12:35] 就是你看美国实际利率的时候[12:38] 其实这儿指的实际利率[12:39] 是指的两年期的国债收益率[12:42] 就是相对短期的[12:44] 清楚了吧[12:44] 相对短期的[12:45] 而要跟长期的经营区分[12:48] 这是一个规律[12:50] 然后接下来[12:51] 我们跟大家[12:52] 因为有通货膨胀[12:53] 所以讲的话题[12:54] 就是跟货币有关系[12:56] 请问货币跟钱一样吗[12:58] 一个人有钱[12:59] 是有货币的意思吗[13:01] 有欠账[13:02] 对[13:03] 尤其是在通账高起的时候[13:04] 他越借钱[13:05] 他越干嘛[13:06] 越happy嘛[13:07] 对不对[13:07] 所以货币跟钱不是一样[13:09] 然后[13:10] 货币是可以直接用来交换的存量资产[13:15] 什么叫存量[13:17] 大家有做过那道题吧[13:18] 这个水池子里头[13:19] 一边放水[13:20] 一边再漏水[13:21] 记得吗[13:22] 那池子里面水就是存量[13:25] 然后一个流进来[13:26] 一个流出去的就是什么[13:27] 流量[13:28] 你说这人在干嘛[13:29] 在换水[13:30] 存量流量[13:31] 那我问大家GDP是什么[13:32] 流量还是存量[13:33] 流量[13:34] 今天双十一年不下订单吗[13:36] 你下订单就是流量[13:37] 对不对[13:39] 所以货币是资产存量[13:41] 它具有流动性[13:43] 所谓的流动性[13:43] 就是你可以买来买去[13:45] 可以用来用去[13:46] 然后还分为食物货币和法定货币[13:49] 那么为什么需要货币[13:50] 一般我们说交换活动需要媒介[13:53] 还有储蓄[13:54] 储蓄的叫价值储藏[13:57] 什么意思[13:57] 你发了钱[13:58] 然后你只要一分钱不花[13:59] 搁在哪[14:00] 他就要价值储藏[14:01] 当然还有技甲单位[14:02] 弄问大家一个问题[14:03] 如果要是美元充当国际货币的话[14:08] 美元是需要在海外吧[14:10] 弄问大家[14:11] 如果在海外货币越来越多的话[14:12] 它会有什么问题[14:15] 就是它又要充当[14:16] 技甲单位交换活动需要媒介[14:19] 大家用美元去交易[14:20] 那它有什么样的劣势[14:23] 就是坏处是什么[14:25] 如果美元越来越多的话[14:27] 大家还会相信它的购买力吗[14:30] 这叫什么[14:30] 这叫特理分贝论[14:33] 你去查一下这个词[14:35] 特理分贝论[14:36] 你就拼一书进去[14:37] 它又杠上你了[14:38] 因为美元是国际性的货币[14:40] 所以它要在全球流动[14:43] 而它流动如果太多的话[14:45] 就会存在它的信用下降的问题[14:48] 就叫特理分贝论[14:49] 这个事情有多重要[14:51] 川普这次中续选举[14:53] 其实我觉得跟他经济学[14:55] 学的不太经有关系[14:57] 他想对内美元降息[15:00] 来促进美国经济的发展[15:02] 而一旦美联储降息的话[15:04] 那资金会干嘛[15:06] 可能混完外易[15:08] 如果有更加挣钱的通道[15:09] 他一定会去[15:10] 那么这就会导致别的国家手艺[15:13] 可是他同时又通过加征关税[15:15] 和搞中东的事情[15:17] 想让美元强势[15:19] 你想是不是理道理[15:20] 你搞贸易战[15:21] 你获得我的美元的难度[15:22] 干嘛[15:23] 变高了[15:24] 对吧[15:25] 你中东的时候运不出来[15:26] 获得美元的难度干嘛[15:28] 也增高了吗[15:29] 所以美元就是一个[15:31] 国际通行的货币[15:32] 它不是美国的内政[15:33] 也是世界行的货币[15:35] 世界的问题[15:36] 所以大家可以查一下[15:37] 特理分贝论[15:39] 那你想一下[15:40] 为什么这些年大家依然拿美元[15:43] 哪怕现在在所有国家央行的储备当中[15:46] 50%以上是美元[15:48] 那为什么特理分贝论没有发生的[15:51] 前些年[15:51] 为什么这个没有发生的[15:53] 因为美国还能卖点啥[15:55] 真空科技和金融产品[15:56] 对吧[15:57] 后来你会发现[15:58] 就是08年次贷贝基市转折点[16:01] 美国在玩金融的这个路径上干嘛[16:04] 越走越快[16:05] 对[16:05] 所以才有了[16:07] 在2022年3月16号美国储夹息[16:10] 夹息的大概10个月之后[16:12] 继续夹息[16:14] 但是黄金开始干嘛[16:15] 开始上涨了[16:17] 就是大家开始担心[16:18] 你的美元到底干嘛[16:20] 稳不稳定[16:21] 所以就是这么一个道理[16:22] 那么我们要了解[16:24] 就是特理分贝论[16:25] 大家去查查这个概念[16:26] 货币怎么起源呢[16:28] 三面二神[16:29] 有学过他的教科书吗[16:30] 我上代也学的就是他的教科书[16:32] 你看他说了一句话[16:33] 他说这个叫[16:34] 货币是来源于金属论[16:37] 是货币取代了以物以物[16:39] 因为物交换呢[16:40] 相比自己自足的经济是巨大进步[16:43] 因为在自己自足经济当中[16:45] 每个人都需要掌握所有[16:47] 需求品的生产技术[16:48] 但无法精通任何一项技能[16:50] 但物交换的不变性[16:52] 也是显而易见的[16:52] 如果我们按照假说[16:54] 和逻辑的方法构建[16:56] 责物交换[16:57] 便然会被商品货币所替代[17:00] 你们在高中学过政治学吧[17:03] 那里头有没有提到[17:05] 什么都充当过货币[17:07] 烟草皮革橄榄油酒[17:09] 奴隶或妻子[17:11] 巨石地标和烟地这些[17:14] 都充当过货币[17:15] 那么最后呢[17:15] 大家觉得有意义[17:16] 太麻烦了[17:17] 在纸币时代[17:18] 就出现了银行货币[17:19] 或者是银行支票[17:21] 商品货币被纸币替代[17:22] 然后纸币时代出现了银行货币[17:24] 就叫银行支票[17:25] 你有签发过支票吗[17:28] 没有吧[17:29] 其实为什么有这种说法[17:30] 是因为[17:31] 在美国的[17:32] 如果你去BOA[17:34] 美国银行去开一账户的话[17:36] 它有一个叫check account[17:38] 针对的就是咱们的活期账户[17:40] 还有一个叫savement account[17:42] 针对的就是我们的储蓄[17:43] 就是定期存款的一账户[17:46] 它是区分的[17:46] 所以你要想签支票的话[17:49] 就是对应的check account里头[17:50] 对我签[17:51] 所以它叫银行支票[17:53] 就这么一个道理[17:54] 在1971年的时候[17:56] 波兰尼有一篇文章叫[17:58] 帝国早期的贸易与货币[18:01] 它说原始交易[18:03] 原始社会交易行为是一种公共活动[18:06] 其目的是为了增强某些人的地位[18:08] 以及其他的一些自我推进的事物[18:11] 后来另外两个人写了一个叫[18:13] 自由产权[18:14] 债务与利息的书[18:15] 也讲货币的起源[18:17] 与货币经济的兴起衰落[18:19] 它说原始社会的交换[18:21] 并不以获得稀缺资源为目的[18:23] 每一次交换也没有统一的交换率[18:26] 决定交换率的是双方的社会地位[18:30] 什么叫社会地位[18:31] 还有今儿讲大尔顿说[18:33] 交易是什么呢[18:34] 为了增进社会感情[18:36] 减少部落敌意预防战争[18:38] 提升某人的政治地位[18:40] 在一些冲突后重建人际间[18:43] 或部落之间的和平关系等[18:45] 啥意思[18:46] 就是交易的目的[18:48] 到底是为了我想获取你手里那个东西呢[18:51] 还是展现[18:52] 卖个人情[18:53] 其实就是社会关系[18:55] 有没有想起来[18:56] 原来给大家说的[18:56] 丈母娘不高兴买个房子[18:58] 让她高兴一下[19:00] 然后过年的时候[19:00] 你爷爷给你发了个大红包[19:02] 你特别开心[19:02] 他也开心[19:04] 你如果是给他发个红包[19:05] 把他给气死了[19:07] 就是一种支配力[19:08] 一种社会关系[19:09] 完全不是你们要交易什么东西[19:12] 然后再往后的话[19:13] 知道马里诺夫司机吗[19:16] 知道这是谁吗[19:17] 咱们社会学的[19:19] 电机人[19:20] 中国受益电竞是谁[19:21] 非孝敦的老实[19:23] 1921年就写了一个原始经济学[19:25] 讲了一个岛国[19:26] 他说很明显[19:27] 照着人经济状况[19:28] 不存在延迟支付的标准问题[19:30] 因为这里根本没有延迟支付问题[19:33] 明白了吗[19:34] 就不是交易[19:35] 事实上的可交换的物品极少[19:37] 极懒惰的风俗[19:38] 没有留给自由交换的空间[19:41] 因为自由交换需要有公共的[19:42] 价值尺度[19:43] 去比较一定数量的物品[19:46] 所以这些通通都说明交易不是固定的[19:49] 而是就是为了人情[19:51] 对吧[19:52] 或者说臣服的感觉[19:54] 你这样就能解释了[19:55] 后来史泰格跟海伊索恩就讲说[19:58] 只有出现私有产权[20:00] 才可能有货币经济的土壤[20:02] 同意吗[20:03] 你得能交易[20:05] 马里诺产权才行[20:06] 大家可以知道[20:07] 产权跟所有权不一样[20:09] 产权是包括所有权的[20:11] 所有权是法律概念[20:12] 产权是经济概念[20:14] 就是所有的经济的交易[20:15] 都是产权的交易[20:17] 然后最后它的结论是[20:18] 货币是在村头的神殿中产生的[20:22] 就是有了私有产权之后[20:24] 才有交易的基础[20:26] 比如说[20:26] 因为你家没种子了[20:28] 马里诺产权[20:29] 装价怎么办呢[20:31] 你就借他家的粮[20:32] 借他家的粮[20:33] 你找个见证人吧[20:35] 大家去哪见证[20:36] 去村头的神殿[20:39] 完了以后[20:40] 对[20:40] 你借我到明年干嘛[20:42] 你得还给我[20:43] 后来交易成功了之后[20:45] 大家都把那小麦往神殿运[20:47] 最后神殿装不下了[20:49] 怎么办呢[20:49] 我给你货币吧[20:50] 这货币上面[20:51] 刻着金属的字[20:53] 大家有没有发现[20:54] 经常有一些硬币上面[20:55] 刻的是什么呀[20:56] 是小麦[20:57] 有没有道理[20:58] 这是我们猜测嘛[20:59] 对吧[21:00] 所以慢慢的[21:01] 刻字的金属就变成了纸币[21:03] 或者国家法币[21:04] 那请问[21:06] 三妙森说的对还是错[21:07] 三妙森就说错了[21:09] 三妙森是叫黑板经济学[21:12] 就是他想象来的[21:13] 三妙森还想象错了一个事情[21:16] 灯塔[21:16] 你觉得应该是公共物品[21:17] 还是私人物品[21:19] 都觉得是公共物品是吧[21:21] 有人专门跑到了英国[21:22] 发现灯塔最开始的时候是私人物品[21:25] 不可能啊[21:27] 对吧[21:27] 我亮灯[21:28] 我亮了一个把那一回[21:29] 你看了一眼[21:30] 结果你说你没看[21:31] 你安全进港了[21:32] 这叫搭便车[21:33] 这里说不清了吗[21:34] 对吧[21:35] 实际上我告诉你[21:36] 真的是私人物品[21:38] 因为你可以不向那些[21:40] 进港的轮船征收费用[21:42] 你向那些在[21:43] 港内那些什么[21:45] 你进货[21:45] 你不就货主吗[21:46] 对不对[21:47] 你只要进港了[21:48] 你交给哪家公司[21:49] 那家公司跑不了[21:50] 你向他挣钱不就行了吗[21:52] 所以政府是觉得[21:53] 可能会有人搭便车[21:55] 就是看了进港了[21:56] 然后说我没看[21:57] 这叫搭便车[21:58] 就把原来私人的叫灯塔[22:01] 就抢过来变成了公共物品的灯塔[22:04] 所以演化出来一个专有名字[22:06] 叫灯塔经济学[22:08] 跟黑板经济学进行对应[22:10] 黑板经济学就是想象的[22:13] 然后灯塔经济学叫什么[22:14] 来源现实的[22:16] 对[22:17] 谁讲灯塔经济学呢[22:18] 科斯定理的科斯[22:20] 是不太一样的[22:21] 那说谁有这么远见[22:23] 那我跟大家推荐的这个人[22:25] 其实就是坎斯[22:26] 他认为货币是货币信用论的起源[22:29] 债务或者信贷是货币的前身[22:31] 最初的货币就是远期合约[22:33] 所以你知道了吗[22:34] 他写的那篇通论当中[22:36] 抢掉了就业利息货币通论[22:38] 但是他认为在经济衰退的时候[22:41] 经济衰退的时候[22:42] 就好像你投杀都不挣钱[22:45] 那你现在就持有现金[22:48] 对吧[22:48] 为什么投杀都不是[22:49] 现在已经过剩了[22:51] 就没有需求或者需求太少[22:53] 已经产品大量过剩了[22:54] 没有人去买[22:55] 你知道今年咱们经历的是史上最冷的双十一[23:00] 有听说了吗[23:01] 然后反而是李家齐在卖头肝[23:04] 卖服务来[23:04] 这是好事[23:05] 因为中人缺的就是服务[23:07] 比如家政经济越是不好[23:09] 大家越需要什么[23:11] 对呀[23:11] 就是情绪价值[23:13] 对不对[23:13] 在经济越是不好的时候[23:15] 大家不去信贷[23:17] 是因为就进入了一个叫流动性的陷阱[23:20] 就是商银行再有多少钱[23:22] 利率降得很低[23:23] 想让你借[23:23] 你不借[23:24] 因为你借了周你投杀[23:26] 这是特别像什么[23:27] 像你想拿流动性[23:30] 我们经常说货币向水又向密码[23:32] 就是拿水给马喝[23:35] 你把马牵到了河边[23:36] 让马喝水[23:37] 这马喝还是不喝[23:39] 取决于他可不可[23:42] 取他的运气好不好[23:43] 就是未来他借了钱[23:44] 能不能涨对吧[23:45] 取决这个[23:46] 所以他就进入一个叫流动性的陷阱[23:49] 然后特利芬辈论[23:51] 大家自己在查[23:52] 凯恩斯认为[23:53] 当有这个陷阱的时候[23:55] 你用货币政策干嘛[23:56] 是搞不定的[23:58] 所以他倾向于有财政政策[24:00] 凯恩斯给的定义[24:01] 就是最初的货币是远期合约[24:04] 他很神[24:05] 他一开始抢掉货币的时候[24:07] 为啥他抢掉货币[24:08] 能知道吗[24:09] 因为在他之前的[24:11] 有一人叫马歇尔[24:13] 马歇尔叫微观经济学级大成者[24:16] 微观经济当中没有货币[24:18] 明白了吗[24:19] 所以他干嘛抢掉货币[24:21] 以前没有货币[24:22] 所以他把货币拿过来[24:24] 而我们宏观的现实生活当中[24:26] 肯定是有货币的[24:27] 所以他写了本书叫货币论[24:30] 看不懂[24:30] 两后本这么厚[24:31] 一共就这么厚[24:33] 后来就写了个通论[24:35] 也有大家能看明白[24:36] 但是这本书依然是非常灰色的[24:38] 但不管怎么样[24:39] 他已经不是那个一物一物了[24:41] 不是那个什么商品货币起源论[24:44] 而是货币信用论[24:45] 这个是靠谱的[24:47] 别忘了[24:48] 一见三年</p></article></body></html>

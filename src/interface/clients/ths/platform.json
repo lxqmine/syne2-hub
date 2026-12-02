@@ -1,0 +1,16 @@
+{
+  "key": "ths",
+  "label": "同花顺",
+  "tool": "ths_api",
+  "auth": "none",
+  "needs": [],
+  "doc": "agent-specs/平台参考/ths.md",
+  "base": "https://dq.10jqka.com.cn",
+  "endpointCount": 1,
+  "loss": [
+    "响应体超过 4000 字被截断",
+    "只取首页，不翻页",
+    "响应头只留白名单，其余丢弃",
+    "热榜是'小时榜'一种口径，日榜/周榜参数未验"
+  ]
+}

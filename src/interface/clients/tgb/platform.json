@@ -1,0 +1,16 @@
+{
+  "key": "tgb",
+  "label": "淘股吧",
+  "tool": "tgb_api",
+  "auth": "cookie",
+  "needs": ["jxx_id", "tgbuser"],
+  "doc": "agent-specs/平台参考/tgb.md",
+  "base": "https://www.tgb.cn",
+  "endpointCount": 1,
+  "loss": [
+    "响应体 160KB 级，按 maxChars 60000 截断，超出部分只看前几屏",
+    "只取题材/热点板块第一页，未翻页",
+    "题材内的个股明细只保留列表结构，不解析每只股票的上下游",
+    "老域名 taoguba.com.cn 的 /api/* 已 404，本站接口无公开文档，改版即失效"
+  ]
+}

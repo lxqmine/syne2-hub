@@ -1,0 +1,19 @@
+{
+  "key": "xiaohongshu",
+  "label": "小红书",
+  "tool": "xhs_api",
+  "auth": "cookie+ssr",
+  "needs": [
+    "cookie（web_session / a1 / webId）"
+  ],
+  "doc": "agent-specs/平台参考/xiaohongshu.md",
+  "base": "https://www.xiaohongshu.com",
+  "endpointCount": 7,
+  "loss": [
+    "响应体超过 4000 字被截断",
+    "feed 走 HTML 里的 __INITIAL_STATE__：只有首屏约 30–35 条，翻页要 cursor 走 API",
+    "响应头只留白名单，其余丢弃",
+    "评论/点赞/搜索接口要 x-s / x-t 前端签名，本机不算，这些动作用不了",
+    "页面结构变了就没有 __INITIAL_STATE__，会直接报错而不是返回空"
+  ]
+}

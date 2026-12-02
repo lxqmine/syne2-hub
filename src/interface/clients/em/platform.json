@@ -1,0 +1,16 @@
+{
+  "key": "em",
+  "label": "东方财富",
+  "tool": "em_api",
+  "auth": "none",
+  "needs": [],
+  "doc": "agent-specs/平台参考/em.md",
+  "base": "https://np-listapi.eastmoney.com",
+  "endpointCount": 1,
+  "loss": [
+    "响应体超过 4000 字被截断",
+    "只取首页，不翻页",
+    "响应头只留白名单，其余丢弃",
+    "只做了 7x24 快讯；人气榜与研报接口未接"
+  ]
+}

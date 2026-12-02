@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>daily-013 总结 · APEC 文件、消费与就业、中美金融</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 23pt;
+  --track: -0.5pt;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 12pt;
+  --body-lh: 20pt;
+  --title-size: 18pt;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 15pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14pt;
+  line-height: 21pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 10.5pt;
+  line-height: 16pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 12pt;
+  line-height: 20pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+body { background:#fff; margin:0; }
+article.doc { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+article.doc h1 { font-size: 20px; }
+article.doc .meta { color:#666; font-size: 12px; margin-bottom: 16px; }
+</style></head>
+<body class="work"><article class="doc"><h2>一句话主张</h2>
+<p>APEC 的产出是&quot;展望&quot;不是&quot;宣言&quot;，说明分歧变多；国内是真需求弱（京沪社零负增长、电商零增长），就业压力 2032 年见顶，金融的大问题是&quot;大而不强&quot;且人才与利益链都在美国那边。</p>
+<h2>判断清单</h2>
+<ol>
+<li><strong>APEC 措辞降级</strong>：主文件叫《2026 年亚太经合组织领导人深圳展望》，以前叫&quot;宣言&quot;，现在叫&quot;展望&quot;——&quot;说明分歧是多的&quot;。</li>
+<li>配套文件两份：《关于亚太地区新兴技术促进就业和繁荣的声明》《贸易数字化合作框架》。</li>
+<li>展望四大板块：经贸与投资、联通、创新、经济增长；前两块&quot;都是重视努力的过程，没有硬约束&quot;，&quot;这个组织就是一个散装组织&quot;。</li>
+<li>让她判断落地的抓手：有年度评估/监督的（数字化合作）才可能推进；纯概念炒作会被&quot;数字化消解行业概念&quot;。</li>
+<li><strong>区域分化</strong>：深圳、广东消费还可以；北京 10 月社零同比 <strong>−12.1%</strong>、上海 <strong>−4.5%</strong>；前三季度广州 +2.5%、深圳 +2.3%，高于全国 1.1%。</li>
+<li>上海的解释：金融中心，去年 8 月股市好→基数高；北京的解释：整顿公务员（她原话&quot;静置公务员&quot;）。</li>
+<li><strong>电商见顶</strong>：拼多多同比 +0.1%（2024 年 59%、2025 年 9.7%、2026 Q3 接近零）；阿里中国电商 −5%；京东 +2.9%。她的结论：双十一降价没用了，&quot;需求的价格弹性没了&quot;，从性价比消费转向低欲望消费。</li>
+<li><strong>就业</strong>：2027 年高校毕业生 1,299 万，连续 30 年增长、连续 6 年破千万；2032 年才是就业压力顶峰；2022 年以来的跳增是 2019 年高职扩招 116 万、2020 年专升本扩招 32 万的人为结果。</li>
+<li>对生意的含义：2027–2032 是最后一波青年人口高峰，青年消费、职教培训、租房在这五年消耗最后的增量，之后是存量竞争。</li>
+<li>特朗普在 APEC 说了&quot;美国不同意台独&quot;（她让去查，说&quot;有的&quot;），并把特朗普第二任期的行为解释为&quot;最后两年大甩卖&quot;。</li>
+<li>美国两党金主论：共和党背后&quot;老钱&quot;、民主党背后&quot;新钱&quot;；互联网时代民主党擅长金融/高科技/传媒；所以中国入世是民主党（克林顿）推动的，关税战是共和党的偏好。</li>
+<li>由此推 AI：搞硬件/建数据中心的是共和党，搞应用/传播/舆情的是民主党，所以 AI 走硬还是走软，两党有差别。</li>
+<li>周末两个&quot;兜底&quot;政策＝融资融券保证金下调，可撬动至少 4,000 亿；她的解读是杠杆上升。</li>
+<li>她举 2024-10-18 五道口有人讲&quot;三千点是目标共识、四千点太高&quot;，以及一家险资&quot;相信国家想发展资本市场所以冲进去被套牢&quot;——她说关键在考核：业绩不达标要问责。</li>
+<li>金融&quot;大而不强&quot;的两个原因：一是国家管金融、缺激励；二是人才与利益链：中美福特班培养了 618 名金融人才、三分之一成了骨干；嘉实基金赵学军 2024-08-09 被抓，与渤海华美（受益人之一亨特·拜登）的关系＝&quot;利益输送&quot;。</li>
+<li>她的方法论：看中美关系&quot;千万不要看公对公，有大量私对私&quot;。</li>
+<li>日韩模式：日本央行被叫&quot;美联储的东京分行&quot;，渡边太太借日元换美元买美股；有台湾学者说人民银行曾是&quot;美联储的北京分行&quot;，&quot;现在好很多了&quot;。</li>
+<li>她留的作业：查安倍三支箭、查拜登退选日期与赵学军被抓日期的关系。</li>
+</ol>
+<h2>数字台账</h2>
+<table class="md"><thead><tr><th>项</th><th>数</th><th>口径</th></tr></thead><tbody>
+<tr><td>北京 10 月社零</td><td>−12.1%</td><td>同比，她口述</td></tr>
+<tr><td>上海 10 月社零</td><td>−4.5%</td><td>同比</td></tr>
+<tr><td>广州/深圳前三季度社零</td><td>+2.5% / +2.3%</td><td>高于全国 1.1%</td></tr>
+<tr><td>拼多多同比</td><td>+0.1%</td><td>2026 Q3</td></tr>
+<tr><td>阿里中国电商</td><td>−5%</td><td>同比</td></tr>
+<tr><td>京东</td><td>+2.9%</td><td>同比</td></tr>
+<tr><td>2027 毕业生</td><td>1,299 万</td><td>连续 30 年增长、6 年破千万</td></tr>
+<tr><td>2019 高职扩招</td><td>116 万</td><td>她说的&quot;人为跳增&quot;来源之一</td></tr>
+<tr><td>2020 专升本扩招</td><td>32 万</td><td>同上</td></tr>
+<tr><td>两融保证金下调可撬动</td><td>≥4,000 亿</td><td>她的估算，口径未给</td></tr>
+<tr><td>中美福特班</td><td>618 人，1/3 成骨干</td><td>她口述</td></tr>
+<tr><td>视频时长</td><td>16:56</td><td>平台字段</td></tr>
+</tbody></table>
+<h2>对方自认与存疑</h2>
+<ul>
+<li>自认：&quot;这个组织就是一个散装组织&quot;、&quot;前两块没有硬约束&quot;——她对自己讲的 APEC 重要性打了折。</li>
+<li>自认：&quot;现在好很多了&quot;——对&quot;人民银行是美联储北京分行&quot;这个说法给了软化。</li>
+<li>存疑：APEC 主文件从&quot;宣言&quot;改&quot;展望&quot;是否真表示分歧变多？（也可能只是主办方定调习惯，需要看往年文本对比）</li>
+<li>存疑：北京社零 −12.1% 的解释&quot;整顿公务员&quot;是单一归因，没排除基数、汽车、餐饮结构。</li>
+<li>存疑：&quot;可撬动 4,000 亿&quot;没给算式（保证金比例、现有两融余额都没说）。</li>
+<li>存疑：赵学军案与拜登退选的日期关系是她的推测，没有官方口径，属&quot;让你自己去查&quot;。</li>
+</ul>
+<h2>我打靶</h2>
+<ol>
+<li><strong>&quot;宣言→展望&quot;这个证据太薄</strong>：一个词的替换，可能是分歧变多，也可能只是东道主换了写法。要成立得给三年的文本对比（2023/2024/2025 各叫什么叫什么、附件几条）。她给了结论没给对比，这是她最典型的毛病：把一句可查的话说成&quot;说明&quot;。</li>
+<li><strong>京沪社零的解释是双重标准</strong>：上海用&quot;基数&quot;解释（去年股市好），北京用&quot;整顿公务员&quot;解释（政策）。同一个数、两套解释，等于怎么都能自洽。</li>
+<li><strong>&quot;需求的价格弹性没了&quot;这个判断很有意思，但她的证据只有三家平台</strong>：三家平台的增速下滑可能来自份额转移（抖音电商、即时零售），不等于总需求塌。要证明&quot;弹性没了&quot;，得看社零总量与 CPI 分项。</li>
+<li><strong>就业那段的算术是对的</strong>（扩招→四年后毕业→人为跳增），但&quot;2032 顶峰&quot;的来源没给；而&quot;最后一波青年人口高峰&quot;是她给自己的生意建议用的，属于把人口结构当择时工具，容易过度外推。</li>
+<li><strong>两党金主论是宏大叙事</strong>：老钱/新钱、硬件/应用，这套分法能解释一切，所以什么也预测不了。她用的方式（据此判断 AI 走硬还是走软）是不可证伪的。</li>
+<li><strong>她对&quot;私对私&quot;的强调是最有价值的一条</strong>：中美关系不看公对公、看利益输送，这条能解释很多&quot;为什么政策看起来不合逻辑&quot;。但这条同样难以验证——她给的是人名与日期，让读者自己去查，这既是诚实（没有编造完整因果），也是卸责（把验证成本转给读者）。</li>
+</ol>
+<h2>能用的一条</h2>
+<p><strong>看政策文件先看文种与附件，不看措辞</strong>：宣言/展望/声明/框架/倡议，五种文种的约束力依次下降；附件里有没有&quot;年度评估&quot;&quot;进展报告&quot;决定它会不会真落地。这条可以立刻用在我读任何一份政策文本上——先问&quot;它是哪一种文种&quot;，再问&quot;谁负责年度报告&quot;。</p></article></body></html>

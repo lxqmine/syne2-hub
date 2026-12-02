@@ -1,0 +1,18 @@
+{
+  "key": "westock",
+  "label": "westock",
+  "tool": "westock_api",
+  "auth": "mcp",
+  "needs": [
+    "WorkBuddy 凭据"
+  ],
+  "doc": "agent-specs/平台参考/westock.md",
+  "base": "https://stockbuddy.qq.com/cgi/cgi-bin/openai/mcp/mcp",
+  "endpointCount": 3,
+  "loss": [
+    "响应体超过 4000 字被截断",
+    "只取首页，不翻页",
+    "响应头只留白名单，其余丢弃",
+    "走 MCP 而非 HTTP，分页与限流语义由对方决定"
+  ]
+}

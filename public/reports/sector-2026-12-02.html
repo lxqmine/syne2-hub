@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-02 板块与主线日报</title>
+<style>
+/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 23pt;
+  --track: -0.5pt;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 12pt;
+  --body-lh: 20pt;
+  --title-size: 18pt;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 15pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14pt;
+  line-height: 21pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 10.5pt;
+  line-height: 16pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 12pt;
+  line-height: 20pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+</style>
+</head>
+<body class="work">
+<div class="page">
+  <header class="masthead">
+    <div class="organ">SYNE · 板块与主线日报</div>
+    <div class="docno"><span></span><span></span></div>
+    <h1 class="doctitle">2026-12-02 板块与主线日报</h1>
+    
+  </header>
+
+  
+
+  <main>
+  <article>
+<blockquote><p>数据：东财 push2ex 涨停池（85 只）＋ 腾讯自选股板块排行与个股行情。生成于 2026/12/2 22:41:01。</p></blockquote>
+<h2>一、一句话结论</h2>
+<p>主线还是华为系：IT服务Ⅱ涨停 13 家、软件开发 6 家，两条软件线合计 19 家，占全市场 85 只涨停的 22%；常山北明（5 板、成交 6.0 亿、封单 12.7 亿）是空间龙头，华胜天成（成交 96.0 亿、流通 287 亿）是承接资金的中军。九阳系是退潮接棒：九阳股份 20 日 +73.56% 后今天 −1.51%，四川长虹 +9.97% 顶上来——但长虹是华鲲振宇股东，这条线的钱和华为那条是同一笔。</p>
+<h2>二、市场温度</h2>
+<table class="md"><thead><tr><th>指数</th><th class="num">收盘</th><th class="num">涨跌</th></tr></thead><tbody>
+<tr><td>上证指数</td><td class="num">3667.76</td><td class="num">+0.40%</td></tr>
+<tr><td>沪深300</td><td class="num">4076.09</td><td class="num">-0.15%</td></tr>
+<tr><td>创业板指</td><td class="num">2484.30</td><td class="num">+0.62%</td></tr>
+<tr><td>科创50</td><td class="num">1397.74</td><td class="num">+1.90%</td></tr>
+<tr><td>中证500</td><td class="num">6572.84</td><td class="num">+1.18%</td></tr>
+<tr><td>中证1000</td><td class="num">6281.69</td><td class="num">+1.39%</td></tr>
+</tbody></table>
+<p>涨停 <strong>85</strong> 只，连板（≥2 板）<strong>12</strong> 只，最高 <strong>6 板</strong>（证通电子）。沪深300 成交 4824.3 亿、换手 0.55%。</p>
+<h2>三、板块热度</h2>
+<p><strong>概念（按涨幅前 10）</strong></p>
+<table class="md"><thead><tr><th>板块</th><th class="num">涨幅</th><th class="num">成交额</th><th class="num">主力净流入</th><th>领涨股</th></tr></thead><tbody>
+<tr><td>MLOps概念</td><td class="num">+7.10%</td><td class="num">79.5 亿</td><td class="num">5.8 亿</td><td>创意信息 +20.03%</td></tr>
+<tr><td>超节点</td><td class="num">+6.85%</td><td class="num">787.0 亿</td><td class="num">44.8 亿</td><td>先进数通 +20.00%</td></tr>
+<tr><td>华为盘古</td><td class="num">+6.70%</td><td class="num">158.9 亿</td><td class="num">9.0 亿</td><td>先进数通 +20.00%</td></tr>
+<tr><td>华为昇腾</td><td class="num">+6.69%</td><td class="num">812.5 亿</td><td class="num">47.9 亿</td><td>创意信息 +20.03%</td></tr>
+<tr><td>VPN</td><td class="num">+6.58%</td><td class="num">137.0 亿</td><td class="num">10.5 亿</td><td>南凌科技 +20.00%</td></tr>
+<tr><td>地理信息</td><td class="num">+6.00%</td><td class="num">34.2 亿</td><td class="num">4.1 亿</td><td>飞利信 +20.00%</td></tr>
+<tr><td>算力一体机</td><td class="num">+5.99%</td><td class="num">565.0 亿</td><td class="num">31.7 亿</td><td>先进数通 +20.00%</td></tr>
+<tr><td>华为欧拉</td><td class="num">+5.75%</td><td class="num">463.8 亿</td><td class="num">28.7 亿</td><td>创意信息 +20.03%</td></tr>
+<tr><td>太空算力</td><td class="num">+5.65%</td><td class="num">272.0 亿</td><td class="num">25.1 亿</td><td>航宇微 +15.29%</td></tr>
+<tr><td>Manus概念</td><td class="num">+5.62%</td><td class="num">21.3 亿</td><td class="num">1.0 亿</td><td>佳都科技 +10.12%</td></tr>
+</tbody></table>
+<p><strong>行业（按涨幅前 8）</strong></p>
+<table class="md"><thead><tr><th>行业</th><th class="num">涨幅</th><th class="num">今日涨停家数</th><th>领涨股</th></tr></thead><tbody>
+<tr><td>黑色家电</td><td class="num">+5.51%</td><td class="num">1</td><td>四川长虹 +9.97%</td></tr>
+<tr><td>IT服务Ⅱ</td><td class="num">+5.51%</td><td class="num">13</td><td>飞利信 +20.00%</td></tr>
+<tr><td>航天装备Ⅱ</td><td class="num">+4.11%</td><td class="num">0</td><td>航天环宇 +8.30%</td></tr>
+<tr><td>军工电子Ⅱ</td><td class="num">+3.82%</td><td class="num">0</td><td>智明达 +20.00%</td></tr>
+<tr><td>元件</td><td class="num">+3.53%</td><td class="num">4</td><td>方邦股份 +19.99%</td></tr>
+<tr><td>软件开发</td><td class="num">+3.12%</td><td class="num">6</td><td>创意信息 +20.03%</td></tr>
+<tr><td>其他电子Ⅱ</td><td class="num">+2.86%</td><td class="num">0</td><td>深圳华强 +10.02%</td></tr>
+<tr><td>计算机设备</td><td class="num">+2.73%</td><td class="num">0</td><td>中威电子 +20.00%</td></tr>
+</tbody></table>
+<h2>四、主线：华为系</h2>
+<p><strong>判据</strong>：华为算力/信创链：IT服务Ⅱ今日涨停最多、软件开发次之；常山北明与拓维信息同为 5 板，华胜天成单日成交 96 亿。名单按「与华为鲲鹏/昇腾/鸿蒙有公开业务关系」取，不是接口给的成分。</p>
+<table class="md"><thead><tr><th>角色</th><th>股票</th><th class="num">今日</th><th>连板</th><th class="num">成交额</th><th class="num">流通市值</th><th class="num">5日</th><th class="num">20日</th></tr></thead><tbody>
+<tr><td>龙头</td><td>常山北明</td><td class="num">+10.01%</td><td>5 板</td><td class="num">6.0 亿</td><td class="num">323 亿</td><td class="num">+61.09%</td><td class="num">+84.99%</td></tr>
+<tr><td>次龙头</td><td>拓维信息</td><td class="num">+10.00%</td><td>5 板</td><td class="num">90.1 亿</td><td class="num">352 亿</td><td class="num">+61.15%</td><td class="num">+42.92%</td></tr>
+<tr><td>次龙头</td><td>光迅科技</td><td class="num">+10.00%</td><td>4 板</td><td class="num">42.2 亿</td><td class="num">911 亿</td><td class="num">+48.30%</td><td class="num">+18.40%</td></tr>
+<tr><td>中军</td><td>华胜天成</td><td class="num">+10.00%</td><td>1 板</td><td class="num">96.0 亿</td><td class="num">287 亿</td><td class="num">+46.09%</td><td class="num">+125.30%</td></tr>
+<tr><td>中军</td><td>四川长虹</td><td class="num">+9.97%</td><td>1 板</td><td class="num">27.1 亿</td><td class="num">351 亿</td><td class="num">+32.35%</td><td class="num">+49.80%</td></tr>
+<tr><td>中军</td><td>启明星辰</td><td class="num">+10.02%</td><td>1 板</td><td class="num">11.9 亿</td><td class="num">107 亿</td><td class="num">+21.07%</td><td class="num">+4.10%</td></tr>
+</tbody></table>
+<p>后排：神州数码 +10.00%、东华软件 +10.00%、先进数通 +20.00%、创意信息 +20.03%。</p>
+<p>判读：龙头是 常山北明（5 板、成交 6.0 亿、封单 12.7 亿）；中军（华胜天成、四川长虹、启明星辰）今天全部封板，说明这不是结构行情而是普涨：钱太多，谁都想上车。</p>
+<h2>五、主线：九阳系</h2>
+<p><strong>判据</strong>：家电/小家电链：九阳股份 20 日 +73.56%、今天 −1.51% 且换手 12.9%（第一波已过）；四川长虹 +9.97% 接棒。长虹同时是华鲲振宇股东，所以它也算华为那条线。</p>
+<table class="md"><thead><tr><th>角色</th><th>股票</th><th class="num">今日</th><th>连板</th><th class="num">成交额</th><th class="num">流通市值</th><th class="num">5日</th><th class="num">20日</th></tr></thead><tbody>
+<tr><td>龙头</td><td>四川长虹</td><td class="num">+9.97%</td><td>1 板</td><td class="num">27.1 亿</td><td class="num">351 亿</td><td class="num">+32.35%</td><td class="num">+49.80%</td></tr>
+<tr><td>中军</td><td>三花智控</td><td class="num">-0.82%</td><td>—</td><td class="num">19.6 亿</td><td class="num">1289 亿</td><td class="num">+9.40%</td><td class="num">+0.98%</td></tr>
+<tr><td>中军</td><td>海尔智家</td><td class="num">-0.91%</td><td>—</td><td class="num">9.7 亿</td><td class="num">1340 亿</td><td class="num">-4.07%</td><td class="num">+3.34%</td></tr>
+<tr><td>中军</td><td>苏泊尔</td><td class="num">+0.30%</td><td>—</td><td class="num">2.3 亿</td><td class="num">401 亿</td><td class="num">+4.08%</td><td class="num">+13.26%</td></tr>
+<tr><td>退潮</td><td>九阳股份</td><td class="num">-1.51%</td><td>—</td><td class="num">39.7 亿</td><td class="num">313 亿</td><td class="num">+6.59%</td><td class="num">+73.56%</td></tr>
+</tbody></table>
+<p>判读：龙头是 四川长虹（1 板、成交 27.1 亿、封单 3.1 亿）；中军（三花智控、海尔智家、苏泊尔）里只有 0 家涨停，其余在原地，说明大钱还在观望，今天的涨是情绪不是趋势。</p>
+<h2>六、连板天梯</h2>
+<table class="md"><thead><tr><th>高度</th><th>股票</th><th>行业</th><th class="num">成交额</th><th class="num">封单</th><th class="num">流通市值</th></tr></thead><tbody>
+<tr><td>6 板</td><td>证通电子</td><td>计算机设</td><td class="num">27.3 亿</td><td class="num">605 万</td><td class="num">55 亿</td></tr>
+<tr><td>5 板</td><td>常山北明</td><td>IT服务Ⅱ</td><td class="num">6.0 亿</td><td class="num">12.7 亿</td><td class="num">323 亿</td></tr>
+<tr><td>5 板</td><td>拓维信息</td><td>软件开发</td><td class="num">90.1 亿</td><td class="num">4.6 亿</td><td class="num">352 亿</td></tr>
+<tr><td>4 板</td><td>天创股份</td><td>服装家纺</td><td class="num">1.4 亿</td><td class="num">1.4 亿</td><td class="num">84 亿</td></tr>
+<tr><td>4 板</td><td>光迅科技</td><td>通信设备</td><td class="num">42.2 亿</td><td class="num">4.2 亿</td><td class="num">911 亿</td></tr>
+<tr><td>3 板</td><td>黑芝麻</td><td>休闲食品</td><td class="num">13.5 亿</td><td class="num">3042 万</td><td class="num">49 亿</td></tr>
+<tr><td>2 板</td><td>北矿科技</td><td>专用设备</td><td class="num">2.6 亿</td><td class="num">2875 万</td><td class="num">38 亿</td></tr>
+<tr><td>2 板</td><td>中原环保</td><td>环境治理</td><td class="num">2.8 亿</td><td class="num">4.1 亿</td><td class="num">78 亿</td></tr>
+<tr><td>2 板</td><td>西昌电力</td><td>电力</td><td class="num">2.2 亿</td><td class="num">4613 万</td><td class="num">38 亿</td></tr>
+<tr><td>2 板</td><td>香飘飘</td><td>饮料乳品</td><td class="num">2.2 亿</td><td class="num">3533 万</td><td class="num">51 亿</td></tr>
+<tr><td>2 板</td><td>波导股份</td><td>消费电子</td><td class="num">3.3 亿</td><td class="num">2334 万</td><td class="num">32 亿</td></tr>
+<tr><td>2 板</td><td>红太阳</td><td>农化制品</td><td class="num">9.7 亿</td><td class="num">1115 万</td><td class="num">58 亿</td></tr>
+</tbody></table>
+<h2>七、别人怎么说</h2>
+<ul>
+<li><strong>王哥连板</strong>（抖音，2026-12-02，id 7714598930205494579，952 赞）原话：「12月02日 A股连板天梯。内容来自网络整理，不做任何投资建议。科技继续反弹，东方概念再次来袭。」— 只有两个词：科技继续、东方概念，没有个股。</li>
+<li><strong>擒牛正哥</strong>（抖音，2026-12-01 两条：11:32「多多思考」、03:44「没看出和昨天说的有什么区别」）文案里没有方向。他的口播我没转写，所以&quot;他的看法&quot;今天记成空白，不替他补。</li>
+<li>你给的两个链接：<code>modal_id=7714205895820353674</code> 是<strong>期权策略归因</strong>（作者「别急，慢慢来」，512 赞，6 套期权策略与希腊字母），与板块无关；<code>modal_id=7714598930205494579</code> 就是上面那条王哥连板。</li>
+</ul>
+<h2>八、明日观察与失效条件</h2>
+<ol>
+<li>常山北明 能不能上 6 板——它是空间高度，断了整条线退潮。</li>
+<li>四川长虹 明天能不能收在 +3% 以上——今天之前那根是第一次加速，明天开盘半小时的量决定是洗盘还是结束。</li>
+<li>连板家数能否守住 8 家——今天 12 家，掉到 5 家以下就是情绪退潮。</li>
+</ol>
+<p><strong>失效条件</strong></p>
+<ul>
+<li>若涨停家数连续两天低于 40 家，本报告&quot;主线还在&quot;要改成&quot;主线收口&quot;。</li>
+<li>若 常山北明 断板且当天跌超 5%，华为系的龙头判定作废，改用中军接力。</li>
+<li>若沪深300 成交额掉到 3,500 亿以下，所有&quot;板块轮动&quot;的读法都不可信——没钱就没有轮动。</li>
+</ul>
+<h2>九、缺口与复算</h2>
+<ul>
+<li>缺口：涨停池没有炸板率；概念成分接口（东财 push2）本机被限流，主线名单是人工维护的，不是派生出来的。</li>
+<li>缺口：抖音两条只取到文案，没有口播转写，所以&quot;别人怎么说&quot;只有标题级信息。</li>
+<li>缺口：中军用&quot;流通≥100 亿且未连板&quot;近似，真正的机构中军要看龙虎榜与席位，这份报告没接。</li>
+</ul>
+<p>复算：</p>
+<div class="codeblock"><span class="codelang">bash</span><pre><code>node tools/report/sector.mjs 2026-12-02</code></pre></div>
+<div class="codeblock"><span class="codelang">bash</span><pre><code>curl -s &quot;https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&amp;dpt=wz.ztzt&amp;Pageindex=0&amp;pagesize=200&amp;sort=fbt%3Aasc&amp;date=20261202&quot;
+node tools/stock/westock.mjs call data_sector '{&quot;mode&quot;:&quot;ranking&quot;,&quot;kind&quot;:&quot;concept&quot;,&quot;size&quot;:12}'
+node tools/stock/westock.mjs quote sh000300</code></pre></div>
+  </article>
+  </main>
+
+  <div class="signoff">
+    <span>SYNE 每日机理报告编辑组</span>
+    <span class="sign-date">二〇二六年十二月二日</span>
+  </div>
+
+  <footer class="colophon">
+    <p>本页由 tools/report/gongwen 生成；正文一字未改，只做排版。</p>
+  </footer>
+</div>
+</body>
+</html>

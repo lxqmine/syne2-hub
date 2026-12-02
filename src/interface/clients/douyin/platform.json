@@ -1,0 +1,19 @@
+{
+  "key": "douyin",
+  "label": "抖音",
+  "tool": "douyin_api",
+  "auth": "none+argsign",
+  "needs": [
+    "a_bogus（本机无）"
+  ],
+  "doc": "agent-specs/平台参考/douyin.md",
+  "base": "https://www.douyin.com",
+  "endpointCount": 11,
+  "loss": [
+    "响应体超过 4000 字被截断",
+    "只取首页，不翻页",
+    "响应头只留白名单，其余丢弃",
+    "a_bogus/msToken 由 UA 生成，换环境可能整体失效",
+    "detail/comments/search 走浏览器页面自签，一次 9–12 秒，要本机能起 Edge"
+  ]
+}

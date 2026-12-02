@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-11-19 英伟达5300亿算力豪赌（原文/逐字稿）</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 23pt;
+  --track: -0.5pt;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 12pt;
+  --body-lh: 20pt;
+  --title-size: 18pt;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 15pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14pt;
+  line-height: 21pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 10.5pt;
+  line-height: 16pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 12pt;
+  line-height: 20pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+body { background:#fff; margin:0; }
+article.doc { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+article.doc h1 { font-size: 20px; }
+article.doc .meta { color:#666; font-size: 12px; margin-bottom: 16px; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>来源：https://www.bilibili.com/video/BV12bsD6QE8M</li>
+<li>时长：23:11</li>
+<li>抓取方式：音频下载 + faster-whisper small 转写（无 AI 字幕，充电专属）</li>
+<li>抓取时间：2026-11-25</li>
+<li>处理：仅去空行，未改字；同音字错误保留，见总结里的&quot;我的打靶&quot;</li>
+</ul>
+<p>---</p>
+<p>[00:00] 咱们上次讲的黄润勋,第一个是谁的之争啊?[00:03] 是共和党内部的之争。[00:05] 然后第二呢就是这个,民主党和共和党。[00:08] 民主党呢,本来就要想找事儿。[00:10] 那共和党呢,就会先把这个问题抛出来。[00:13] 其实就分割成了三种吧。[00:15] 然后后来还有什么事情呢?[00:17] 那不就是因为达内部的问题吗?[00:19] 因为达内部,对,董事会,[00:21] 根本不想让黄润勋回来。[00:23] 而且他们成立了,[00:25] 安全部就跟19号接受国会的听证是有关系的。[00:30] 那么还有跟什么有关系呢?[00:32] 就是安斯拉帕克吗?[00:33] 安斯拉帕克,大家听说了吗?[00:35] 那两个兄妹来制造的这个事情。[00:38] 因为其实这个悖论啊,一开始就有的。[00:41] 大家设想一下,如果黄润勋做一个经历旺盛,[00:46] 然后能够看透很多的,比如台积电呀,[00:50] 他们怎么来做生态位呀?[00:52] 就是他会把AI整个往前推得特别的快。[00:56] 然后你会发现的,如果他设计的芯片,比如越内好的话,[00:59] 那么好了,数据中心那些已经投资的芯片,[01:03] 是不是在加速折旧?[01:05] 是不是这道理呀?[01:06] 就是不值钱了嘛,对不对啊?[01:08] 如果你的芯片推演的特别的快,[01:11] 那姚曼呢?[01:12] 曼不就被中国赶上了吗?[01:15] 你想过这问题吗?[01:17] 所以这些呢,其实都是矛盾所在。[01:21] 那么他们想的就是呢,[01:22] 没有这么Push的一个英伟达,[01:24] 黄仁勋在的话,[01:25] 整个AI的发展的节奏会干嘛呀?[01:27] 会稍微慢一些。[01:29] 那当然也基于咱们日开员,[01:31] 他们是必远,会有这样的一个分歧。[01:34] 所以就是一锅粥。[01:36] 那么代价是啥呢?[01:37] 代价就是最近有听说了吗?[01:40] 美国的股市怎么样?[01:41] 彭博社说,[01:42] 以科技股为主的纳斯达克一百指数在纽约收盘下跌2.7%,[01:47] 连续第三个交易率下跌。[01:49] 与此同时,更广泛的标普500指数下跌1.9%,[01:52] 同样连续第三天跌跌。[01:54] 他引用高盛的说法,[01:55] 说由于美联储持续收紧,[01:57] 短期内黄金将进一步的走弱。[02:00] 有没有发现黄金的价格最近在干嘛呀?[02:03] 造假掉。[02:03] 不过一旦美联储开始降息,[02:05] 黄金的价格将会往上涨,[02:07] 涨到5600。[02:09] 而周一该金属交易价的3860块。[02:12] 自8月底以来,[02:13] 黄金一直走低,[02:14] 这就是相关性,[02:16] 就上面的是股价走跌,[02:17] 美国科技股走跌,[02:19] 然后下面是黄金走跌。[02:20] 如果这个链接在哪呢?[02:22] 就是大的背景美人储加息。[02:24] 美人储加息的话,[02:25] 流动性就会缺乏,[02:26] 那么大家一旦发现,[02:28] 股价下跌了,[02:28] 它需要干嘛呀?[02:30] 它要补充流动性,[02:31] 就需要卖掉,[02:33] 流动性最强的是谁呀?[02:35] 黄金嘛。[02:36] 而且黄金从它的成本来看的话,[02:39] 2005的成本,[02:41] 开采成本,[02:42] 加工成本,[02:43] 然后你到了现在的话,[02:44] 3000多不到4000,[02:45] 是不是依然会有利润呀?[02:47] 他们可能会优先把这买掉。[02:49] 那么他讲这话呢,[02:50] 就是,[02:52] 经常咱们说啊,[02:53] 叫高盛反买,别墅靠海,[02:55] 听说过吗?[02:56] 他讲的这个逻辑呢,[02:57] 其实只要降息是没有问题的。[03:00] 问题是什么呢?[03:01] 就是大家看到,[03:02] 长期金价涨呢,[03:03] 是因为这张图,[03:05] 就是美国的公共债务,[03:08] 联邦赤字的比与黄金的价格。[03:10] 你看,[03:11] 从大的趋势上来看是干嘛呀?[03:13] 是不是一路上升的?[03:14] 对吧?[03:14] 这是一种,[03:15] 就是你只要是债务赤字约了有多的话,[03:18] 那么导致的金价往上走,[03:19] 这是必然的。[03:20] 除了这个消息之外呢,[03:23] 大家最近有没有听说,[03:25] 黄仁勋要回归?[03:26] 回归的话,[03:27] 是他们不止11万,[03:29] 后来是不是有15万,[03:30] 还是17万的英伟达员工,[03:32] 都在签署这个连署信,[03:35] 马斯克呢,[03:35] 也在为科技大佬公开站台。[03:38] 这里头比较有意思是呢,[03:40] 你没有发现,[03:40] 马斯克的芯片从来都不短缺。[03:43] 他俩绝对是一好朋友对吧?[03:45] 都是属于川普阵营的。[03:47] 然后马斯克也说了,[03:48] 如果要是能雇佣到黄仁勋的话,[03:50] 他也挺开心的。[03:52] 所以马斯克呢,[03:53] 是希望不要罢免黄仁勋,[03:56] 因为这回重创公司,[03:57] 然后部分内部人,[03:58] 认为英伟达高度依赖黄仁勋,[04:00] 公司贬贬化的架构下,[04:02] 没有成熟的继任梯队,[04:04] 他没有考虑接班人,[04:05] 所以工业链,[04:06] 大客户信贷,[04:07] 单保都需要他进行单保。[04:09] 那么这个5300亿美元的表外单保是啥?[04:12] 财务报表。[04:15] 银行的资产负债表。[04:17] 上次咱们学货币供给和,[04:19] 那个创造货币的那过程了吗?[04:22] 有一个商业银行的资产和负债。[04:24] 从银行抵押贷款呢,[04:26] 那是表内,[04:27] 表外是5300。[04:28] 这来自于哪呢?[04:29] 在今年七八月份的时候就出现了,[04:32] 算力正在加速金融化。[04:34] 优伟达干了一件什么事呢?[04:35] 把算力像基础设施一样,[04:37] 证券化、标准化,[04:38] 让机构资本进入。[04:39] 因为,[04:40] 大的云厂商是有钱的,[04:41] 它借到的AI企业债也是便宜的。[04:44] 但是如果小的云厂商也想买芯片的话,[04:47] 怎么办?[04:48] 那我因为大家可以先干嘛呀?[04:50] 单保,[04:51] 有大的公司借给你,[04:53] 就是那些影子银行,[04:55] 然后你拿到这些钱之后呢,[04:56] 就可以干嘛呀?[04:57] 先买它的芯片,[04:58] 买了芯片建数据中心,[05:00] 那么大家有没有设想,[05:01] 如果这些数据中心不能产生收益的话,[05:04] 那这堆数据中心怎么办?[05:05] 这些算力芯片怎么办?[05:08] 但是它可投资啊,[05:09] 明白了吗?[05:10] 就是,[05:11] 这个东西呢,是可投资的,[05:12] 就有点像一个房地产,[05:14] 比如开发房地产这个房电商呢,[05:16] 它那个,[05:18] 资不抵债,[05:18] 然后倒了。[05:19] 你换一家干嘛呀?[05:21] 重新搞不就行了嘛,[05:22] 对不对啊?[05:23] 所以,[05:23] 这个数据中心呢,[05:25] 就有点像这个房电市场。[05:27] 那,[05:27] 只要它是标准化的,[05:29] 可以像证券一样,[05:31] 可以买卖的,[05:32] 像资产一样,[05:33] 可以买卖的,[05:33] 那么AI计算能力,[05:35] 就成为一种可投资的资产。[05:37] 清楚了吗?[05:39] 那,[05:39] 目标是什么呢?[05:40] 就只要你AI的收入再增加,[05:42] 利率水平标太高,[05:44] 那么那些,[05:45] 什么最低成本的资金,[05:46] 最长时间的跑道,[05:47] 最高质量的现金流,[05:49] 就可以成为现实。[05:51] 它就可以突破,[05:52] 就是这些相关的数据中就可以突破。[05:55] 那么当大家怀疑的时候,[05:56] 你看到在今年8月23号,[05:59] 特朗普呢,[05:59] 调仓了,[06:00] 抛弃了Meta的股票,[06:01] 买了Bookshare,[06:03] 相当于他买入什么股啊?[06:04] 老等股。[06:06] 就这个,[06:06] 银�呀,[06:07] 一直是在大家头上,[06:09] 整个的这个不散的,[06:10] 因为,[06:11] 如果要是你的,[06:12] 数据中心不能产生收益的话,[06:14] 那怎么办?[06:15] 那么你原来投的那些芯片,[06:16] 那些固定资产就是什么,[06:17] 打水漂了吗?[06:18] 所以这伤势呢,[06:20] 在英伟达,[06:21] 黄仁勋今年做的事,[06:23] 然后其中呢,[06:24] 在前段时间的时候,[06:25] 他为康威夫站台,[06:27] 因为他投资的云服务商,[06:29] 康威夫呢,[06:30] 再劝招抛售了。[06:31] 这就是他的一个,[06:32] 可能会产生的问题。[06:34] 出现震荡呢,[06:35] 是因为大家担心,[06:37] 巨额的算力投资,[06:38] 能否赚回成本。[06:39] 所以核心呢,[06:40] 不是AI突然失去价值,[06:42] 它有价值。[06:42] 关键是投资回报和,[06:44] 常占能力受到挑战。[06:45] 所以当时呢,[06:46] 就有康威夫呢,[06:48] 再劝招售抛售了。[06:49] 那么当时大家就判断,[06:51] 能不能衍生到其他的云产商。[06:53] 关键就是客户,[06:54] 是否买单,[06:55] 现金是不是够用,[06:56] 融资能否持续。[06:58] 如果三个都出现问题的话,[07:00] 就会有问题。[07:01] 所以我们要看,[07:02] 客户买单的话,[07:02] 就要看,[07:03] 没有需约约,[07:03] 有没有付费客户,[07:04] 有没有收入啊,[07:06] 总的来看的话呢,[07:07] 你比较下来,[07:09] 康威夫自由现金流,[07:10] 从一级度的付的,[07:11] 47.11亿,[07:12] 减少到二级度的付的,[07:14] 57.43,[07:16] 缺口扩大。[07:17] 就是你这持续的,[07:18] 不断往里头投入的话,[07:20] 你得有自由现金流,[07:21] 然后呢,[07:22] 还要看什么呢?[07:23] 有一个标准,[07:24] 大家觉得,[07:26] 谁的利率,[07:27] 可能会成为标准呢?[07:29] 国债利率,[07:29] 还是企业债利率?[07:30] 你们觉得呢?[07:32] 国债嘛,[07:33] 对吧?[07:33] 所以这里都有一个信用利差,[07:35] 信用利差呢,[07:36] AI部分企业债,[07:37] 10月15号报道的收益率呢,[07:39] 达到15.78,[07:41] 那你再看,[07:42] 每债收益率是多少钱?[07:43] 是不是5点多呀?[07:45] 一旦它扩大的话,[07:46] 请问,[07:47] 是不是风险在累积啊?[07:48] 而且意味着AI的企业债,[07:50] 借得成本太高了,[07:52] 所以这是在之前出现的问题,[07:54] 然后你在看,[07:56] 康威夫是一家什么公司,[07:57] 最早是以太坊挖矿,[08:00] B加下跌之后呢,[08:01] 开始利用手中的GPU,[08:02] 从图形渲染切入,[08:04] 最后在AI浪潮当中爆发,[08:06] 不造芯片,[08:06] 不自建机房,[08:07] 只是把英伟台GPU,[08:09] 装进租来的厂房,[08:10] 然后再用多年租赁合同,[08:12] 把算力转租给微软,[08:14] 亚马信OpioMata AI大厂,[08:16] 所以它正的就是利润,[08:18] 就是租金减折就减利息,[08:20] 然后相当于是借钱买房,[08:22] 收租的房东,[08:24] 那这一套最核心的,[08:25] 就是房子,[08:26] 你能租多久嘛?[08:28] 然后房子的核心,[08:29] 不是那个数据中心,[08:30] 土地,[08:31] 而是它的算力,[08:32] 所以如果说,[08:33] 房子折就20到50年,[08:36] 那GPU折就顶多5年,[08:38] 迭代快逝就有3年,[08:39] 所以一旦它的需求下降,[08:41] 光折就就能亏死它,[08:42] 你想知道,[08:43] 就是英伟达为了把芯片卖出去,[08:45] 他做了一个挺大风险的一个投资,[08:48] 这就是,[08:49] 那这门生意成立,[08:51] 钱永远记得到且便宜,[08:53] 那没得处加息呢?[08:54] 这个钱就会干嘛?[08:56] 便贵啊,[08:57] 对吧,算力需求只增不减,[08:59] 租赁价不下跌,[09:00] 那未来大家知道,[09:02] token一定会越来越便宜,[09:04] 就像以前的煤越来越便宜是一模一样,[09:07] 所以任意松动的都会直接现金流,[09:09] 它是重资产生意,[09:10] 现金流一断就转不动了,[09:12] 你知道我们现在要做生意的话,[09:14] 要做重资产还是轻资产呢?[09:16] 轻资产,[09:17] 你们现在出去玩,[09:18] 如果喜欢摄影的话,[09:19] 你们喜欢干嘛?[09:20] 买还是租,[09:21] 租相机,[09:22] 然后你不要重资产,[09:24] 要轻资产,[09:24] 还有一个事情呢,[09:26] 就是,[09:27] 英伟达早期只卖给超大云客户,[09:30] 因增速下降,[09:32] 转而开拓了什么AI云这些小的客户,[09:35] 然后这些小的客户呢,[09:36] 从今年二季度开始的话,[09:38] 他们的规模开始变大了,[09:41] 呃,[09:41] 就是首次超过了超大规模云客户,[09:45] 但是小企业基本面差,[09:46] 现金流不丰富,[09:47] 融资成本更高,[09:48] 风险明显更大,[09:50] 所以他自己呢,[09:51] 相当于英伟达当起了GPU的中央银行,[09:55] 能理解吗?[09:56] 就是借钱给客户买自己的GPU,[09:59] 一旦客户爆雷,[10:00] 那英伟达的财报就会,[10:02] 凭空多出一大笔亏损,[10:04] 然后英伟达一块Viv的关系是曖昧的,[10:08] 英伟达同时上的供应商,[10:09] 第二大股东,[10:10] 送一产能兜笛买家,[10:13] 所以谷歌Mata的残值,[10:14] 单保同样也不少,[10:16] 所以这里头就有了一个大的问题,[10:19] 那如果要是这些厂商,[10:20] 没有办法有盈利的话,[10:21] 它肯定是要单则的,[10:23] 而在这个财报当中呢,[10:26] 负了一句话,[10:27] 就是一旦需求放换,[10:29] 项目延期,[10:30] 隐性单保被激活,[10:32] 负助就会被搬进利润表,[10:34] 然后全球芯片分配权,[10:35] 高度绑定华盛项的个人能力,[10:37] 职业经济理人,[10:38] 很难附搁他的长期风险好堵,[10:40] 所以最近啊,[10:41] 又在探讨一件事情,[10:43] 是企业的创始人重要,[10:45] 还是管理者重要的问题?[10:47] 哎,这有什么关系啊?[10:49] 创始人和管理者,[10:50] 你觉得哪个更难?[10:53] 什么叫哪一个更难?[10:54] 创业者吗?[10:55] 那就要开拓精神特别的足,[10:57] 如果要是管理者,就守城嘛,[10:59] 所以现在,[11:00] 你说到底A.S.代是属于什么样的状态,[11:02] 还是创业呢?[11:03] 还属于守城呢?[11:04] 对吧?[11:04] 其实很明显,[11:05] 现在大家有一种说法,[11:07] 就是倾向于是企业家,[11:08] 而不是守城的管理者,[11:11] 就是这在英伟达的内部呢,[11:13] 常常体现的非常清晰的,[11:14] 所以特朗普呢,[11:15] 当然公开表示希望黄泳勋回去,[11:18] 他说不就是中国的美丽的姑娘出的问题吧?[11:22] 然后就算短期股价反弹,[11:25] 后续依然可能会有泄漠杀驴,[11:27] 回归需要美国两党国会出局时尚免死金牌,[11:30] 但是现任当务当中是不可能实现的,[11:32] 我非常赞同,[11:34] 就是是黄人勋,[11:35] 而不是白人勋,或者黑人勋,对吧?[11:37] 呵呵呵呵,[11:40] 很扎心哈,[11:41] 然后还有一个,[11:42] 所谓回归的原因就是我们刚刚说了,[11:44] 这是已经暴露出来是贝森特卢比奥为主力的,[11:49] 那贝森特更是有矛盾呢?[11:51] 你看商务部的部长叫卢特尼克,[11:53] 贝森特一直推动卢特尼克是要禁止,[11:56] 黄乐的一些公司的经营活动啊,[11:58] 但是一直没有做,[11:59] 而贝森特跟卢特尼克他俩自身是有矛盾的,[12:03] 去年关税站的时候就已经体现出这矛盾,[12:05] 我不知道大家有没有关注去年的关税站哈,[12:08] 然后还有就是呢,[12:10] 这是目的就是扫清账案,[12:13] 推动这个RAAC远程访问安全法案,[12:17] 就是他们属于这种叫包手牌的,[12:20] 然后进一步收进ASP的管制,[12:22] 切断通过第三国转口ASP的通道,[12:25] 把算力分配权力从创人手中,[12:27] 收归美国制度和国会监管之下,[12:29] 然后川普想干嘛,[12:31] 川普肯定想放飞自我嘛,对吧?[12:33] 所以贝森特呢,[12:34] 也要求因为大家必须得外部选拼自由,[12:38] 国会发起定正调查呀,[12:40] 所以黄仁勋离职呢,[12:41] 很大一部分的原因,[12:42] 就是他反对这个RAAC法案和新的犹罪者,[12:46] 他离开之后呢,[12:46] 组来就会大幅度下降,[12:48] 那么第二个原因,[12:50] 就是公司的治理层面的应约数,[12:53] 你会发现Mata的这个创始人不一样,[12:56] 他的投票权51%,[12:57] 然后英伟达呢,[12:58] 是叫一股一票的股权结构,[13:01] 没有所谓的AB,[13:04] 这种投票权,[13:04] 就是你是创始人,[13:06] 然后你的投票权的负能会多一些,[13:08] 然后黄仁勋的3.6%,[13:10] 根本没有办法阻挡董事会的内部逼公,[13:13] 所以也不行,[13:14] 那么股价下跌的话呢,[13:16] 可能给点这个需值来稳定股价,[13:19] 所以你想想,[13:19] 如果要是这些内部矛盾解决不了的话,[13:22] 那肯定是这个岗位到底谁来接,[13:25] 那就非常难,[13:26] 而且就算黄仁勋回去的话呢,[13:28] 美国对华强硬派不会消失的,[13:30] 国会情报机构的调查也不会停止,[13:33] 黄仁勋也不会再没有安全保障的前线回去,[13:36] 对吧,[13:36] 就是这么一个特点,[13:37] 所以这个概率非常低,[13:39] 那么影响是啥呢?[13:41] 第一个呢就是呢,[13:42] 有一种说法说,[13:43] 现在是后创始人时代了,[13:45] 大概率由职业经理人接管,[13:47] 精锋格的转向保守,[13:48] 这是一种,[13:49] 就是你知道,[13:50] 一旦他守成了之后,[13:52] 他就要把股票价格通过回购,[13:55] 把股票价格做高来回馈股东,[13:57] 就是他已经没有那么高的成长性了,[13:59] 精锋格转向保守,[14:01] 还有公共链的一价能力会削弱,[14:03] 预计到二零二八年大量HBM,[14:06] 经员产能,[14:08] 流向英伟打的竞争对手,[14:09] 像MDR这些,[14:11] 还有Google的芯片,[14:12] 对吧,[14:13] 客户依赖黄仁勋的个人信用的大规模信贷,[14:16] 单保生态会存在收缩风险,[14:18] 就我们刚才讲的事情,[14:19] 那么美国会进一步地升级芯片管制,[14:22] 第三国转口通道被收紧,[14:24] 所以我们目前看到消息了吗,[14:26] 国内现在,[14:27] 部分的AM模型机构开始限制对外服务下降模型了,[14:31] 听说了吗?[14:32] 我问了朋友,[14:33] 他说,[14:33] 我们有流的芯片有库存,[14:37] 但是想要做大规模的话,[14:39] 就不太可能了,[14:40] 那就要看国产地带了,[14:43] 那国产地带什么做出来呢?[14:44] 在我后的话,[14:46] 能是啥样,[14:46] 我觉得早晚的事,[14:48] 然后AI权益资产,[14:49] 就是股票面临重新定价,[14:52] 你让现在不是经济决定政治了,[14:55] 现在反而是政治在决定你的股价,[14:57] 所以这些矛盾,[14:58] 如果不能正向循环,[15:01] 互相循环的话,[15:02] 每股科技指数存在较大调整压力,[15:04] 市场需要大过之间政治层面达成妥协,[15:07] 才有可能会打破互相循环。[15:09] 那么,[15:10] 这就是我们看到的最近的事,[15:12] 所以短期不可能回去,[15:14] 然后股价出现极端崩坛的这种概率呢,[15:18] 如果要出现的话,[15:19] 极小概率受以黄泽勋无时全名誉的职位,[15:23] 安抚市场。[15:24] 那算力成为国家战略资产之后,[15:26] 个人掌握巨大算力分配权,[15:28] 遭遇制度收编的标定事件,[15:31] 所以有一种评价,[15:32] 我觉得非常的有道理就是,[15:35] 创始人野蛮充分,[15:36] 算力金融加杠杆的AI大跃进终结了。[15:40] 就大家会觉得AI可能会发展太快了,[15:44] 然后那算力芯片,[15:45] 你想想它折就又会那么的快,[15:47] 它可能会对这种大跃进的,[15:50] 会带来更大的风险。[15:52] 然后接下来就是咱们的国产大模型,[15:54] 你们评价一下,[15:55] 这我搜集的资料,[15:56] 因为我觉得你们应该比我要懂。[16:00] 就是,[16:01] 一个征留海外大模型成本大幅提升,[16:04] 然后没有办法借到东南亚训练自家模型。[16:07] 所以如果有这个访问新规的话,[16:10] 境外数据中心向中国等公司,[16:13] 提供超1200万TBP的算力虚申请许可。[16:16] 是这么回事吗?[16:17] 这应该是客观的,[16:18] 所以缺乏关客机的话,[16:21] 芯片制成只能停留在七纳米,[16:22] 至少落后两代,[16:24] 它们接下来就是1.3了嘛,对吧?[16:26] 国产HBM的产能不足,[16:28] 只能通过黑石获取。[16:30] 所以我觉得这个事情,[16:32] 如果要是从拜登时期就开始有人走私的话,[16:36] 然后在川普这时期,[16:38] 周一只眼,[16:38] B一只眼,[16:39] 那以后呢,[16:40] 如果利润极高的话,[16:42] 我相信还会有,[16:44] 对,还是会有的。[16:45] 所以我们就把这事情就作为了结。[16:49] 但是有一件事情,[16:50] 比特币在周末的时候大跌,[16:53] 就这几天嘛,突然掉了一大块,[16:55] 通常在周末的时候,[16:57] 这些比特币数字资产都是波动幅度小于工作日。[17:01] 那你说最近发生什么事了,[17:02] 不就是英伟达的事情吗?[17:04] 对吧?[17:05] 使得市场非常的脆弱,[17:07] 其实你知道这背后表现的是啥吗?[17:09] 就像我们刚才看黄金的问题的话,[17:12] 请问黄金的价格下跌是大家在卖,[17:16] 是不是也硬称了市场的流动性是偏紧的?[17:21] 是不是道理啊?[17:22] 那如果要是第一个黄上勋的事,[17:24] 第二个就是中区选举加密资产,[17:26] 作为川普支持的资产的话,[17:29] 那都会强到中任退。[17:31] 但是核心呢,[17:32] 就是流动性也是个问题,[17:34] 就是政治的势力会更强,[17:37] 那对市场的风险的这个感知度,[17:40] 敏感会更大一些,[17:41] 然后对美股大宗都有一定的领先性。[17:45] 所以有人会认为,[17:47] 这次的比特币的周末罕见大跌,[17:50] 就意味着可能美国的经济市场[17:52] 真要爆发什么呀?[17:54] 就违期了。[17:55] 那对我们的影响是啥呢?[17:57] 大家可能没感觉,[17:59] 就是在英伟达事件之前,[18:01] 咱们的A股就在跌了。[18:03] 然后英伟达事件爆发之后,[18:05] 跌得更厉害,[18:06] 就是金子而已。[18:08] 所以你要想让它再回去的话,[18:09] 我觉得这难度就非常的大。[18:11] 而且你们还不知道的一个情况,[18:15] 就是现在不光小散被套牢,[18:18] 很多的机构也在被套牢。[18:20] 今年七月份的时候,[18:22] 六七月份的时候,[18:22] 抱团科技无态多了。[18:24] 所以就发现他们买的筹码,[18:25] 价格是非常贵的。[18:27] 然后还有一个,[18:28] 我们股市可能会遇到问题的,[18:31] 就是10月经济数据全面放缓。[18:34] 哪个都放缓了呢?[18:35] 第一个就是财政账户里正在积累大量现金,[18:38] 就是10月财政性存款增加1.4万亿,[18:42] 接近去年同期的两倍。[18:44] 为什么这些钱放在财政的账户上,[18:47] 老师财政非常有钱,是吗?[18:50] 还是因为他们发了债,[18:52] 他们有了钱,对吧?[18:54] 这些钱得干嘛呀?[18:55] 得花出去才行。[18:57] 在私人需求偏弱时,[18:58] 财政增收与扩内需之间,[19:00] 可能会出现短期的冲突。[19:02] 所以当下是财政在蓄力,[19:04] 还是说明财政资金落地传导不偿有待验证?[19:08] 什么叫在蓄力呢?[19:09] 蓄力就意味着收的税越来越多了,[19:11] 所以财政存款多。[19:13] 大家想想啊,[19:14] 你的财政实力强了,[19:15] 下一步可以干嘛?[19:18] 可以发更多的债呀,[19:19] 这叫蓄力,[19:20] 明白了吗?[19:21] 那如果要是财政资金落地传导不偿,[19:25] 那就意味着,[19:26] 相当于借了债,发了债,[19:28] 并没有真正的项目投到实体当中。[19:31] 如果什么样的项目呢?[19:33] 就是今年主导的三心三旧,[19:36] 一共是六网建设。[19:39] 这是一个问题。[19:40] 还有,前十个月,[19:41] 固定资产投资预期下降8.1%,[19:44] 政策投放虽然有加码,[19:45] 但人不足以扭转售缩,[19:47] 就是那个六张网大概,[19:48] 没有发挥持续的作用。[19:50] 核心原因,你知道是啥吗?[19:52] 今年我们经济增速可以达标了,[19:54] 所以大家突然发现,[19:55] 不需要投那么多钱了,[19:56] 把钱留明年。[19:58] 生产端的生意普遍更难做,[20:00] 购金价格上涨7.9,[20:01] 出场价格上涨5.7,[20:03] 不分起的利润空间受几压?[20:06] 走弱连厂商较大规模的零售和[20:10] 饮食主帖开始明显增压。[20:12] 出口的强脱底有些吃力。[20:14] 明年有新年汽车,这些约束,[20:17] 所以叫汽车行业增加值几零点九。[20:22] 明年,如果遇到海外配额和关税的话,[20:25] 可能影响会更大。[20:26] 这篇文章,就是宁波港非常的忙碌,[20:30] 然后在那些夜店小吃,[20:32] 你发现生意好不好?[20:34] 不好吗?就是开心风话非常严重。[20:36] 然后也说明今年有一个事情,[20:39] 双十一,两个特点,[20:41] 第一个的搜索度下降了,[20:42] 搜索率80%,这是百度指数给的。[20:45] 然后还有10月7号,[20:46] 但13日1号综合电商销售额,[20:48] 同比增长2.4,[20:49] 星图数据来高尔大家的。[20:51] 然后双十一的两个亮点,[20:53] 第一个呢,直播卖AI,[20:55] 李佳琪在卖千问的月卡,[20:58] 听说了吗?[21:00] AI投肯专区啊这些,[21:01] 然后还有一个就是卖服务,[21:03] 加证,搬家,宠物,体检全都报单了。[21:08] 那宠物咱们说过呀,[21:09] 主打个陪伴价值嘛,情绪价值嘛,[21:12] 就能说一简直,[21:13] 截止10月30号,[21:14] 已经有1.5亿个服务订单在双十一产上,[21:18] 你们也不会买搬家,[21:20] 加证对吧,都不会买这些哈,[21:22] 我估计他是随时可退的,[21:23] 而其实也体现出来,[21:25] 人民日报说的,[21:26] 咱们现在消费就是过日子,[21:29] 啥叫过日子?[21:30] 衣服可能不用买那么多,[21:32] 吃着买了就行了,[21:33] 然后最近大家有听说了,[21:35] 现在猪肉的价格,[21:36] 跌的已经比菜价还便宜了,[21:40] 这个什么原因导致呢?[21:41] 原来我们讲CPI的时候其实说过的,[21:43] 养猪的业务是赔钱的,[21:44] 但是屠宰,加工这些他们,[21:47] 能够有点收入,[21:48] 然后弥补他们的收益,[21:50] 这些小的鸡羊厂商就扛不住了,[21:53] 然后我看到目前,[21:55] 就是猪肉价格还在走低的时候,[21:57] 但是猪肉的股份的公司,[21:59] 股票开始干嘛,上涨了,[22:01] 它都是提前反应的,[22:03] 所以猪肉价格到底什么时候能够涨?[22:06] 现在有一个往上走的趋势,[22:08] 还有就是10月的CPI,[22:10] 同比上涨近有0.7,[22:12] 这可是有国庆的黄金周的,[22:14] 拉动CPI的原因主要是能源,[22:16] 带存储的电子设备,[22:18] 比如大家说我要换个电脑,[22:20] 这个存储价格是高的,[22:21] 所以现在人民日报称现在的消费,[22:24] 叫纯过日子型的消费,[22:25] 最近GPMorgan有一个消费调研,[22:28] 他跑到哪去了,去深圳进行实际调研,[22:31] 他走访了霸王别鸡,[22:33] 影殖老铺黄金周大夫水费黄金市场,[22:36] 几乎全部的门店,[22:38] 与东鹏饮料、[22:40] SIMOIR交流采访了咖啡餐饮和[22:42] 量贩零食行业的专家,[22:45] 他说我们认为目前中国消费的市场,[22:47] 仍然重视性价比,[22:48] 对涨价是敌出的。[22:51] 还有健康户外,[22:53] 即差一块的产品的表现比较好,[22:54] 消费者为明确的功能设计,[22:57] 和工艺价值支付议价,[22:59] 基本上就这么一特点,[23:00] 你们其实跟市场脱离的是比较久的,[23:04] 因为你们好像也不买啥吧,[23:06] 双十一你们买点啥?[23:07] 别忘了,一键三连。</p></article></body></html>

@@ -1,0 +1,18 @@
+{
+  "key": "weibo",
+  "label": "微博",
+  "tool": "weibo_api",
+  "auth": "visitor+cookie",
+  "needs": [
+    "visitor SUB"
+  ],
+  "doc": "agent-specs/平台参考/weibo.md",
+  "base": "https://weibo.com",
+  "endpointCount": 16,
+  "loss": [
+    "响应体超过 4000 字被截断",
+    "只取首页，不翻页",
+    "响应头只留白名单，其余丢弃",
+    "游客 cookie 易失效；热搜无历史回溯"
+  ]
+}

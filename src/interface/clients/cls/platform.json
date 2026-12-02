@@ -1,0 +1,16 @@
+{
+  "key": "cls",
+  "label": "财联社",
+  "tool": "cls_api",
+  "auth": "none",
+  "needs": [],
+  "doc": "agent-specs/平台参考/cls.md",
+  "base": "https://www.cls.cn",
+  "endpointCount": 1,
+  "loss": [
+    "响应体超过 60000 字被截断",
+    "只取一页，last_time 翻页未接",
+    "只接滚动/电报一条线，深度稿与行情解读未接",
+    "签名算法随前端改版会变，失效时先去首页看它现在发什么 sign"
+  ]
+}

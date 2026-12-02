@@ -1,0 +1,19 @@
+{
+  "key": "bilibili",
+  "label": "B站",
+  "tool": "bilibili_api",
+  "auth": "cookie+wbi",
+  "needs": [
+    "cookie",
+    "buvid"
+  ],
+  "doc": "agent-specs/平台参考/bilibili.md",
+  "base": "https://api.bilibili.com",
+  "endpointCount": 17,
+  "loss": [
+    "响应体超过 4000 字被截断",
+    "只取首页，不翻页",
+    "响应头只留白名单，其余丢弃",
+    "wbi 签名失败时降级为无签名请求，可能 412"
+  ]
+}

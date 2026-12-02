@@ -1,0 +1,19 @@
+{
+  "key": "xueqiu",
+  "label": "雪球",
+  "tool": "xueqiu_api",
+  "auth": "cookie",
+  "needs": [
+    "u",
+    "xq_a_token"
+  ],
+  "doc": "agent-specs/平台参考/xueqiu.md",
+  "base": "https://stock.xueqiu.com",
+  "endpointCount": 2,
+  "loss": [
+    "响应体超过 4000 字被截断（quote 不会，hot 20 条约 7KB 会）",
+    "只取第一页，不翻页",
+    "hot 的 type=10 是一种口径（当前返回美股热门），A 股口径参数未验",
+    "社区域（statuses/hot、评论）有 WAF 挑战页，本客户端不碰"
+  ]
+}

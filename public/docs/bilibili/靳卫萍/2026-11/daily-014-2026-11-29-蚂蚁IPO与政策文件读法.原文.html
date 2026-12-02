@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>daily-014｜2026-11-29｜蚂蚁IPO、阿拉斯加会谈、共同富裕与三次分配、平台反垄断</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 23pt;
+  --track: -0.5pt;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 12pt;
+  --body-lh: 20pt;
+  --title-size: 18pt;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 15pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14pt;
+  line-height: 21pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 10.5pt;
+  line-height: 16pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 12pt;
+  line-height: 20pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+body { background:#fff; margin:0; }
+article.doc { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+article.doc h1 { font-size: 20px; }
+article.doc .meta { color:#666; font-size: 12px; margin-bottom: 16px; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>平台：bilibili</li>
+<li>人物：靳卫萍（mid 504018708）</li>
+<li>原始链接：https://www.bilibili.com/video/BV1hU1MzrEcV</li>
+<li>发布时间：2026-11-29 08:00（东八区）</li>
+<li>时长：18:21｜充电专属，无平台字幕，音轨 15,306,281 字节，用 faster-whisper small 本地转写（560 行 / 10,274 字符）</li>
+</ul>
+<p>说明：以下为 ASR 原文，一字未改。她口音与专有名词导致多处错字，常见对照见文末表格（不改正文）。</p>
+<p>---</p>
+<p>[00:00] 2021年还有什么事儿啊?你们都没经历过。[00:03] 央视在2012年1月31号导了一个节目叫《公募基金要证本清源》。[00:08] 你知道那时候是什么时候吗?[00:10] 那时候是青年人躺赢的时候,[00:13] 什么张坤啊,你去看张坤是谁?[00:15] 是一个大的公募基金的管理者吧,金方达的,对。[00:19] 关键是那个时候,就是,你要2021年再往前导的是什么事儿吗?[00:23] 就是2020年的10月23号,马云在外参峰会讲话。[00:28] 对吧,当时是马亦科技要上市,原来叫马亦金服。[00:33] 后来感受马亦科技,为啥呢?[00:34] 因为金融服务要依赖于实力经济的,[00:37] 所以它的弹性不大,能力解码,利润没有那么高。[00:40] 但是改了个名叫马亦科技,而马亦科技的话,想象空间就大了吧。[00:45] 所以当时都在赌马亦金服上市,[00:48] 然后马亦金服68.8的原始股的话,[00:51] 你能买到吗?很难买得到。[00:53] 但是你可以参加,叫马亦占配基金。[00:57] 啥意思呢?就是马亦占配基金,[00:59] 你就是在支付网上就可以买。[01:01] 就是你不能直接买马亦的IPO的个股,[01:06] 但是你可以干嘛呀?[01:08] 你可以稽少成多呀。[01:09] 我配成这个基金之后,[01:11] 我就要把这钱直接捅到一起去买马亦基金,[01:15] 马亦占配,什么叫占配?[01:18] 封闭78个月,[01:20] 就是你增加了一个渠道可以买,[01:22] 在支付网上买基金。[01:23] 那时候我大概又投了个二十多万嘛,[01:26] 每天晚上睡觉之前一刷,[01:28] 哇,基金盈利5千7千。[01:31] 就是2020年的9月10月那段时间。[01:37] 然后10月23号马亦在外灯峰会讲话,[01:40] 11月初的时候,马亦被暂停了IPO。[01:43] 对,就这点事儿。[01:44] 然后当时大家就要求退。[01:46] 退的话呢,你想想,人是有惯性的。[01:50] 你从马亦占配基金退出来了,[01:52] 但是你还会惯性的买支付网上其他的公务基金。[01:56] 那时候也很盈利啊,[01:57] 一直到了什么时候开始反转了呢?[01:59] 就是那年的过年之后,[02:01] 开始交易了以后,[02:02] 每天跌5千,[02:03] 每天跌7千。[02:06] 就是那时候。[02:06] 所以1月份的时候,[02:08] 当时央视就发了一个节目叫要证本清源。[02:12] 所谓的证本清源指的就是,[02:15] 都错了。[02:15] 青年人如果要是看张坤,[02:18] 那时候叫爱坤永流行啊,[02:20] 一个爱豆你知道吗?[02:22] 就是那种粉丝大大的阿不主文,[02:24] 就是他。[02:25] 你觉得年轻人会好好学习吗?[02:27] 好好工作吗?[02:29] 对啊,甚至后来张坤想去参加综艺节目都被禁止了。[02:36] 因为他是传播效应太快了,[02:37] 太大了。[02:39] 然后公务基金证本清源之后,[02:40] 马上就该过节了,过春节。[02:42] 反而那段时间,[02:43] 公务基金长得又特别的不好,[02:45] 又赔回去了。[02:46] 但是最终还是挣了点。[02:48] 再往后的话,[02:49] 阿拉斯加会谈,[02:50] 阿拉斯加会谈的时候,[02:51] 你们那时候太小了。[02:53] 杨洁篪讲了中国不吃那一套,[02:56] 有没有印象?[02:57] 为啥呢?[02:58] 因为通常中美在谈判的时候,[03:01] 美国人喜欢要面子,[03:02] 我们喜欢要理子。[03:03] 但是这次的话呢,[03:04] 理子面子我们都想要。[03:06] 说什么意思呢?[03:07] 其实他还讲了一句话,[03:09] 就我们把你们想得太好了。[03:11] 什么意思呢?[03:12] 在2020年1月15号,[03:14] 那是在川普第一任期的时候,[03:16] 我们达成了跟美国的贸易协议。[03:19] 其中呢,[03:19] 不光要比2017年都买2000亿的产品,[03:23] 同时呢,[03:24] 我们还要有白名单之下的金融开放。[03:29] 所以在2021月15号之后,[03:32] 我们的这个蚂蚁IPO的速度就非常快了。[03:37] 还有一个事情啊,[03:38] 就是在2020年1月14号,[03:41] 钱锋雷被砍伤,[03:43] 钱锋雷是宁波人,[03:44] 超级有钱。[03:46] 他在上高中的时候就被开除了,[03:49] 那他的钱怎么来?[03:51] 外号叫钱多多嘛,[03:52] 钱非常多。[03:53] 他后来回学校的时候呢,[03:55] 给全班的同学送iPhone5,[03:59] 然后iPhone6出来的时候呢,[04:00] 有人提醒他说,[04:02] 他说,[04:02] 对,钱总iPhone6出来了,[04:03] 他给全年级的人送iPhone6。[04:06] 你希望不像有这样一个同学?[04:09] 肯定希望啊。[04:10] 所以你说这人是谁?[04:11] 为什么他在2020年10月10号被打伤?[04:14] 他呢,[04:15] 就是在右下角那图,[04:17] 是当时2014年阿黎在美国上市,[04:20] 就在马云身边,[04:21] 他是个典型的白手套。[04:23] 那么这次呢,[04:23] 蚂蚁金服要上市了,[04:25] 他充当的角色叫股市叠马仔。[04:28] 啥意思呢?[04:28] 带颗礼财帮大家融资。[04:31] 为什么要带颗礼财的白手套嘛?[04:33] 为什么要融资呢?[04:34] 我问大家,[04:35] 若是68.8的元素股,[04:36] 按照一倍的盈利,[04:38] 可以300块钱一股的话,[04:39] 请问你要不要借钱打新股?[04:42] 要吗?[04:43] 肯定要啊。[04:44] 大家可能对这个没有逻辑,[04:45] 没有认知啊。[04:46] 长新科技上市的时候,[04:49] 你要想打得多,[04:50] 你的账上的钱一定得多才行。[04:53] 明白了吗?[04:54] 你才有中签的概率啊,[04:55] 否则的话你就没有资格。[04:57] 像以随便买万达的资产,[05:00] 然后一边用杠杆融资赌蚂蚁金服上市。[05:03] 只要上市了套现离场,[05:05] 就可以挣一大笔。[05:06] 你知道当时传出蚂蚁要上市的时候,[05:10] 然后浙江、杭州的岳母、[05:13] 丈母娘找女剧的标准都是找蚂蚁的人,[05:16] 听说过吗?[05:16] 找阿里的人。[05:18] 然后当时在7月份迅速的过会上市IPO,[05:22] 准备要上市的时候,[05:24] 整个阿里的人都疯掉了,[05:25] 因为会诞生出来很多千万福翁,[05:28] 2020年啊。[05:29] 所以说为什么会反转呢?[05:31] 为什么就马云在外参峰会讲话了呀?[05:34] 马云在参峰会干嘛了?[05:35] 简单来说,把传统金融给骂了一个一塌糊涂。[05:39] 说银行就是荡铺。[05:41] 他讲话的同台讲演的人都是传统金融的代表,[05:45] 完了以后他大骂,[05:47] 传统金融是一无事处。[05:51] 你不觉得有点疯吗?[05:52] 我们看到安斯拉罗比克上市已经有了这样的一个炸弹了,[05:55] 就这么点特点。[05:57] 这是马云的事。[05:59] 然后2021年你知道还有什么事吗?[06:02] 当时阿拉斯亚会谈,[06:05] 我们把你想得太好了,[06:06] 就是我用买东西,[06:08] 又金融办开放,[06:10] 把美国人想得太好了,[06:11] 因为其实民主党上来之后,[06:13] 想要我们金融全部开放。[06:15] 那三号号的话就是拼多多的老板黄征选择退休。[06:18] 认识这个人吗?[06:19] 四十多岁选择退休。[06:21] 从事生命科学研究,[06:22] 其实就是链单。[06:24] 你也可以链单,[06:25] 早睡早起就再链单。[06:27] 中欧投资体协议暂停,[06:28] 这是不讲的是欧洲世纪运河大塞船,[06:31] 讲的是不是一带路的一带还是一路?[06:34] 抵制HM新疆棉花一路吧。[06:37] 这就是民主党惯友的答法。[06:40] 所以我告诉大家,[06:41] 提出一带路倡议的是习总,[06:44] 但是最早提出一带路想法的居然是希拉里。[06:48] 就是他想通过外围包围中国吗?[06:50] 就是民主党包括印太框架。[06:53] 你去看都是民主党在的时候做的事。[06:55] 然后拜登首秀曹显发了导弹,[06:58] 当时你看我们伊朗还签订了25年的投资协议,[07:01] 对吧?[07:01] 后来有了阿里被罚182亿。[07:03] 当时罚阿里的时候告诉大家有一个官媒用的词汇,[07:07] 叫扯袖子也是用爱护。[07:10] 这是人民内部矛盾还是内外矛盾?[07:12] 扯袖子啊,[07:13] 对吧?[07:14] 你走错路了,[07:14] 给你揪揪偏呀。[07:16] 什么叫内外矛盾?[07:17] 滴滴抢跑上市就是内外矛盾。[07:21] 当时,[07:21] 你们知道滴滴抢跑上市吗?[07:23] 在建党百年当时的头一天,[07:26] 抢跑上市。[07:27] 就我们这边在审查他,[07:29] 然后就禁止了他的新用户的注册。[07:32] 然后美国那边有一些基金,[07:35] 有一些指数就把它纳入了购买的对象。[07:38] 就我们仅止他的新用户注册,[07:41] 在打压他的股价。[07:42] 然后那边在干嘛呀?[07:44] 再把它纳入一些基金的购买的对象。[07:47] 纳入指数了嘛,[07:48] 富士罗素。[07:49] 所以这样的话呢,[07:50] 就可以有利于台上他的股价。[07:52] 这就是资本跟国内权力的对抗嘛。[07:54] 所以这是内外矛盾。[07:55] 那大家能不能感受一下,[07:57] 原来像拼多多呀,[07:58] 像阿里呀,[07:59] 都在美国上市。[08:01] 美国上市打压你的股价,[08:03] 会不会传导到国内呀?[08:05] 这些公司的扩张啊,[08:07] 还有生育啊,[08:07] 你觉得会好吗?[08:09] 不好的,[08:09] 所以这就是中概股。[08:11] 后来经历了这段之后,[08:13] 中概股慢慢都回国上市了,[08:14] 回港股上市。[08:16] 这就是一个过程啊。[08:17] 然后大家还有哪些是去看的?[08:20] 七普数据吧。[08:22] 人口总和生育率那时候是1.06。[08:25] 后来就有了教育双减,[08:27] 还记得教育双减吗?[08:29] 那时候大家培训就线下转向了地下,对吧?[08:32] 你知道什么时候开始反转吗?[08:34] 教育双减什么时候被反转呢?[08:35] 知道吗?[08:36] 2022年12月15号,[08:38] 有一个叫中共中央国务院发的文件,[08:40] 叫扩大内需战略过来刚刚要2022-2035。[08:46] 你查这种肯定有的,[08:47] 里头有一句话,[08:48] 就要规范民办教育发展。[08:52] 对,[08:53] 第二天我的朋友圈出现了學尔斯的广告,[08:56] 不知道为什么印象这么深吗?[08:58] 就是2022年的12月15号出现的,[09:01] 也就是整个的教育双减,[09:02] 只持续了一年多,[09:05] 就没了,[09:06] 但是它又不能公开说,[09:08] 我告诉大家,[09:09] 教育双减很对的,[09:10] 你觉得现在刷题,[09:12] 小孩每天早上那么辛苦起床熬夜去刷题,[09:15] 你觉得还有意义吗?[09:18] 你不觉得很有远见吗?[09:22] 是不是这道理啊?[09:24] 反正我觉得那个时候影响大家声誉的,[09:27] 因为你人口总和声音在7普数据当中就有1.06,[09:32] 一对夫妇生2.1个小孩,[09:33] 人不总量可以不变,[09:35] 但是也是1.06那太低了,[09:37] 当时影响大家声誉的三座大山,[09:39] 第一个是房子,第二是教育,[09:40] 第三个是医疗嘛,[09:42] 所以教育双减,[09:43] 这是针对的这个事情,[09:44] 然后再往后的话呢,[09:45] 就是8月17号提出共同富裕,[09:48] 以及8月17号政治局会上提出了第三次分配,[09:51] 再往后9月2号阿里捐了1000亿成立共同富裕基金,[09:56] 这都是连在一起的,[09:58] 什么叫第三次分配?[10:00] 我们有几次分配?[10:01] 什么叫第三次分配?[10:03] 对,第三次分配捐赠吧,[10:05] 第一次分配是暗牢分配,[10:06] 每组多种生产药素参与分配,[10:09] 我告诉大家,[10:10] 千万不要以劳动作为生产药素,[10:12] 你们参与分配,[10:14] 你看看别的,[10:15] 有什么其他生产药素呢?[10:16] 老师我们家没地,[10:18] 没资本对吧?[10:19] 支持你的有吧,[10:20] 技术的有吧,[10:21] 2020年4月份,[10:23] 咱们是把,[10:25] 几种生产药素都纳入了分配的对象,[10:28] 去看嘛,[10:29] 所以你要拼命的拥有那个生产药素,[10:32] 不要光耀劳动,[10:34] 是吧,有知识吧,[10:35] 我已经有数据,[10:36] 那第二次分配是税收转移支付,[10:40] 我想问大家的是,[10:40] 你觉得当下中国应该以第几次分配为主?[10:44] 第一次,第二次而第三次,[10:46] 这篇插到底在哪儿?[10:48] 我给大家揭秘一下,[10:50] 秘密就在这个里头,[10:52] 文章的发表是2021年10月15号,[10:55] 在这篇文章当中,[10:57] 就是叫扎实推动共同富裕,[10:59] 里头写了一个叫,[11:03] 第一个,合理调节过高收入,[11:05] 完善个人所的税制度,[11:06] 规范资本性所的管理。[11:09] 这是第几次分配,[11:10] 税收嘛,对不对啊?[11:12] 第二个,要基于文童推进方便立法科改革,[11:15] 做好试炼工作,[11:16] 第几次,第二次啊,[11:20] 加大消费环节税收调节力度,[11:22] 研究扩大消费税征收范围,[11:24] 第几次,第二次,[11:27] 第四,才是加强公益慈善事业规范管理,[11:30] 完善税收优惠政策,[11:32] 鼓励高收人群和企业更多回报社会,[11:35] 这有点第三次的感觉了吧。[11:37] 那么接下来,还有要清理规范不合理收入,[11:40] 加大对垄断行业国有企业的收入分配管理,[11:43] 整顿收入分配秩序,[11:44] 清理界改革致命变现增加高管收入等分配乱象,[11:48] 就是有点那个叫股权收入啊,这些啊,高管收入。[11:52] 要坚决取缔非法收入,[11:54] 坚决遏制前权交易,[11:55] 打击内幕交易,[11:56] 操纵股市,[11:57] 财务造假,[11:58] 偷税漏税等,[11:59] 获取非法收入行为,[12:01] 这就是违法的啦。[12:03] 我想说的是,[12:04] 在这篇文章当中,[12:06] 大家觉得主要在讲什么?[12:08] 第二次分配,还是第一次?[12:12] 那显然是第二次分配最多了吧,[12:14] 尤其第一条叫资本性所得。[12:16] 你要是站在2021年的时候,[12:18] 你知道咱们当时在干嘛?[12:20] 叫平台企业反垄断和加强监管。[12:23] 也就是你从那个时间往前放的时候,[12:26] 谁挣钱最多?[12:28] 就是互联网。[12:30] 明白了吗?[12:31] 互联网挣得最多。[12:33] 那阿里是什么样的特性?[12:37] 阿里,[12:37] 是不是属于互联网企业?[12:39] 对吧?[12:40] 如果要是资本性所得的话,[12:43] 你们当时打那个什么魔兽争霸,[12:46] 有打过吗?[12:48] 那一张皮肤卖的就很贵啊。[12:50] 你要被资本性所得的话,[12:52] 你觉得你会争的多还是少?[12:54] 天天争月月争,年年争。[12:56] 这是第一种选择,[12:57] 第二种选择是阿里,[12:59] 捐了一千亿成立共同富裕基金。[13:01] 然后同训先后捐了五百,[13:03] 也就是一共一千亿成立共同富裕基金。[13:06] 这是自己捐给自己。[13:08] 哪个更好?[13:10] 肯定后者好呀![13:12] 你现在发现了吗?[13:13] 那时候8月17号,[13:14] 应该来说扎实推动共同富裕这篇文章已经成形了。[13:18] 大家再看,[13:19] 记着看这篇文章。[13:21] 里头提到了房间税立法和改革,[13:23] 看见了吗?[13:25] 这是10月15号,[13:27] 在10月23号的时候发生一件事情,[13:30] 我们要知道,[13:31] 全国人大常委会开会一般是在双月数。[13:35] 那年是2月23号,[13:37] 全国大常委会开会了,[13:39] 提出要关于授权国务院在部分地区开展房内税改革试点工作的决定。[13:46] 你们知道,[13:47] 以前我们搞房内税试点有几个地方吗?[13:51] 不知道吧?[13:52] 一个是重庆,[13:53] 一个是上海。[13:54] 然后争完了之后,[13:55] 其实跟脑氧氧一样,[13:56] 没有那么高。[13:57] 关键是,[13:58] 在这个会上要再增加10个试点。[14:01] 那你觉得地方政府开心吗?[14:04] 肯定开心吗?[14:05] 地方政府卖不了土地了,[14:06] 但是它可以征税,[14:08] 那有钱呀![14:09] 对吧?[14:09] 那我问大家,[14:10] 对于房价你觉得是好事还是坏事?[14:13] 坏事。[14:14] 而2021年房价开始下跌了。[14:17] 对吧?[14:18] 所以我当时就很奇怪呀,[14:20] 结果,[14:20] 大家再往后看。[14:21] 在2023年3月16号,[14:23] 财政部讲,[14:24] 今年内不具备扩大房内税改革试点城市的条件。[14:29] 就干嘛呀?[14:30] 就暂缓了。[14:31] 房内税到底应该怎么征收?[14:33] 看见了吗?[14:33] 2023年9月18号,[14:35] 房内税立法暂缓。[14:36] 这是谁呢?[14:37] 全国人大立法委员会的声明。[14:41] 这一暂缓至少是五年。[14:43] 这就是最客观的依据。[14:45] 明白了吗?[14:46] 客观的依据就在这。[14:48] 其他的,[14:49] 这就是跟政策,[14:50] 你看五年前的政策,[14:51] 你就是那个特别清楚。[14:53] 再给大家看一个有意思的事。[14:55] 2020-2021,[14:56] 叫平台写翻轮转家人监管。[14:58] 先我们要说的就是,[14:59] 咱们装置属于开会,[15:02] 每年讨论宏观经济的议题的,[15:05] 每年只有三次。[15:06] 一个是4月底,[15:07] 一个是7月底,[15:08] 一个是12月初。[15:09] 大家一定要清楚。[15:11] 现在11月底了,[15:12] 然后再过几天,[15:14] 12月初的时候,[15:15] 避开装置属于会讨论明年的经济。[15:18] 讨论完了之后,[15:20] 会有12月中旬的中央经济工作会议,[15:23] 针对的就是明年开两会的问题。[15:26] 这就是咱们这几次重要的经济会议。[15:29] 在2022年的中央政治会上,[15:32] 提出要强化反垄断和防止自捧序扩张。[15:36] 然后到了2021年12月,[15:38] 提出要正确认识和把握资本的特性行为规律。[15:42] 请问,[15:43] 都讲平台资本,[15:44] 有没有发生变化?[15:47] 有吧![15:49] 然后你再看,[15:50] 2020年4月29号,[15:51] 庄政局开会,[15:52] 提出要大力发展数字经济,[15:54] 提升常态化监管水平,[15:56] 知识平台企业在引领发展创造就业国际竞争中,[15:59] 大显深受。[16:01] 抓住全球产业结构和布局调整过程中,[16:04] 预的新机遇,[16:05] 勇于开辟新领域,[16:06] 制胜新再到。[16:07] 请问对平台企业反转家人监管,[16:11] 对资本的监管还有没有了?[16:13] 没了![16:14] 明白了吗?[16:15] 说,这啥意思啊?[16:16] 我跟你说,[16:17] 我就是从2020年4月29号开始跟,[16:20] 专家智库找上我,[16:22] 然后让我赶紧做解读。[16:24] 他说,[16:25] 季老师为什么4月29号这文件突然转了呢?[16:27] 我说,你往前看,[16:29] 是2021年12月转的。[16:32] 所谓的要正确认识,[16:33] 就意味着以前认识干嘛呀?[16:35] 明白了吗?[16:36] 那时候转的,[16:38] 所谓的平台企业的红绿灯和黄灯的关系,[16:40] 你们可能不知道,[16:42] 红灯是政治,[16:43] 绿灯是经济,[16:44] 红灯是要有界限的,[16:46] 绿灯是大型旗刀,[16:48] 是没有关系的,[16:49] 黄灯是社会舆论。[16:51] 明白了吗?[16:52] 所以就是,[16:53] 讲4月29号的,[16:54] 全是绿灯,[16:56] 有没有感受一下?[16:57] 对吧?[16:58] 你说,这有什么差别?[16:59] 我告诉大家,非常清晰。[17:01] 平台企业,[17:01] 凡人家是监管,[17:02] 因为那是12月的装置集会,[17:04] 针对的是2021年。[17:06] 2021年的12月,[17:08] 要正确认识这么的行为规律,[17:10] 指的应该针对是哪儿呀?[17:12] 是2022年,[17:13] 而2022年是要干啥的?[17:16] 打汇的![17:17] 那年4月29号,[17:19] 庄政局开会的时候,[17:20] 提出我们经济下行,[17:21] 受到了黑天鹅与灰犀牛的影响,[17:23] 这是两种动物,[17:25] 第一次出现在了,[17:26] 庄政局的通告里头。[17:29] 黑天鹅,[17:29] 咱们学校的黑天鹅,[17:32] 黑天鹅就是突发事件,[17:33] 因为那个时候,[17:34] 俄国冲突开始了。[17:35] 2022年,[17:36] 还有这黑天鹅事件,[17:37] 大家没想象到的,[17:38] 就是上海疫情。[17:40] 如果你当时在上海,[17:42] 苦不堪言吧?[17:44] 对吧?[17:45] 2023月、4月、5月,[17:46] 上海疫情,[17:47] 那么黑天鹅是这些,[17:49] 灰犀牛指的是什么?[17:50] 就是美人储加息,[17:52] 因为美人储,[17:53] 一定是要加息的。[17:54] 什么时候加,[17:55] 加多大幅度不确定?[17:56] 这就是叫灰犀牛,[17:57] 我们现在又在经历什么呀?[18:00] 灰犀牛,[18:01] 反而美人储加,[18:02] 就是加的很难。[18:04] 所以接下来,[18:06] 这个好多事情啊,[18:07] 就是非常清晰的。[18:09] 这是我们讲的,[18:10] 第三的分配,[18:11] 下次再说吧,[18:12] 好不好?[18:14] 好吧,[18:14] 下次我们继续啊,[18:15] 好,[18:16] 谢谢大家。[18:17] 别忘了,[18:18] 一见三年。---</p>
+<h2>ASR 错字对照（不改正文）</h2>
+<table class="md"><thead><tr><th>转写</th><th>应为</th></tr></thead><tbody>
+<tr><td>马亦 / 马亦金服 / 马亦科技</td><td>蚂蚁 / 蚂蚁金服 / 蚂蚁科技</td></tr>
+<tr><td>马亦占配基金</td><td>蚂蚁战配基金</td></tr>
+<tr><td>外参峰会 / 参峰会</td><td>外滩峰会</td></tr>
+<tr><td>稽少成多</td><td>积少成多</td></tr>
+<tr><td>公务基金 / 公募基金要证本清源</td><td>公募基金／正本清源</td></tr>
+<tr><td>安斯拉罗比克</td><td>Anthropic</td></tr>
+<tr><td>阿拉斯亚会谈</td><td>阿拉斯加会谈</td></tr>
+<tr><td>链单</td><td>炼丹</td></tr>
+<tr><td>中欧投资体协议</td><td>中欧投资协定</td></tr>
+<tr><td>欧洲世纪运河大塞船</td><td>苏伊士运河大塞船</td></tr>
+<tr><td>抵制HM新疆棉花</td><td>抵制 H&amp;M（新疆棉）</td></tr>
+<tr><td>拜登首秀曹显发了导弹</td><td>拜登首访／（原句不明，存疑）</td></tr>
+<tr><td>扯袖子也是用爱护</td><td>扯袖子也是一种爱护</td></tr>
+<tr><td>富士罗素</td><td>富时罗素</td></tr>
+<tr><td>教育双减 / 双减</td><td>双减</td></tr>
+<tr><td>學尔斯</td><td>学而思</td></tr>
+<tr><td>房间税 / 房内税</td><td>房地产税</td></tr>
+<tr><td>装置属于会 / 庄政局 / 装置集会</td><td>政治局会议</td></tr>
+<tr><td>平台写翻轮转家人监管</td><td>平台反垄断与常态化监管</td></tr>
+<tr><td>防止自捧序扩张</td><td>防止资本无序扩张</td></tr>
+<tr><td>美人储</td><td>美联储</td></tr>
+<tr><td>打汇</td><td>打灰（原文&quot;打汇&quot;，指打灰犀牛，存疑）</td></tr>
+<tr><td>一见三年</td><td>一键三连</td></tr>
+</tbody></table></article></body></html>

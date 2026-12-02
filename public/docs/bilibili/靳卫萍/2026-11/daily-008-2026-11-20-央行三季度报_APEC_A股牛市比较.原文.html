@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-11-20 央行三季度报_APEC_A股牛市比较（原文/逐字稿）</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 23pt;
+  --track: -0.5pt;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 12pt;
+  --body-lh: 20pt;
+  --title-size: 18pt;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 15pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14pt;
+  line-height: 21pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 10.5pt;
+  line-height: 16pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 12pt;
+  line-height: 20pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+body { background:#fff; margin:0; }
+article.doc { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+article.doc h1 { font-size: 20px; }
+article.doc .meta { color:#666; font-size: 12px; margin-bottom: 16px; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>来源：https://www.bilibili.com/video/BV1ZesY6sEzC</li>
+<li>时长：22:54</li>
+<li>抓取方式：音频下载 + faster-whisper small 转写（无 AI 字幕，充电专属）</li>
+<li>抓取时间：2026-11-25</li>
+<li>处理：仅去空行，未改字；同音字错误保留，见总结里的&quot;我的打靶&quot;</li>
+</ul>
+<p>---</p>
+<p>[00:00] 那说接下来我们的政策会不会更加的扩张?[00:05] 好多人天天问这问题,[00:07] 我们就要换查每年有货币政策的执行报告。[00:11] 那么最近刚刚公布的这个第三季度的货币政策执行报告呢,[00:16] 是说,就是有一些变化,[00:17] 比如说在第二季度提到即时谋划出台务实管用增量政策,[00:23] 然后变成了发挥存量政策与增量政策集成效应。[00:27] 这样说明什么?[00:29] 还会有更多的增量政策吗?[00:31] 没了,就宽松的意愿会下降的。[00:34] 为啥呢?[00:35] 就是我们今年的经济增长目标是可以差不多了。[00:38] 然后利率方面的话呢,[00:39] 我们是把原来的七天逆回购,[00:42] 某定成了隔夜逆回购。[00:44] 所以未来的改革方向呢,[00:46] 就是LPR是一年和五年的,[00:50] 然后短期贷款、中长期的贷款的定价要进行分开。[00:54] 因为LPR有一年的有五年记以上的,[00:58] 那还有隔夜的,还有七天逆回购的。[01:01] 对不对啊?[01:02] 所以他相对把利率干嘛了?[01:05] 结构化了,而不是整齐化一。[01:08] 所以就意味着LPR作为优惠贷款利率降低的可能性就小了。[01:14] 这大家能理解吗?[01:16] 还有一件事情呢,[01:17] 就是国债利息免征所得税,[01:19] 这是在这次报告提到的。[01:21] 所以一旦说国债利息免征所得税这事情原来是免征的,[01:27] 现在恢复正常要开征了,[01:29] 请问这对国债的影响是啥?[01:33] 国债价格就走低了呀,国债利率就走高了。[01:36] 就像去年8月份增值税恢复征所的先例,[01:39] 经济债势波动的很大就来自于这样一个交易的预期。[01:43] 所以总体而言呀,[01:44] 你们可能没感觉到国家在拼命的找钱,[01:48] 你不把钱找出来,[01:49] 你说未来有恩格斯停顿,[01:53] 有失业率,[01:56] 有各种各样的要化债,[01:59] 那这些钱从哪来呢?[02:00] 所以现在国家在找钱,[02:01] 美国怎么办啊?[02:03] 美国特别简单,[02:03] 一家戏钱都回来了。[02:06] 你有没有发现,[02:06] 只要你用美元,[02:08] 你就是美国的经济知名地,[02:10] 咱们有知名地吗?[02:11] 没有啊,[02:12] 对不对啊,[02:13] 所以这就是不一样啊。[02:15] 除了这个的话,[02:16] 接下来还有一个重要的经济热点,[02:19] 就是在最近召开的会,[02:22] APAC会,[02:23] 然后我把这张图给大家放进来,[02:25] 主要是让大家了解一下,[02:27] 这初中是一个经济论坛,[02:29] 不是强制约束力的条约组织,[02:32] 自主自愿协商一致,[02:34] 没有法律的强制义务跟金砖类似,[02:37] 但是底层出发点差异很大,[02:40] 这是就是每个国家,[02:41] APAC他们的想法是必要的。[02:44] 当时我在裸裂的时候,[02:45] 今年不有四个特别重要的会吗?[02:48] 然后最具想象力的就是今年这会,[02:50] 因为中美俄三位领导人确定要干嘛呀?[02:54] 要出席呀![02:55] 那会谈啥呢?[02:56] 当时是想的会谈AI,[02:59] 而深圳的AI硬件,[03:00] 无一会成万众总部的焦点,[03:02] 所以当时大家还在幻想在APAC召开之前,[03:06] 我们的这些什么光啊,[03:09] 光东西啊,[03:10] 这些能够大涨一轮。[03:12] 涨了吗?[03:14] 没有啊,不就英伟的啊。[03:15] 然后接下来还有G20会,[03:17] G20会是既期倡议发起的,[03:20] 是在97年加入金融危机,[03:22] 最初是财长和央行的会议。[03:25] 2008年升级为首脑峰会,[03:28] 在2008年10月11号,[03:31] 咱们第一次中国啊,[03:33] 参加了G20的会,[03:35] 然后在那会上呢,[03:37] 目的是啥?[03:38] 就是让发展中国家来帮发达国家解决债务发展的问题。[03:43] 其实就是08年次的危机之后,[03:45] 美国要救金融的话,[03:47] 发债谁来买的问题?[03:50] 咱们就是从08年开始买的。[03:51] 当时提出救美国救内救中国,[03:54] 就是那时候。[03:55] 那是2008年的10月11号,[03:59] 它呢是非正式的,无强制约束的。[04:03] 那这次呢,[04:04] 贝森特和特朗普到底会干嘛?[04:06] 不知道,会不会说咱的中国的出口顺差呀,[04:09] 人民被低估作为议题来炒作?[04:12] 那就不清楚了。[04:14] 包括呢,在这次中美首会晤之前,[04:17] 中美副部级的谈判已经完成了,[04:19] 谈的就是AI对话机制等等。[04:21] 所以接下来,[04:21] 川普在G20会上会谈啥?[04:24] 那我们就得跟着事情去看。[04:26] 好多事情,[04:27] 你想想,原来想的APEC可以应价涨一涨,[04:30] 长江村主上市,对吧?[04:32] 你发现这个都没实现。[04:34] 那说这次主要谈啥呢?[04:36] 这次啊,APEC会尝试跟中美俄的[04:39] 三国首脑首次面对面是分开的。[04:43] 你发现就是大家去干啥了?[04:45] 有很多议题,[04:47] 如果我们要把它放到这个,[04:50] 就是美方希望财军中东来弱化乌克兰,[04:54] 核心诉求能拿到可对外展示的会谈成果。[04:58] 为什么弱化乌克兰呢?[04:59] 因为乌克兰还是欧洲嘛,[05:01] 对吧?针对是欧洲,[05:03] 然后他们更想解决中东的议题,[05:05] 希望把中国拉入多边和管控框架。[05:08] 美方设想以芯片关税的有限让步换去大国合作,[05:11] 但是不愿意调整对台立场。[05:13] 总是又受到国会军工芯片利益集团的强力约束,[05:17] 所以川普就想出卖什么利益的话,[05:21] 他也答不成。[05:21] 而方是异程重心锁定乌克兰,[05:24] 诉求是拿到体面退出冲突的通道,[05:27] 但是他的地他是要的。[05:29] 能源管线、欧洲能源格局是重要谈判的充满。[05:32] 但是在普京要去APEC会的时候,[05:34] 大家最近听了吗?[05:35] 克林匿牙大桥被炸了个烂。[05:37] 你看克林匿牙大桥,[05:39] 基本上是通行不了的,又被炸了。[05:42] 所以体现出来了,[05:43] 乌克兰对俄罗斯的教训的,[05:45] 就是江一鈞嘛,[05:47] 你要谈这个事儿,[05:48] 那我这边还能打。[05:50] 中方是没有主动抛出明确议题,[05:52] 总积掉的是稳定优先,[05:54] 劝合促谈,[05:55] 守住核心红线,[05:56] 就是咱们一般讲的。[05:58] 不会要分赃是进行大国的安排,[06:01] 我们是一直是反对这事儿的,[06:03] 包括你知道我们对基兔的承认,[06:06] 也是最近才有的。[06:07] 在今年5月份的时候,[06:09] 川普访华提到了,[06:11] 叫休息底的陷阱,[06:12] 这样就是承认了基兔。[06:14] 休息底的陷阱真的就是基兔嘛。[06:16] 然后这次呢叫G3,[06:18] 我们要不要承认,[06:19] 对吧,[06:20] 大概是不会承认的。[06:22] 我们只想搭个平台,[06:23] 让两个人见见面而已。[06:25] 然后有四大核心议题,[06:27] 什么核军控和防扩散,[06:31] 俄务冲突与欧洲安全,[06:33] 我把这儿呢,[06:33] 只是裸裂了下来。[06:35] 简单来说呢,[06:36] 从预判到铲出的结果,[06:39] 然后到美方、俄方和中方的诉求,[06:42] 你发现这些矛盾,[06:43] 都是重重难解。[06:46] 就是最终大家就是个怀鬼台,[06:49] 各有自己的想法,[06:49] 对吧,[06:50] 我说了我们本鬼台,[06:51] 我们就是主张,[06:53] 比如说,[06:54] 因为朝鲜伊朗不在三边谈判场内,[06:57] 所以我们是不会主张,[06:58] 搞这个三边的G3,[07:00] 对吧,[07:01] 对呀,就是就是劝合促谈嘛,[07:03] 兼顾主权与各方合理的安全关切,[07:07] 我们主张的就是命运共同体,[07:10] 然后在科技方面的话,[07:11] 咱们拒绝与台海等核心主权利益做大国的交易,[07:14] 反对分赃式的安排,[07:16] 然后美国那边呢,[07:17] 哪怕这个会局部管和,[07:19] 但是长期科技竞争战略不变的,[07:21] 因为发现,[07:22] 他们已经分裂成了几波了嘛,[07:24] 然后在中东问题呢,[07:25] 我们是希望维护鸿海航行自由,[07:28] 防止冲突扩大,[07:30] 有意思是呢,[07:31] 在这次中美首会晤的时候,[07:32] 你没有印象吗?[07:34] 我们是不允许,[07:36] 任何国家去那儿收费的,[07:39] 明白了,[07:40] 就是通行是可以的,[07:41] 就是你不能收费,[07:42] 因为现在通行制都不让收费,[07:45] 然后维护鸿海的航行自由,[07:47] 防止冲突扩大,[07:48] 支持一河问题的外交解决方式,[07:50] 就是咱们其实没有怎么变,[07:52] 就在APEC上的搭个了台子,[07:54] 当然普京的诉求极大,[07:57] 普京这样干嘛呀,[07:58] 正常话嘛,[07:59] 对不对,[07:59] 想挤住G2作为G3的这样一个说法,[08:03] 所以总来说呢,[08:05] 美方已经期间吹风了,[08:06] 不会首次汇雾签署什么协议,[08:09] 一旦签协议的就麻烦了,[08:11] 然后咱们呢,[08:12] 作为东道主,[08:13] 把大家拉到一起去谈一谈,[08:16] 拒绝大过决定世界的叙事,[08:18] 所以也不会像1945年的亚尔塔体系,[08:21] 亚尔塔体咱们非常反对的,[08:22] 然后判断是否像G3的机制演化要看,[08:25] 会不会出现降温,[08:27] 因为大概率直口头表达,[08:29] 高敏感的竞争领域,[08:31] 能不能常态化的管控,[08:32] 大概也很难,[08:33] 然后三边元首对话会不会固定化,[08:36] 对吧,大概也不会,[08:38] 所以定性的就是,[08:39] 这是风险直损式的对话,[08:41] 不是新秩序的气点,[08:43] 不可能的,[08:43] 就现在美国一家独大,[08:45] 还达不到1945年亚尔塔体系的那个状态,[08:47] 大概就是这些,[08:48] 所以形成所谓的G2的机制,[08:50] 还比较远,[08:51] 今天的热点会相对多一些,[08:54] 接下来,[08:55] 我们跟大家还继续看,[08:58] 上次的话题,[09:00] 这个,[09:01] 上次讲到哪儿了,[09:01] 是不是讲到这儿了,[09:03] 讲了CPI,[09:05] 然后接下来,[09:05] 我们会把跟货币相关的东西,[09:08] 都说一说,[09:09] 你又没有发现,[09:10] 咱们现在实际利率是正在还是负的,[09:13] 刚我说了,[09:13] 经济不好,[09:14] 我们实际利率是正在还是负的,[09:15] 你们算一算,[09:16] 如果一年期的LPR,[09:18] 是3%,[09:20] 那现在的通胀率是多少?[09:22] 刚才不说了,[09:22] 10月份多少?[09:24] 0.7,[09:26] 你3%减去0.7,[09:29] 实际利率是多少?[09:31] 2.3,[09:32] 你在看美国的情况,[09:33] 2.6,[09:35] 它通胀率现在多少?[09:36] 是,[09:38] 3.8几,[09:39] 你就直接问,[09:39] 豆包实际利率就行了,[09:41] 最好用现在的,[09:42] 它的联邦基准利率,[09:44] 它不用加到3.5了吗?[09:47] 对不对?[09:48] 你发现它的通胀率,[09:49] 大概也是2%到3%,[09:52] 它减完之后,[09:53] 肯定比咱们的实际利率干嘛呀?[09:55] 是要低的,[09:56] 几乎所有的国家,[09:57] 像欧洲可能还是负利率呢?[10:00] 咱们先负的实际利率,[10:02] 负的实际利率意味着什么呢?[10:03] 就是你投资借贷,[10:05] 你所承担的真实财务成本是什么呀?[10:09] 是负的嘛,[10:10] 而我们现在实打实挣的,[10:12] 能理解了吧?[10:14] 所以在这种情况下,[10:15] 反正CPID的时候,[10:17] 实际利率不利于你去创业,[10:19] 因为,[10:20] 消费市场不活跃嘛,[10:22] 就这么一个简单的清醒,[10:23] 你要买房子的话,[10:25] 你实际利率负担更大,[10:27] 所以大家基本上就是,[10:29] 就是资产荒,[10:29] 没有什么可投的,[10:31] 货币呢,我们也讲了,[10:32] 不知道大家认同不认同,[10:34] 货币是来于货币信用论,[10:36] 这也跟大家也说过了,[10:38] 然后也跟大家讲了货币供给量,[10:41] 以及,[10:42] 就是货币扩张,[10:43] 这个,[10:44] 我不知道大家能不能理解,[10:45] 就是,[10:46] 如果你的新增人民带款是个负值的话,[10:49] 就意味着大家是在干嘛?[10:51] 还钱还是借钱?[10:53] 还钱呀,提前还带款呀,[10:55] 对吧,[10:55] 所以就是居民信心严重不足,[10:58] 但是,[10:59] 劝商们机构们一直希望我们赶快印钞,[11:03] 像美国那样搞QE,[11:04] 不会来的,[11:05] 为啥呢?[11:06] 因为我们一直在摇紧牙关,[11:09] 在产业升级,[11:10] 国内融资结构呢,[11:11] 从间接融资,[11:13] 就是银行借钱,[11:15] 转向发债发股票,[11:17] 为什么不是这样呢?[11:18] 在2024年924的时候,[11:20] 当时我的一个判断,[11:22] 就是我们国家呢,[11:23] 希望把居民的存款变成企业的资本金,[11:26] 什么意思啊?[11:28] 互联网时代,[11:29] 你们猜投资中国互联网公司的是哪些?[11:34] 外资,还是老百姓的钱?[11:37] 外资啊,[11:38] 还有一个,[11:40] 你发现在互联网时代之后,[11:42] 出现了像微信呀,支付宝啊,[11:45] 那你觉得这正常吗?[11:47] 什么叫正常吗?[11:49] 在中国是谁在管金融?[11:51] 谁在管?[11:52] 国家在管吧?[11:53] 你就看,[11:54] 所有的金融机构基本上都是在国家,[11:56] 要么就是全部控股,[11:58] 要么就是主要是大股东,[12:00] 所以跟花耳机是不一样的,[12:02] 你想想,[12:03] 由支付宝和阿里啊,[12:04] 这些微信呀,[12:06] 他们把握金融的支付权限的话,[12:09] 你觉得这事儿对吗?[12:10] 肯定不对啊,[12:11] 所以说那怎么解决这问题啊?[12:13] 大家有没有发现打开支付宝可以看到,[12:16] 有上海银行信用购扩好元花贝的东西?[12:20] 北京银行信用购扩好元花贝的东西,[12:24] 你没有看过吗?[12:26] 没有啊,[12:27] 你们不用花贝啊,[12:28] 用啥支付啊?[12:30] 鱼额?[12:31] 你们日子过得太爽了吧?[12:34] 汤阳土上的肉也肉啊,[12:35] 为啥不去买个零钱通呢?[12:37] 鱼额宝可以吧?[12:38] 不用信用购这些东西吗?[12:42] 你们都不用支付宝,[12:44] 跟你们没法退化了,[12:45] 支付宝向来是一个月的哪天还钱吗?[12:49] 你去查去,[12:50] 11号,[12:51] 原来是每个月的9号,[12:53] 原来就是固定的日子不能换的,[12:56] 就是这有什么关系啊?[12:57] 你们知道,[12:58] 清华大学哪天发工资吗?[13:00] 每个月的1号,[13:02] 发了之后立马,[13:03] 咱们学校对应的工资卡是建行的,[13:05] 建行信用卡大概就留2万的额度,[13:08] 然后信用卡当天也是在扣款的,[13:10] 然后一般扣来扣去,[13:11] 扣来扣去到最后扣到9号了发现,[13:14] 没钱了,[13:15] 所以你用了花贝,[13:17] 就用戒备,[13:18] 明白了吗?[13:19] 戒备的话,[13:19] 利率就要高,[13:20] 曾经戒备的利率,[13:23] 比三倍的LPR还要高,[13:24] 也就是年利率大于9%,[13:28] 你知道这是什么意思吗?[13:30] 国家在2018年的时候,[13:32] 曾经有一个定性,[13:33] 只要你的利率借款的利率成本高于3倍的LPR,[13:37] 就是高于9%,[13:39] 就算高历代了,[13:40] 那支付宝妥妥的是什么呀?[13:43] 就是你们可能不用[13:44] 上海银行信用购扩好原花贝,[13:46] 不用信用购,[13:47] 但是我想说的是,[13:48] 你去查,[13:50] 什么时候支付宝上出现了[13:52] 上海银行信用购扩好原花贝,[13:55] 北京银行信用购扩好原花贝,[13:58] 他看不得你不知道这东西是啥,[14:01] 告诉你,[14:01] 这就是原花贝,[14:02] 就是花贝一模一样,[14:04] 或者换句话说,[14:05] 做花贝的生意原来只有支付宝,[14:08] 现在增加了,[14:09] 北京银行,[14:11] 上海银行,[14:12] 有人告诉说,[14:13] 我是光大银行,[14:14] 你去查这玩意儿,[14:15] 什么时候出现的?[14:16] 2021年,[14:19] 下半年,[14:20] 我印象当中,[14:21] 是2013年1月份,[14:23] 马云主动降低了蚂蚁金服的投票权,[14:25] 然后当时就上线了这个玩意儿。[14:28] 这相当于是什么啊?[14:29] 出于监管的需要,[14:31] 能理解吗?[14:32] 或者叫金融的半规划,[14:34] 到了AI时代的时候,[14:35] 我跟中国银行上过课,[14:37] 他们说,[14:38] 在AI时代,[14:40] 要把支付的权限,[14:41] 要收回国家,[14:42] 就是银行,[14:43] 那以后怎么发展就不知道了,[14:45] 所以这是一个新的时代,[14:47] 说回来,[14:48] 如果说,[14:49] 在互联网时代,[14:50] 我们好多天使基金,[14:52] 是来对海外的,[14:54] 那么到了AI时代的时候,[14:56] 你从minus拒绝被Mata收购这件事情上,[14:59] 就可以看出来,[15:01] 就各家都要投资家的。[15:03] 你们有印象吗?[15:04] SpayX上市的时候,[15:06] 在香港居住的投资者,[15:08] 都不能买SpayX的股票。[15:11] 现在都在拉互成合呀。[15:13] 所以以后,[15:14] 我们要想把风险投资给发展到极致的话,[15:18] 就是要引入长期资金,[15:20] 就是养老保险呀,[15:22] 老百姓的存款都要进入。[15:23] 可是现在你发现,[15:25] 这个市场太危险了。[15:27] 为啥呢?[15:28] 因为咱们的市场,[15:29] 美国几年就学习一回。[15:31] 就是,[15:32] 大涨,[15:33] 完了以后呢,[15:34] 大跌,[15:34] 是不是套了好多人呀?[15:36] 所以你就发现,[15:36] 真正在国内,[15:38] 有几类股票,[15:40] 比如像什么银行证券,[15:42] 这些,[15:42] 能源,[15:43] 什么中国石油,[15:44] 中国石化就这些。[15:46] 然后制造业的又有一些,[15:47] 但是大家也没有发现,[15:48] 好多,[15:49] 原来互联网,[15:50] 厂商能够挣钱的都去哪去了?[15:52] 要么去港股,[15:53] 要么就去美股对吧?[15:55] 在国内有一些公司是不是不上市啊?[15:57] 比如说,[15:58] 某维,[15:59] 对吧?[16:00] 就你发现我们的市场还是,[16:02] 还是比较比较有意思的。[16:03] 那以后啊,[16:05] 我们往往以后看的话,[16:06] 国家其实非常希望,[16:08] 以前发展房地产,[16:09] 靠商业银行的,[16:11] 间接融资就够了。[16:13] 诶,[16:13] 银行叫间接融资,[16:15] 这能理解吗?[16:16] 你去银行借钱,[16:18] 你借的谁的钱知道吗?[16:19] 不知道吧?[16:20] 你要买了谁的债,[16:22] 买了谁的股票,[16:22] 你把钱借给谁的,[16:23] 应该知道吧?[16:25] 对不对啊?[16:26] 所以股权债权,[16:27] 这叫直接融资,[16:28] 然后银行借钱,[16:30] 叫间接融资,[16:31] 是不一样的。[16:32] 尤其是潘公胜,[16:33] 6月份在陆家嘴经论坛讲,[16:36] 说银行为贷款的,[16:37] 间接融资占比要下降。[16:40] 包括债券股票债内的,[16:41] 直接融资占比要稳步上升,[16:44] 金融结构正在发生深刻变化,[16:48] 就会弱化对贷款增速的要求。[16:51] 诶,你们到这儿的时候,[16:53] 你们可能还不明白,[16:55] 今天咱们的作业,[16:56] 就让大家去查,[16:57] 美国的,[16:59] 什么时候贷款变得不重要了?[17:02] 什么时候利率变得重要了?[17:04] 或者,[17:05] 巨像化的话,[17:06] 就是美国的,[17:07] MR,[17:09] 货币供给量,[17:10] 原来是盯着货币供给量,[17:12] 后来变成了盯着价格。[17:15] 诶,[17:16] 资金的价格是谁啊?[17:17] 利率啊,[17:18] 是不是啊?[17:19] 资金加格不是利率吗?[17:21] 那我们最近,[17:22] 是不是把我们的,[17:24] 把那个,[17:24] 七天你回购给变成什么呀?[17:27] 隔夜你回购了呀?[17:28] LPR有一年的,[17:30] 还有这个五年纪上的,[17:31] 对吧?[17:32] 我们的利率结构是,[17:33] 是越来越重要的。[17:34] 所以总的而言,[17:36] 人民贷款增速为赴,[17:37] 是这样的一个道理。[17:38] 那,[17:39] M1,[17:39] 还有什么样的作用呢?[17:40] 领先,[17:41] 企业盈利半年到一年左右。[17:43] 这是一个,[17:44] 客观的一个关系。[17:46] 还有,[17:47] 我们的收购融资规模,[17:48] 上市场下走的。[17:49] 收购融资规模呢,[17:50] 是包括了贷款的。[17:52] 还有,[17:52] 收购融资规模呢,[17:54] 是持续下降,[17:55] 然后债券呢,[17:56] 是在上半年,[17:57] 由企业债发行比较多。[17:59] 还有企业的净融制债,[18:02] 企业净融制债,[18:03] 往下走的。[18:03] 那你觉得企业是愿意投还是不愿意投呢?[18:06] 肯定也往下嘛,[18:07] 对吧?[18:07] 所以很明显,[18:08] 二调六年是政府集中发债,[18:11] 是比较多的。[18:12] 然后这些图呢,[18:13] 我们就不详细去看了,[18:15] 基本上就是要从,[18:16] 收购融资规模里头去看。[18:18] 包括右下角这个说,[18:20] M1-M2领先PPI六个月左右。[18:23] 你们去查M1-M2到底意味着啥?[18:25] M1是怎么计算的?[18:27] M1,[18:28] 现金加,[18:31] 回去存款呀。[18:32] M2怎么算的?[18:34] M1加,[18:35] 定期存款呀。[18:37] 所以M1-M2是啥?[18:38] 定期存而死的钱吧?[18:40] 那大家要知道,[18:41] 死的钱多了好还是,[18:42] 少了好?[18:44] 少了好啊,[18:45] 少了它就活跃嘛。[18:47] 对吧?[18:47] 大家也不用防御性储蓄,[18:50] 而现在所谓的防御性储蓄,[18:52] 你能猜到吗?[18:53] 我们国家平均一百块钱,[18:55] 作为存款的话,[18:56] 有多少是定期存款?[18:58] 你能猜到吗?[18:59] 挺多的,[19:00] 72%左右。[19:01] 71块多是去年的数据,[19:03] 我觉得今年的定期存款,[19:05] 占比还会上升,[19:06] 就是大家感觉到不安全。[19:07] 因为经济转型,[19:09] 社保啊,[19:09] 以及房价啊,[19:10] 这些哈,[19:11] 其实都有。[19:12] 你知道M1-M2,[19:13] 还有个什么用处呢?[19:14] 就是这个用处。[19:16] 在今年,[19:17] 你知道我们股市,[19:18] 可以达到4,250多点吗?[19:21] 听说了吗?[19:22] 那你要比较什么呀?[19:24] 你要看总市值,[19:25] 比如2007年大牛市的时候,[19:27] 总市值跟M2的比值,[19:29] 达到74%的高位。[19:31] 啥意思呢?[19:32] 你觉得这比例越高越好,[19:34] 越低越好呢?[19:35] 你想想,[19:36] 就是跟货币比的话,[19:39] 在2015年,[19:40] 总市值比M2比值达到50%,[19:43] 然后2021年达到38%,[19:47] 那么,[19:48] 这次在4195点的时候呢,[19:51] 是达到了35%点吧。[19:53] 那你觉得总市值跟M2,[19:56] 是越高越好,[19:57] 越低越好?[19:59] 越高越高越好。[20:01] 所以当时判断,[20:02] 4195点不是顶,[20:04] 我觉得还是挺神的,[20:05] 因为后来涨到4256点。[20:08] 所以我告诉你,[20:08] 你不能低估人的看法,[20:11] 什么叫人的看法?[20:13] 我跟他说过嘛,[20:14] 在2015年不是有股灾吗?[20:17] 当时证监会的主席助理张宇军被抓,[20:19] 证监会的副主席姚刚被隔离审查,[20:21] 证监会主席肖刚被救地免职,[20:24] 后来在2024年9月24号之后的,[20:28] 11月18号,[20:30] 这个人在清华的五道口经宣讲,[20:33] 所3000点就是目标共识,[20:36] 4天点就太高了。[20:38] 我居然发现他说的还挺对的。[20:42] 为什么这个人讲这话呢?[20:44] 因为2015年股灾的时候,[20:46] 他是干嘛呀?[20:47] 就地免职了呀![20:48] 懂了吗?[20:49] 他那时候搞了股灾,[20:51] 那时候是啥样?[20:52] 有没有看到2015年是个大顶点?[20:54] 能看到吗?[20:55] 那就是当年的牛市啊。[20:57] 那牛市快速瞎跌的时候,[20:58] 会不会套落老百姓?[21:00] 我们跌的多少?[21:01] 25万一A股市值蒸发,[21:04] 还有1万1美元外汇储备就没了。[21:07] 1万1外汇储备是多少钱?[21:09] 25%的外汇储备,[21:11] 作为外资就流出去了。[21:13] 你觉得这是什么好事吗?[21:15] 然后当时股灾抓了[21:16] 证监会主席助理张宇军,[21:18] 证监会副主席姚刚贝格里审查,[21:19] 证监会主席肖刚贝旧地免职,[21:22] 就这点事。[21:22] 然后这人到了9年以后的924之后,[21:26] 他讲说3000点就是目标共识,[21:28] 4天点就太高了。[21:30] 请问他对高层要拉股市的这种做法,[21:34] 他是支持还是不支持的?[21:35] 就这么简单吗?[21:37] 听不懂吗?[21:38] 支持还是不支持?[21:39] 不支持啊![21:42] 为啥不支持呢?[21:43] 可能他们的理由会觉得,[21:44] 科技相比较的话,[21:47] 中国牛还是美国牛?[21:49] 美国牛啊![21:50] 对吧?[21:50] 几乎你看吧,[21:51] 所有的股市都是美国股市的附庸,[21:53] 然后你凭什么,[21:54] 你要自己做一个吸引全球资金来投中国的股市。[22:01] 2024年924之后的第二天,[22:04] 看发生了什么事,[22:05] 2024年的9月25号发生了什么事,[22:08] 你去查。[22:09] 对![22:10] 我们是第一次向太平发射洲际弹道导弹,[22:13] 那天还是辽宁舰下水地12周年的纪念日。[22:18] 不知道吧?[22:19] 然后你说这有什么意义?[22:20] 在1980年5月,[22:23] 我们第一次向太平发射洲际弹道导弹,[22:25] 3个月之后,[22:26] 我们的经济头去开门营业了。[22:28] 能了解吗?[22:28] 政治经济分家吗?[22:30] 不分的呀![22:31] 就是1980年5月,[22:33] 第一次向太平发射导弹,[22:35] 3个月之后经济特区开门营业。[22:37] 所以924还是很有意思的。[22:40] 所以像肖刚讲的,[22:42] 3千点就是目标共识,[22:43] 4千点就太高了,对吧?[22:46] 这种也是对我们的金融转型是没有信心的。[22:50] 别忘了,一见三年!</p></article></body></html>
