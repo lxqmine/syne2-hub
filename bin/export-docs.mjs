@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // 把 knowledge/社交平台输入 下的归档（md）导出成 md + html 到 hub/public/docs/
-// 命名保持原样（daily-NNN-YYYY-MM-DD-名字.原文.md），只加一层 html。
+// 命名保持原样（daily-NNN-YYYY-MM-DD-名字.原文.md），另生成同名 .html。
 // 用法：node hub/bin/export-docs.mjs [--only 2026-12]
-import { cpSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
-import { mdToHtml } from '../../tools/report/gongwen/md.mjs';
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const ROOT = 'F:/workspace/syne2';
+const HERE = dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
+const ROOT = resolve(HERE, '../..');
 const SRC = join(ROOT, 'knowledge/社交平台输入');
 const OUT = join(ROOT, 'hub/public/docs');
+
+const { mdToHtml } = await import(pathToFileURL(join(ROOT, 'tools/report/gongwen/md.mjs')).href);
 const CSS = readFileSync(join(ROOT, 'tools/report/gongwen/report.css'), 'utf8');
 const DOC_CSS = readFileSync(join(ROOT, 'hub/style/doc-archive.css'), 'utf8');
 
@@ -37,14 +40,13 @@ let n = 0;
 for (const file of walk(SRC)) {
   if (!file.endsWith('.md')) continue;
   const rel = relative(SRC, file).split('\\').join('/');
-  if (only && !rel.includes(only) && !file.includes(only)) continue;
-  const destDir = join(OUT, rel, '..');
-  mkdirSync(destDir, { recursive: true });
-  cpSync(file, join(OUT, rel));
+  if (only && !rel.includes(only)) continue;
   const md = readFileSync(file, 'utf8');
   const title = (md.match(/^#\s+(.+)$/m) || [, rel])[1];
-  const html = page(title, mdToHtml(md));
-  writeFileSync(join(OUT, rel.replace(/\.md$/, '.html')), html, 'utf8');
+  const dest = join(OUT, rel);
+  mkdirSync(dirname(dest), { recursive: true });
+  writeFileSync(dest, md, 'utf8');
+  writeFileSync(dest.replace(/\.md$/, '.html'), page(title, mdToHtml(md)), 'utf8');
   n += 1;
 }
 console.log(`导出 ${n} 份（md + html）→ ${OUT}`);
