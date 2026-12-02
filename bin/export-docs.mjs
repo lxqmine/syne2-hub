@@ -10,6 +10,7 @@ const ROOT = 'F:/workspace/syne2';
 const SRC = join(ROOT, 'knowledge/社交平台输入');
 const OUT = join(ROOT, 'hub/public/docs');
 const CSS = readFileSync(join(ROOT, 'tools/report/gongwen/report.css'), 'utf8');
+const DOC_CSS = readFileSync(join(ROOT, 'hub/style/doc-archive.css'), 'utf8');
 
 const only = (process.argv.find((a) => a.startsWith('--only=')) || '').split('=')[1] || '';
 
@@ -27,10 +28,8 @@ const page = (title, body) => `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <style>${CSS}
+${DOC_CSS}
 body { background:#fff; margin:0; }
-article.doc { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
-article.doc h1 { font-size: 20px; }
-article.doc .meta { color:#666; font-size: 12px; margin-bottom: 16px; }
 </style></head>
 <body class="work"><article class="doc">${body}</article></body></html>`;
 
