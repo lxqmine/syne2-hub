@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>daily-006 · 2026-07-05 · 资管阿宝（宏观版） · 怎样在百年之变局中实现财富的跃迁！流</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 26pt;
+  --track: 0;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 13pt;
+  --body-lh: 23pt;
+  --title-size: 20pt;
+  --track: 0.01em;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 16pt;
+  line-height: 24pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14.5pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 11.5pt;
+  line-height: 18pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 13pt;
+  line-height: 23pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+/* 归档文档（博主原文/总结）的阅读样式
+   套在 work 档的 report.css 之上：只放大、调匀，不动报告本身 */
+
+:root {
+  --doc-body: 14pt;
+  --doc-lh: 2.0;
+  --doc-track: 0.015em;
+  --doc-measure: 44rem;
+}
+
+body.work article.doc {
+  max-width: var(--doc-measure);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.work article.doc h1 {
+  font-size: 21pt;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35em;
+}
+
+body.work article.doc h2 {
+  font-size: 15.5pt;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 1.9em 0 0.55em;
+}
+
+body.work article.doc h3 {
+  font-size: var(--doc-body);
+  line-height: 1.75;
+  font-weight: 700;
+  margin: 1.4em 0 0.4em;
+}
+
+body.work article.doc p,
+body.work article.doc li {
+  font-size: var(--doc-body);
+  line-height: var(--doc-lh);
+  letter-spacing: var(--doc-track);
+  color: #1c1c1c;
+}
+
+body.work article.doc p {
+  margin: 0 0 0.95em;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.work article.doc li {
+  margin: 0 0 0.45em;
+}
+
+body.work article.doc ul,
+body.work article.doc ol {
+  margin: 0 0 1em;
+  padding-left: 1.6em;
+}
+
+body.work article.doc blockquote {
+  margin: 1.1em 0;
+  padding: 0 0 0 1em;
+  border-left: 2px solid #d8d3c6;
+  color: #3a3a3a;
+}
+
+body.work article.doc table.md {
+  width: 100%;
+  font-size: 11.5pt;
+  line-height: 1.7;
+  margin: 1.1em 0 1.4em;
+}
+
+body.work article.doc table.md th {
+  font-weight: 700;
+}
+
+body.work article.doc hr {
+  border: 0;
+  border-top: 1px solid #ddd8cb;
+  margin: 2em 0;
+}
+
+body.work article.doc .meta {
+  font-size: 9.5pt;
+  letter-spacing: 0.02em;
+  color: #7a7468;
+  margin: 0 0 2.2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #e4dfd2;
+}
+
+@media print {
+  body.work article.doc {
+    max-width: none;
+    padding: 0;
+    font-size: 12pt;
+  }
+  body.work article.doc p,
+  body.work article.doc li {
+    font-size: 12pt;
+    line-height: 1.85;
+  }
+}
+
+body { background:#fff; margin:0; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>平台：douyin</li>
+<li>人物：资管阿宝（宏观版）</li>
+<li>发布：2026-07-05 16:08（UTC；东八区 +8）</li>
+<li>作品 ID：<code>7659076329928723764</code></li>
+<li>时长：649 秒</li>
+<li>互动：赞 1999／评 308／转 685／藏 941</li>
+<li>取法：CDP 抓 <code>aweme/post</code> 列表（已翻页）→ <code>aweme/detail</code> 取 <code>play_addr</code> → 下载音轨 → faster-whisper medium 转写 → opencc 转简体</li>
+<li>说明：<strong>机器转写，未逐句校对</strong>；20 秒一桶，行首时间顶格</li>
+</ul>
+<h2>原文（逐字稿）</h2>
+<p>00:00:00 聊一下市场,产业还是放到后面,最近我才知道我们这里年轻的或者说刚起步的比较多,都快讲成投调课了,老钱可以直接去听后面的。如果未来你希望投资成为你财富增长的方式,不妨问自己几个问题。第一个,你们关心的产业景气度,材料短缺,材料涨价,你们自己知不知道现在到了什么情况,符不符合预期。00:00:20 自己研究过没有,至少斗包过没有。如果没有关心过那研究过投机没有有没有研究过市场行为杀融资需要多久什么过程哪里是公允价值哪里是公允资所研究过没有绝大多数人想要的那种风险收益币只有投机能做出来第三个你手里的那个到底是鸡骨传花00:00:40 还是真正的有价值这个价值到哪不符合预期的预期从而结束如果都不知道我不管你现在财数是多少它就跟你在手机上去打牌一样短期的财富膨胀不断把你推向更高豆子的场直到你破产归零上次我跟大家去聊这个反向根单00:01:00 做反向的大多都是情绪化的在大数法则里如果不懂得择机和收手你可以去赢无数次但一次就让你爬不起来这叫沉默成本爬升淘汰论过去我们结束资本市场上来学习的第一课名字就叫千门一举一水滚珠那个时候市场没有那么成熟有兴趣的你可以去了解一下2000年的市场00:01:20 叫某某时代我们稍微聊一下当下的景气度投资陷阱这里有一个前提叫做利空计价投资总要有一个安全边际比如说我去投一个项目或者一笔交易我最多能亏多少如何界定这叫做安全边际而当下大多数的安全边际显现了吗没有00:01:40 比如涨价传导到下游对于业绩的压缩就好像我们上上司跟大家去讲光模块可能因为组件材料的涨价缺货导致业绩不符合预期的预期那还记得有个大买方说要有一个坑吗再比如中油行业涨价的平向传导就是它的涨价来自于原料价格的被动传导往往就容易体现不到业绩00:02:00 那你拔的固执那就叫泡沫比如年初的太白粉硫酸硫黄的涨价让太白粉被动涨价利润直接崩了例子很多比如过去的这个铝电容化成薄涨价它也被动涨价结果利润持平估值倒是拔的老高那像铜铜薄涨价一些公司产品被动涨价年年被动传导但毛利又被锁死00:02:20 年年资本炒完一地几毛现在有很多很多这样的品种比如现在你们看的有些像这个因家的公司它确实有矿但也还全在矿里没产能没销售那估值堪比讹成税收那都不止90年了所以大家现在需要排除的是你手中的东西有没有安全边际00:02:40 那一发业绩跟开盲盒似的你跟那帮带着百倍棍子去赌非农都有什么区别第二景气度投资最看重的就是盈利与叙事是否还在加速有没有可能出现预期的二次上修你用传统的线性外推的方式是不可能看得懂现在科技的就好像当时我们在讲先进制程扩产的时候00:03:00 就有很多的老牌产业分析师在讲周期和泡沫而行业景气度的反转必定经历四个步骤一个是极端低估到基本盘稳定再到预期上修和新的故事去凝聚新的共识我举两个简单的例子比如当时还没有来这个平台的时候当时二四年中光模块几乎所有的卖方都知道年利润预期要过百亿00:03:20 结果折当时的估值我印象里应该是P1是个位数这是他走的前两个步骤当然在后面我也看不懂了再举一个例子迪翼王当年我们的汽鞋包括出口数据包括我们的二级的流动性修复让他从当时估值坑我记得当时滚动适应力去到18倍00:03:40 刚从坑里爬出来到基本盘和市场流动性稳定再到他的这个天神之眼还是什么这个到达高潮那是不是这么一个过程也就是说认为科技结束的那你认为现在他到哪个阶段了我认为绝大多数可能第二阶段都没到跑得快的到第三你就说他这么高的介入度他没有脉冲加速00:04:00 让你情绪亢奋他里面的资金也没法退出对吧当然很多他也是假的压根就不存在什么一二三四阶段然后关于讲价值的朋友为什么我劝大家凡是等他起来你再去参与像过去几年的实体你觉得很惨了你去抄了店铺物业创业园等等包括水泥壳子你会发现你很痛苦00:04:20 哪怕放到当下来看依旧属于看似便宜但没有催化的资产需要什么催化实体的转暖或者火热也就是我们说的利率要开始上台或者有上台的空间的时候对应二级就是需求价格毛利或者说渗透率等等出现边际的改善目前很多去切低的资金00:04:40 不就是拿着先手吗如果业绩符合预期并做下一步的上修同时再讲点故事市场再形成共识你又要陷入去到处问这个好不好那个能不能追的这种舆论投资的死循环了又回到沉默成本爬升淘汰论了是这样吗当下市场到底是用增量定价还是用斜率定价00:05:00 如果是斜率定价那跟产业就没有什么关系你需要研究的是微观的肥尾效应那属于极致的投机所以如果你希望未来投资成为你财富的增长方式你要知道好有多好能好到哪便宜有多便宜而不是去做价值锚定你是来学东西的然后用认知去变现的不是靠运气从百万豆干到千万豆00:05:20 然后人家手里剩俩王炸等着你整一局都快结束了你还呼呼往外撇炸弹这就是为什么反而牛里面绝大多数人的下场更惨不就是这样吗末尾疯狂还给自己加棍子好那我们再稍微聊点宏观之前我们说等事业被结束油价冲击减缓鬼故事是不是就没有了这个费用很符合预期对吧00:05:40 这里我们提一个比较大胆的观点也就是呼应前面我们讲百年未有之变局的看法就是谁掌握垄断要素供给谁是真正意义上的全球流动性控制者你再去想想我们提出的中国特色社会主义固执体系它除了资本资产重新定价是否也包含了垄断要素这个概念所以你要重新给我定价嘛对吧00:06:00 我们再看当下按传统经济学美债作为全球资本资产定价之毛理论上高息冲击权益类资产但事实恰好相反但你有没有想过从1亿后我们出口暴增开始全球资本资产天下之毛就不再是美债而是我们如果你看我们的利率是不是就能解释的通全球权益类资产的表现了00:06:20 大家也知道美元潮汐的失败是因为我们释放了大量的流动性去对冲稀释压力而新的毛可能是我们的一年期同业存单利率为什么是一年期同业存单因为它间接影响了LPR马拉夫和房地利率同时也影响着债市红利和固收类资产00:06:40 也会明显的影响二级的流动性也就是大家说的情绪为什么不用一年期的同业拆解因为量太小了而且是包价值存单是标准化的可质押的可交易的好那大家去盯的零借值是多少1.5和1.8分别为松和紧的两个零借点现在是1.46其实也包括过去为什么00:07:00 我们讲美人有点不听使唤了你降息反而实际利率倒挂其实就是谁的外汇强谁被视为无风险利率和私本资产天下之谋如果想降息就要收缩垄断供给来维持它的货币强势从而换取降息空间所以大家明白为什么川子一边要说降息一头要搞事情而且我们讲的是长时间低劣度00:07:20 就是做垄断要素供给的收缩毕竟我们还是要避之稳定那么我们年底预期汇率最强也就是结汇期的时候就是它搞收缩最好的窗口上次我们讲我们自己的收缩垄断要素供给还是在讲反利券是吧一样的道理按你们学CFA或者FRM的考试里面00:07:40 叫S等于M除以P对吧实际货币存量等于名义货币供给量除以物价水平那名义货币供应量最大的影响变量就是咱们说的降息和降准你看咱们多久没有动了对吧加上我们一搞反内卷实际上是在变相收缩实际货币供给再加上海峡的冲击导致物价一台实际利率也跟着起来了00:08:00 就是大家现在看到的除了咱们和小日子全球的利率都高那变相的就是在给高血压打兴奋剂你高血压关我什么事对不对我只想经济复苏全球流动性的方向盘在我手里你泡泡吹上天跟我也没有关系反正通道已经锁死了摔得惨摔不到自己人就算有映射咱还有什么基金来提供流动性00:08:20 对吧就是咱们上篇讲的那个是这个意思吧所以现在大家不要再把主要的注意力放在海外而是多关注我们国内流动性和经济复苏的变化也算是给大家在二级投资吃个定心丸正八经的百年未有之变局而且你放心去学习时间非常充裕千万不要急有的是机会00:08:40 资产跃迁就是在你的体量后面加个零相信我你一定可以最后我们来聊一下产业吸高我们跟了三个月至少不会A重点T7级高端吸粉物化提纯供应门口高单条生产线建设到过量率需要18到22个月在光模块像1.6T3.2T过度00:09:00 以及服务器高阶PCB中使用量几何倍数增加且先进封装HBM多层堆叠固晶必须使用T7级气膏且光膜块以及封塞场的准入严格半导体的洁净度和长期可靠性验证需要12到18个月你比如说头部的封塞大厂像台积电海思通负这种00:09:20 消费级导路周期需要12到14个月公立半导体先进封装需要14到18个月车规级先进封装甚至需要20个月以上海外产能的短缺或加速国产梯带的导入窗口我们回到前面的陷阱按照卖方信息的比对跟随存储算力堆叠00:09:40 T7吸膏是必需品放量周期拐点亮起短期的高速光膜块的叠带单膜块价值量抬升10倍属于价值的修复算力扩展需求对冲光膜块周期性波动平稳基本盘最后第二曲线谈梦想什么毫米波雷达单车消耗细量为燃油车的三倍什么车规级的稀高00:10:00 依旧保持60的毛利那风险点是不是就来自于我们上面说的稀的原料涨价的被动提价然后细期送扬验证周期长业绩兑现周期拉长以及短期的流动性和情绪的释放风险对吧这才是信息加景气度加跟踪的景气度投资模式00:10:20 最后关于学习你会发现你想听答案和想学习接触的是两个圈子如果你身边聊的都是今天一宏改三官明天一英产业完蛋那你都不知道投资的天花板在哪里有时候你不入门不是因为你笨是因为你都从来没有听过很多概念很多名词你连模仿都不知道从何做起00:10:40 更不要说沉下心来去研究学习千万不要让这种机会成为你的黄粱一梦好吧先聊这么多祝大家投资顺利</p></article></body></html>
