@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bilibili/靳卫萍/2026-12/daily-030-2026-12-07-AI时代普通人的方向与五条赛道.原文.md</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 26pt;
+  --track: 0;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 13pt;
+  --body-lh: 23pt;
+  --title-size: 20pt;
+  --track: 0.01em;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 16pt;
+  line-height: 24pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14.5pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 11.5pt;
+  line-height: 18pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 13pt;
+  line-height: 23pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+/* 归档文档（博主原文/总结）的阅读样式
+   套在 work 档的 report.css 之上：只放大、调匀，不动报告本身 */
+
+:root {
+  --doc-body: 14pt;
+  --doc-lh: 2.0;
+  --doc-track: 0.015em;
+  --doc-measure: 44rem;
+}
+
+body.work article.doc {
+  max-width: var(--doc-measure);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.work article.doc h1 {
+  font-size: 21pt;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35em;
+}
+
+body.work article.doc h2 {
+  font-size: 15.5pt;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 1.9em 0 0.55em;
+}
+
+body.work article.doc h3 {
+  font-size: var(--doc-body);
+  line-height: 1.75;
+  font-weight: 700;
+  margin: 1.4em 0 0.4em;
+}
+
+body.work article.doc p,
+body.work article.doc li {
+  font-size: var(--doc-body);
+  line-height: var(--doc-lh);
+  letter-spacing: var(--doc-track);
+  color: #1c1c1c;
+}
+
+body.work article.doc p {
+  margin: 0 0 0.95em;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.work article.doc li {
+  margin: 0 0 0.45em;
+}
+
+body.work article.doc ul,
+body.work article.doc ol {
+  margin: 0 0 1em;
+  padding-left: 1.6em;
+}
+
+body.work article.doc blockquote {
+  margin: 1.1em 0;
+  padding: 0 0 0 1em;
+  border-left: 2px solid #d8d3c6;
+  color: #3a3a3a;
+}
+
+body.work article.doc table.md {
+  width: 100%;
+  font-size: 11.5pt;
+  line-height: 1.7;
+  margin: 1.1em 0 1.4em;
+}
+
+body.work article.doc table.md th {
+  font-weight: 700;
+}
+
+body.work article.doc hr {
+  border: 0;
+  border-top: 1px solid #ddd8cb;
+  margin: 2em 0;
+}
+
+body.work article.doc .meta {
+  font-size: 9.5pt;
+  letter-spacing: 0.02em;
+  color: #7a7468;
+  margin: 0 0 2.2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #e4dfd2;
+}
+
+@media print {
+  body.work article.doc {
+    max-width: none;
+    padding: 0;
+    font-size: 12pt;
+  }
+  body.work article.doc p,
+  body.work article.doc li {
+    font-size: 12pt;
+    line-height: 1.85;
+  }
+}
+
+body { background:#fff; margin:0; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>平台：bilibili</li>
+<li>人物：靳卫萍</li>
+<li>类型：视频（31:46，无 AI 字幕，音频转写）</li>
+<li>发布：2026-12-07 00:00</li>
+<li>抓取：2026-12-08 03:00 巡检（动态接口 → view → 音频 → faster-whisper medium）</li>
+<li>原链：https://www.bilibili.com/video/BV1BNCVzbEg1</li>
+</ul>
+<h2>说明</h2>
+<ul>
+<li>无 AI 字幕，走本地 whisper medium 转写，96 行。<strong>转写不是逐字稿</strong>：同音错字保留（如&quot;证据会&quot;＝政治局会、&quot;中央进行会议&quot;＝中央经济工作会议、&quot;卧室讲&quot;＝沃什讲、&quot;敛财&quot;＝减仓），专业名词与数字可能出错，引用数字前须回听原片。</li>
+</ul>
+<h2>正文（转写原文，一行一句）</h2>
+<p>00:00:00 大家好,今天我们来继续上一次话题,AIA时代中的普通人。那么上次给大家裸列了一共有十条内容。第一个就是纵资本的技术革命的扩散路径的规律是什么?那么AI渗透的五个层级大概是什么样的方向?还有未来全球AI竞争的三层格局,以及未来几年AI人才的趋势的预判。00:00:20 那么这些事情其实都是AI时代到来时候的一个大的框架。那么接下来我们普通人就要考虑的问题是关于AI创业的一些思考那么什么是方向还有当我们考虑创业的时候或者说让AI应用到咱们的日常生活和工作的时候00:00:40 我们必须得了解这个问题就是AI到底改变了什么那么接下来我们会以三个方向来看它具体体现的内容是什么那么五条可以落地的赛道以及在这种落地的过程当中有什么样的方法论以及大家在行动的时候呢00:01:00 用到的一些提示词到底会用在什么样的方向有什么样的内容可以被大家所采用那么在开始之前啊还是要跟大家分享一下最近看到的一些资料总结下来的话呢我们对AI的未来不能只是有悲观的态度那么一定要看到它积极的一面00:01:20 未来的AI呢不只是提升生产力所谓的生产力呢可以理解成就是所谓的全要素生产率的提升它可以对于经济增长是有帮助的而目前我们看到的那些数据中心资本开支它提升的只是投资的部分所以这也是为什么大家对于明年后年的资本开支00:01:40 如果出现了下降的时候呢就会有一些悲观的预期那长久来看的话呢扛不周期还在所以呢提升生产力这是一定会到来的那么在提升生产力的时候呢我们就要跟互联网时代进行不断的对比大家可以发现在互联网时代卖东西的时候买的都是这些爆款00:02:00 它是做了标准化的产品那么由于有了这个AI之后我们就可以解决两个问题第一个就是解决互联网时代没有办法满足常规个性化的需求那么第二就是AI可以大幅度的降低私人定制的成本那么就使得那些大量不存在连用户根本都不知道需求00:02:20 在哪的这些方向就会被激发比如说咱们在进行旅游之前就要打一个package然后我们住院之前要打package我就看到我一个朋友他住院的时候居然打了一个非常长的list一问怎么来的问的豆包你让他买什么对吧00:02:40 或者说为什么会有一些信息集中在里头这是我们需要思考的地方那还有一些定制母婴采购清单等等这些都会有一个长长的list会被创造出来或者有意无意的会被放到这样的一个list里头所以这都是我们要思考的方向那么第二就是由于AI还会创造出全新的需求00:03:00 所以不会全民失业反而人类会更加的忙碌其实说到无人工厂如果大家去了解一下的话无人工厂利用AI的话它的难度是更大而不是更小那我们想降低成本利用AI但是实际上需要很多的投入很多的这种生产流程过程00:03:20 根本不是想象的那样简单的以至于这个过程上会被大大的延长所以在一方面消失了旧的工作的时候会有一些新的工作会产生那这种工作就来自于个性化的需求它就会催生大量的全新工种在这个工程当中门槛低的定制更多由AI机器人来承接00:03:40 而高端定制因为需要人的判断力审美和情绪价值责任承担那么人类是不可替代的在这个过程当中社会分工必然会进一步的细化我们讲过一旦一个经济体社会分工越多的话它整个的社会的维度就会变得越来越广泛00:04:00 那么个体之间就会相互的依存这是地弱带长趋势的顶峰那么散户的话由于我们目前AI还处于早期爆发也需要时间至于的因素比如说token成本偏高像这次黄之勋事件就有点像当年的比尔盖茨00:04:20 他的婚内的出轨那么把互联网加的这些相关的应用的能够衍生出来那前提就是把它的硬件的开支硬件的估值给打的比较低那么现在会不会也有类似的这样一个方向我觉得至少会把资本开支的成本会往下降一降不管是咱们未来的国内的这种国产替代00:04:40 还是让更多的其他的芯片能够满足我们的需要比如说低端的这种大量的我们能够先用的这样的芯片先扩张起来所以呢简单来说的话呢高端的这种芯片可能由于美国对中国的这种管制呢会变得更贵00:05:00 渠道会更难但是经过一段时间的话呢我想还会不断的有这样的相关的芯片会能够流到我们这边因为毕竟嘛这次呢我们看到的民主党和共和党内部的这样的党争啊其实显示出来的就是呢他们要把握要抓住对华的这样的一个制约权00:05:20 那么抓手是什么呢就是拿这种所谓的安全呀管制呀你对美国人负责呀这样的预警去来讲以这些话术去讲所以最终呢还是一个交易的一个行情因为2023年的时候黄黄就已经认识了对吧当时是拜登时期所以我们要了解的一个变革就是token将来成本会不会降低00:05:40 那么如果是高的话呢它是不利于AI加应用的那么还有就是企业数据需要改造为Agenie友好的格式目前这种推动的速度没有那么快还有C端要解决的长期的记忆隐私和择权划分等等那么当前AI落地我们看到的容易弱的就B端00:06:00 B端像Asropia这些它先源于企业的这种之间的竞争力那么真正爆发肯定在C端的而C端的AI应用远大于编程开发的重大机会那么像全产业的谷歌是最有希望的其次就是苹果所以这样一个AI应用端那么未来的硬件形态又发生革命性的变化00:06:20 在这个过程当中呢就会描述出来我们所说的AI绝对不是一定到底的它一定是一查一查一浪一浪的技术的发展对我们特别要关注的是一些前沿的科技知识的更新科技动向的产生这是我们关于当下看到一些极其乐观的方向那么再接着00:06:40 面对这样的一个变化的世界的话我们就要想想AIA到底改变的是什么其实我们说在整个的一生当中需要掌握的技能无非就是搜索那一刻输出能力那么搜索呢现在的这个搜索的情形跟以前的引擎时代不一样了但是逻辑都是一样的00:07:00 就是从耗如烟海的网络当中找到自己需要的东西那么大家就要注意从大模型出现之后自行获取其实已经是彻底下放了所以人与人之间的差距依旧极大甚至被加大核心原因呢就是不同的人的搜索能力常是不一样的在A时代00:07:20 一些人搜索能力的天花板呢被进一步的推了上去但是绝大部分的人感触并不深那么甚至很多人到现在都没有下载任何的大模型看到各种的谣言什么的也懒得去查一下依旧和以前一样只相信自己愿意相信的东西所以这就是我们一定要清晰的是什么原因导致人和人差距这么的大00:07:40 这是愿不愿意去搜索有没有能力去搜索那么再有就是输出能力了搜索能力和输出能力什么输出呢在前搜索在后因为就知道自己想要输出啥才知道应该要搜啥那么在当下呢我们看到什么样的东西00:08:00 有自己的初步想法之后就可以利用AI呢迅速的搜索对自己有用的信息最后呢编辑输出形成一结果所以总的来说呢在AI时代真正的核心竞争力就是等于清晰的问题时高效的信息整合力以及有价值的输出能力00:08:20 而这三个能力啊大家可以想一想有的时候呢是不一定具备的就好像呢一个人有机强的问题思维又知道怎么去查证输出的东西呢别人还能看得懂那么只要他坚持不断的去输出的话呢迟早会有自己的读者群所以在这个过程当中啊00:08:40 同样的知识谁讲的清楚谁就拥有了话语权那么我们就会发现类似于写作呀讲话呀这些输出呢都被严重地低估了尤其是到现在啊理工科被抬到了很高的地位文科又被使劲踩了实在所以我们会感觉到呢这种输出的能力啊上是非常关键的那么如果要是我们了解到这个00:09:00 情绪的话那么你就要关注这种输出能力在了解这个问题之后呢进行拆解那么再通过AI呢对每一块进行验证那么最终呢会多出一个结论其实在现实生活当中呢我有个观察抛开整个的宏观经济的问题来看00:09:20 一部分呢当时水平确实不行那么更多的就是输出能力太差了有些连自己干了什么都说不清楚你像我们学校也特好玩还会有一些专门的培训啊来教你进行年中的工作的总结这非常有趣的一个方向那么在我们日常工作当中呢比如说写文档00:09:40 写技术方案写周报写精神材料无一不需要清晰结构化又说服力的表达那么在这个表达的过程当中呢其实高下立见有的时候我们真的需要又懂技术又能够讲明白讲清楚的这样的人才所以在AA时代大家一定要关注第一个呢就是问题是00:10:00 第二个指高效率的信息整合力那么第三个呢就是有这样的输出能力在每一个环节我们都可以有对AI的依赖但是最核心的还是每个人的洞察力和自己的意识差别是非常大的所以还是建议大家要多思考多输出输出内容越来越结构的话那么解决问题的这种能力就会越来强00:10:20 并且在不断的输出当中也可以形成自己的知识库啊这些内容那么一旦我们了解在AI时代最需要的这些能力之后我们就要延续上一次的话题就是在AI时代核心改变的是智力的价格00:10:40 那么一旦知道了这种核心的判断是什么我们就需要有在AI抹平的这种支持能力的落差之下我们就应该知道我们的方向在哪那么毫无疑问AI抹平的是能力的落差但是放大的就是判断的落差00:11:00 就是我们说的洞察力就是我们知道的这个对问题的判断那么一个人最大的资本不是起点多高而是版本迭代多快这就是想跟大家聊的在质量价格改变之下的一个变化那么回到核心的问题就是由于我们利用AI00:11:20 调用的成本是越来越低了所以当答案变得廉价的时候那么怎么问变得就十分的昂贵所以AI可以回答几乎所有的问题但是它没有办法替你决定该问什么对吧所以一个人能问出什么的问题呢取决他的知识的广度对世界的理解以及他对自己处境的清醒的程度00:11:40 那么我就看到有些资料呢讲孩子在培养的过程当中呢很多家长啊就特别的焦虑认为呢在学校读书是没有用的现在有一些学校已经出现了上午呢是在学校学习下午呢就是各种各样的培训班我个人认为其实读书还是非常非常关键的00:12:00 那么在社会当中呢跟大家去玩培养自己的情商其实也是这种不断的去出现的所以人与人之间的接触那即便是小孩之间的接触怎么问问题怎么相处其实变得更加重要而不是说我在一个屋子里头自己做就会更好00:12:20 大家想想是怎么回事所以对于成人而言的话呢我们要了解这个提问的关键性那么当提问的质量取决于知识广度对世界理解对自身处境的清醒程度的时候那么大家想想是不是我们就需要尽可能去接受广播的教育00:12:40 对吧这当然也是马斯克对年轻人的教育那对于我们的家庭而言的话呢艺术科学工程历史其实都应该去碰一碰不是说我要记住某些知识而为了面对一台无所不知的机器应该知道要问他什么那么第二就是呢原来是起点要特别高我们经常讲一个人的起点00:13:00 很大程度上决定他的终点但在一个工具几月一换规则几年一变的时候起点的权重上在下降的迭代速度的权重是在上升的这就是我们经常讲的一代版本一代神对吧其实这个世界特别需要的能最快适应社会和工作环境以及AA版本00:13:20 僵硬的这些替代最快的人就是所谓的转换能力那么接下来呢我们可以发现在AI日常工作当中呢已经可以帮你写方案做分析做设计了但是它呢是nothing它没有办法替你来承担后果的所以在AI能够完成越来越多工作的世界里呢00:13:40 愿意用Z的名字为结果负责就会变得越来越稀缺那么社会呢往把那些最大的杠杆交给那些敢于承担责任的人而这些人呢通常都会有深刻的洞察力所以在AI时代呢哪怕我们看到了很多的这种AI好像像神一样存在的这样的一个情形00:14:00 但是个人的IP重要这个判断呢依然是非常关键的所以总结下来的话呢AI抹平的是能力的落差放大的就是判断的落差在AI时代呢一个人最大的资本不是他的气量有多高而他能够适应受的变化有多快如果要是讲说这是年轻人的时代00:14:20 因为年轻人叫传销好调头确实年轻人他没有房贷如果还是单身的话也没有这样的固定支出的固定成本的话那么转型成本就很低但是同样对于30岁甚至40岁的这些人呢优势也是非常明显的因为你是在行业里头摸爬捆打了十年二年00:14:40 接了也大量的别人不知道但是是用你自以为常的这些经验而这些是AI需要放大的东西也最能放大的东西这就是我们看到的一方面是改变治理的价格那是通用价格你要都知道一些00:15:00 但是同时专业性的教育专业性的知识也是有人所具备而有人不具备的这也是时间给我们的积电和沉淀个人能力工作的沉淀和积电这些都是非常宝贵的那么接下来我们了解了这些内容之后那有什么样的方向可以去做机会到底在哪00:15:20 理解了智力变得更便宜这个之后我们就可以来回答这些问题了我把它归纳成三个方向当然这里头会有很多的这种专业人士的贡献只是我对这些东西进行一个理解和梳理那么这三个具体的赛道更像是三个站位了00:15:40 比如说第一方向要从行业里的翻译者那么就是把特定知识接上AI在当下我们有自己的工作有自己的积累这就是我们已经通过时间积累得到的特定知识很多人会觉得说培训很重要批量获得知识但是如果要是这种集中培训的话00:16:00 然后它是一个短期的它如果是能够有自己的一个长期的在某领域的这样一个经验的话很多东西就能够自然而然的长出来对一些事情进行深刻的洞察比如说呢像我上课那我上的很多的课呢那就会形成对时间的积累00:16:20 然后经验的积累也对很多中国经济的事实呢会有一些基本的判断完全源于时间的沉淀所以在这里头做的久了那看起来好像大家都可以对经济学对社会科学指手画脚但是实际上呢是不太一样的那有的时候呢我们说隔行如隔山00:16:40 那么有的人呢在做事情的时候就像玩别人看起来就会像工作一样所以难度是不一样的那么这就是我们能够发现的在AI时代的时候特定的知识非常关键它是没有办法通过批量培训进行获得的源自于天赋好心和独特的工作经历那么实际信号就是什么事00:17:00 你看起来像在玩那么别人看起来像工作这有什么难的对吧大家不应该会吗那了解了这个的时候其实你已经成了这个行业的是一个非常重要的一个代表那么在这一关当中我们到底怎么用特定支持怎么用AA来复能00:17:20 当然这就是另外一回事了我们可以想象这样一个人他在医院里工作了8年是行政岗位的他非常清晰科室的排班包括耗材的身领以及病历档案当中有多少重复性的劳动和隐性的磨蹭那么以前他知道痛点在哪的但是没有能力去解决00:17:40 因为他不会写代码也没有开发团队很多医院的这些经费还是非常的有限的那么现在有了AI呢就可以用自然语言告诉AI自己想什么比如说一个周末呢怎么来进行排班利用周末来进行一个排班的辅助工具先在自己的课室试用然后慢慢的再退给其他课室或者又说呢00:18:00 我们有很多做外贸的人那么他呢特别清楚海外的买家在巡盘的时候最在意的是啥最容易在哪个环节失去耐心那么他就可以把这些经验整理成一套多语言的沟通模型和流程那么在接上AI就可以帮同行提升回复效率和成交率00:18:20 大家都可以看到在每一个行业里头都有一些人知道痛点但是不知道工具而另外人只会做工具但是不知道痛点所以AI正在让第一类人获得第二人的能力而两者之间的空白地带就是最大的机会这就是为什么我们要知道那些行业经验00:18:40 对于三十多岁甚至四十多岁的人是非常重要的可以说他就是行业里的最核心最稀缺的原材料那么在第二个方面我们要努力成为摩擦力的消除者那么用AI做杠杆来服务更大的市场就是要放大因为我们有了经验我们有自己的时间00:19:00 同时我们还有自己的资本那基本上就可以来去做很多的这种撬动的工作了当然这里头也离不开劳动力那么敲洞的杠杆比如说劳动力就是让大家用别人的时间花钱雇别人来为你工作那么第二种敲洞资本00:19:20 就是用钱去生钱那么第三种还有代码和内容所以只要是你了解了这种的代码和内容的话写一次基本上就会被无数人使用那么付出的编辑成本几乎被利用前两种杠杆都需要别人的许可你得有人愿意跟你干还得你愿意出钱但是第三种不需要代码和内容是这个时代最不需要任何人许可就能使用的杠杆00:19:40 而AN就把这种门槛给降低了那么以前写代码还有写文章也好都是可以训练的但是现在不需要了我们说coding在AA时代是真的不需要了你就可以用自然语言把需求描述的清楚一些让AA帮你一步的把工具搭建起来以前我们在看到是有一个团队00:20:00 那么现在一个人就是一个团队就能完成选题写作还有配图还有多平台分发的整个的工作流程所以现在我们把AA当成杠杆去做的话那么让它撬动的是什么其实交易的本质其实就是消除交易成本00:20:20 那么在现实生活当中我们可以认为各种各样的信息是不对称的那么你了解这个不了解那个那么中间差别的就是摩擦比如说语言在跨境服务当中是没有沟通的一个共产的区套所以语言不通的就是摩擦那么如果跨境支付出机场00:20:40 其实也是摩擦买家不信任卖家是摩擦供给需求找不到彼此其实也是摩擦都是信息不对称的一个情形所以通常而言如果我们要进一步的补一些商业价值或者说商业的一些经营的理念的数的话那基本上有一个判断就是哪里的摩擦最大哪里就有商业价值00:21:00 而AN就是消除摩擦的这样一个强大的机器尤其是原核信息这两种摩擦基本上是很快就会被缩减的那么这就意味着我们的事也可以放得更大一些哪怕我们在中国那么我们如果了解了最完整的供应链00:21:20 那么对于像东南亚拉美中东非洲就是我们想的一路向西的这样的市场的话那么大量的中小企业中小商家正面临着袭击辟色预言障碍还有数字化工作匮乏的问题那在上课的时候呢我也跟大家探讨这个事情为什么一定要出海00:21:40 核心原因呢就是咱们当下中国经济差主要是因为呢大家都没有信用你比如说百姓用钱买了房子高费占稿那么现在呢被深度套牢没有扩张的信用地方政府呢也是同理而现在最有信用的中央政府的话呢又与杠杆不能太大00:22:00 保证我们的这个债务安全的前提下去划债所以扩张的杠杆也不太多那国家所有的这些资源去到了AI时代去高科技时代去这些强国体系而少量的资源是在民生体系的所以在当下呢我们就得去寻找一些国家简单来说呢还没有发展过房地产00:22:20 还有大战资源可以去卖然后大家呢依然对未来的经济增长是抱有这种想象的这样的国家所以出海是必然的那么如果要是连接中国和出海的国家的话在以前就需要有懂外语懂营造懂结算懂合规的这些团队那么现在一个懂行的人00:22:40 加上AA翻译本地化文案和自动化工作流程就能完成相当准的工作那么我们必须说不能完成所有的东西人在其中做了一个很大的一个判断的工作核心问题就是在今年我参加同胞会的一个圆桌论坛的时候他们曾经谈到过这一点00:23:00 不管是法律的出汗税务合规的出汗等等这些其实都不是一个简单的AI的一个结合而是一个不断的迭代和不断的精细化的一个过程那么这是我们一定要考虑到的所以AI它会产生一些幻觉的时候也会影响到工作的精准的这样的一个落地00:23:20 那么有什么样的事情我们先可以做比如说搞数字服务想设计文案数据分析软件开发这些在不同的国家和地区的定价差价仍然非常大的那么如果要是用合法可持续的方式承接这些跨区的需求那么本身就可以消除信息差00:23:40 所以这就是AI可以做的事情那么当我们看到这种机会的时候那么AI还放大了这种无限的机会所以从经济规律上来看在从AI的工具性上来看的话一路向西出海这骗人去做的我们的国内的需求啊很难被释放出来那么一个观察的点呢00:24:00 其实就是CPI那么当CPI呢现在依然还是在0.7%的这样一个水平而我们目标是2%的时候你想很快的来幻想国内的需求能够有一个大幅的上升其实非常的难那么第三个方向呢我们看到的就是选择权的持有者00:24:20 什么意思呢我记得原来孙哥还讲过一句话就是先自由后财富孙哥的人品我们不做评价但是先自由后财富在当下的话是无比的需要的那么就好像今天早上看到的一句话特别让我印象深刻就是保持轻盈的生活00:24:40 保持高频的迭代保持对世界的好奇那么我们才可能接住这个时代递过来的宝贵的东西对吧大家想想是不是这么回事那么如果要是回到当下我们能够看到的就是自由其实就是等于认知独立加行动的机动性00:25:00 有很多已经是中年以后的人为什么我们讲老灯啊非常难以去来做这样一个掉头就是因为资产多固定开支多被房贷车载面子期待呢层层捆住是没有余地转关的所以呢有的时候我们买东西啊我们买东西的时候就是要了解00:25:20 不是不买房不结婚而做每个锁定钱都要考虑自己有多少权去交换它就好像大家提问题的时候有人讲说老师我买了房之后压力特别的大那你就会用房子来套住自己的灵活性那要知道的话00:25:40 你天天想这事情那就会形成干预如一旦预解的话就会引导到身体身体是唯一的服务器那么肌肉和心肺等于账上的现金储备这个是一点都不夸张的那么这个是需要大家去了解的再往后的话就是我们要了解AI00:26:00 它是一个长时间的一个持续不断跌来的过程那么结合这些事情我们就可以来找出五条可以押注的赛道那么入选的标准第一个就是有真实需求且再不断扩大启动成本只有几千块一余时间也可以去做也不用辞职就能形成福利的积累那么我们就需要排除00:26:20 比如说类似炒币AA概念的投机搬运信息差的这些AA的副业课承诺月入过半的待运营加盟不形成积累还投资信用对吧那我们就要来做一些可以扩张的事情在这我们必须得补充一句最近的这个比特币的价格下跌非常快那原来在课堂上曾跟大家介绍过00:26:40 是我们清华大学学生的课堂上为什么对比特币这些资产我们不太感冒就是因为这些资产它是有数的有数的话先不说它有什么样的庞氏骗局有什么样的信息差但是它一旦是有数的话00:27:00 它往往就会形成通缩也就是如果要是一个法定国家不用法币用了比特币当自己的法币的话那它就会通缩而通缩的话是对经济非常不利的所以任何一个国家想使用倾向于通缩的这些所谓货币做交易的媒介的时候其实都不是一个明智的选择00:27:20 所以从这个角度来看最近对AI对比特币的安全构成这种威胁导致比特币价格暴跌虽然它只是一个华尔街的故事但是它又是真实的存在的那么大家可以看到稳定币最近像circle的股价下跌比较快所以看来这种加密规律在AI时代依然是有风险的00:27:40 那么从黄金的角度就不一样了最近发生的事情就是大家看到的别的价格就暴跌之后呢有一部分资金去买黄金一部分去买科技股买了科技股的股价上升了之后呢国债的价格就开始走跌了税率就快上升因为大家认为呢我买这个科技股哈00:28:00 就比买国债要好啊毕竟科技股已经跌了这么多了那么大家买科技股不买国债的时候国债价格就会下降税率会上升而黄金呢又作为不升息资产那么一旦利率上升的话呢它的价格就会下跌所以就形成了目前那个非常有意思的一个循环大家可以反复把这段听一听也是我们最近发现的一个很有趣的事情00:28:20 那么至于是不是有一种可能也在炒作比特币的这种步行其实天然还是它有问题然后在炒作的话呢主要是价格大跌就会驱赶很多的资金去购买科技股这也是一个有意思的方向那么了解了这样的一个方向之后呢我们必须得厘清一个事实就是为什么现在钱难赚00:28:40 经济中心是在转移的我们只能说呢国家整体的经济增速上是不错的但是红利它是集中在了资本密集型或者出口导向的高端制造比如半导体军工这些这些行业的门槛必然是很高的普通人是没有办法参与的那么还有呢就是在过去20多年房店市场退潮之后00:29:00 民众的财富现金流依赖于地产本身和上下游包括建材家具白酒汽车等等那么随着普治创资和商品房销售额大飞下滑依附于房地产的普通人的收入来源被切断这就是我们需要极快的去转那么消费萎缩居民储蓄率创为增高大概已经到40%左右还是非常高的00:29:20 说明大家收有钱但是收着导致消费市场相对冷却那么在这样的格局之下呢那些高大上的资本密集的行业呢普通市很难进入的虽然利润率很高但是需要大量资金技术或者资源的审批那么像硬核科技当中的高端制造AI半导体智能机器航空航天生物医药00:29:40 新型储能新能源新材料这些其实都很难进入那么军工就更难虽然发展迅速不过小工厂几年内的流水从千万级做到即将上市但是普通人是很难参与而普通人能做的赚钱的风口就是集中在高端服务业和外贸方向这就是我们不断强调的00:30:00 外贸你可以做什么东西呢首先第一个就是高端服务业比如眼科牙科体检私教资产配置和收学教育服务这些中高产的人群那么这个门槛是相对不高的重在运营和服务例如私密性好的上门的私教月入个几万块钱都是有的那么外贸方面的话是P2B00:30:20 已经冠军的配件比如热泵板片液压密封件还有光伏联机器工业激光镜片牙科喷沙粉等等这些毛利极高主要集中在珠三角长三角那么在跨境物流方面的话有自营的专线海外仓特种货的物流威化品的运输这些居然是超级暴利那大家可以去了解一些这些行情00:30:40 这也是我搜集的资料那么海外基建方面的话呢非洲中东的光伏和基建设施也是高利润的比如说有人在沙特承接光伏订单利润可以达到20%左右但是需要承担地缘政治的风险还有医疗的这种旅游组织发达国家来华看病加旅游那就是主要的海南00:31:00 这在今年两会当中提的挺多的去年两会也有但是今年的这个力度明显是变大的所以综合而言普通人可以参与的这种高端服务业和外贸啊一定要去来找渠道有力的进破号去再做而不是两眼一抹黑跑到非洲就要决定做一件什么的事完全凭想象力那么之后的话会不会有一些AI可以借助的这样的一个工具来实现00:31:20 我觉得还是非常有意思跟大家去聊这个话题的那么可以落地的赛道也非常多由于时间关系的话呢下次我们跟大家再介绍这些相关的内容关于普通人在AI时代可以参与什么的话题今天这是我们第二次讲那么下次我们再跟大家讲这个比较详细的部分00:31:40 好谢谢大家我们下次再见</p></article></body></html>
