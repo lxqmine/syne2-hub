@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稳定币 vs 数字人民币2.0，谁在抽取流动性？（B站 @姜汁汽水）</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 26pt;
+  --track: 0;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 13pt;
+  --body-lh: 23pt;
+  --title-size: 20pt;
+  --track: 0.01em;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 16pt;
+  line-height: 24pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14.5pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 11.5pt;
+  line-height: 18pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 13pt;
+  line-height: 23pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+/* 归档文档（博主原文/总结）的阅读样式
+   套在 work 档的 report.css 之上：只放大、调匀，不动报告本身 */
+
+:root {
+  --doc-body: 14pt;
+  --doc-lh: 2.0;
+  --doc-track: 0.015em;
+  --doc-measure: 44rem;
+}
+
+body.work article.doc {
+  max-width: var(--doc-measure);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.work article.doc h1 {
+  font-size: 21pt;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35em;
+}
+
+body.work article.doc h2 {
+  font-size: 15.5pt;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 1.9em 0 0.55em;
+}
+
+body.work article.doc h3 {
+  font-size: var(--doc-body);
+  line-height: 1.75;
+  font-weight: 700;
+  margin: 1.4em 0 0.4em;
+}
+
+body.work article.doc p,
+body.work article.doc li {
+  font-size: var(--doc-body);
+  line-height: var(--doc-lh);
+  letter-spacing: var(--doc-track);
+  color: #1c1c1c;
+}
+
+body.work article.doc p {
+  margin: 0 0 0.95em;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.work article.doc li {
+  margin: 0 0 0.45em;
+}
+
+body.work article.doc ul,
+body.work article.doc ol {
+  margin: 0 0 1em;
+  padding-left: 1.6em;
+}
+
+body.work article.doc blockquote {
+  margin: 1.1em 0;
+  padding: 0 0 0 1em;
+  border-left: 2px solid #d8d3c6;
+  color: #3a3a3a;
+}
+
+body.work article.doc table.md {
+  width: 100%;
+  font-size: 11.5pt;
+  line-height: 1.7;
+  margin: 1.1em 0 1.4em;
+}
+
+body.work article.doc table.md th {
+  font-weight: 700;
+}
+
+body.work article.doc hr {
+  border: 0;
+  border-top: 1px solid #ddd8cb;
+  margin: 2em 0;
+}
+
+body.work article.doc .meta {
+  font-size: 9.5pt;
+  letter-spacing: 0.02em;
+  color: #7a7468;
+  margin: 0 0 2.2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #e4dfd2;
+}
+
+@media print {
+  body.work article.doc {
+    max-width: none;
+    padding: 0;
+    font-size: 12pt;
+  }
+  body.work article.doc p,
+  body.work article.doc li {
+    font-size: 12pt;
+    line-height: 1.85;
+  }
+}
+
+body { background:#fff; margin:0; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>平台：B站</li>
+<li>人物：姜汁汽水</li>
+<li>发布：2026-12-08 00:52</li>
+<li>作品：BV11CkoztE2N（动态 1279267919087271945）</li>
+<li>时长：09:15（555 秒）</li>
+<li>字幕：ai-zh，233 行 / 2,817 字（B站自动字幕，未改写）</li>
+<li>取法：<code>node .tmp/subs-1205.mjs BV11CkoztE2N .tmp/asr1209/jz-016.txt</code></li>
+</ul>
+<h2>原文（字幕原样）</h2>
+<p>00:00:00 我发现市面上有很多人觉得00:00:02 稳定币能够解决所有的问题00:00:04 但是呢他们却不了解稳定币背后的记账系统00:00:08 那么今天我们就用这个白板带大家了解一下00:00:11 稳定币背后的会计记账00:00:13 以及他到底会对流动性产生怎样的影响00:00:17 首先呢我们先来看下面这个个人00:00:19 如果一个人他想要买稳定币00:00:21 那么他肯定要花钱去买稳定币对吧00:00:24 那么原本他的账上有100块钱00:00:27 那么当他去买稳定币的时候00:00:29 它就会减100+100的稳定币00:00:33 那么账目是平的00:00:34 钱减少了10000:00:35 稳定币增加了10000:00:37 但是大家都知道00:00:38 绝大部分人的钱都是存在银行的00:00:41 所以实际上你的钱是在商业银行的个人账户下00:00:45 面减少了10000:00:46 本来呢这个商业银行欠你100块钱00:00:49 因为是你的钱放在了他的银行账户上面00:00:53 所以呢本质上是他欠你100块钱00:00:56 一开始啊账上有100是你的存款00:00:59 那么你把它花出去了00:01:01 买稳定币00:01:02 那么原始的100-100就成了零了00:01:05 那么左边对应的也是减少100块钱00:01:08 那这笔钱去到哪儿了呢00:01:10 这笔钱实际上是去到了稳定币00:01:13 发行机构的银行账户上面00:01:15 那我们来看这个箭头转移到了这边00:01:18 转移到了稳定币发行机构的银行账户上00:01:22 对应的是稳定币发行机构00:01:24 他收到了你的100块钱00:01:26 原本稳定币的发行机构账上没有钱00:01:28 那么他收到了你的100块钱00:01:30 所以这里面既加10000:01:32 但这笔钱呢是一个应付账款00:01:34 什么意思呢00:01:35 就是当你想要兑付稳定币的时候00:01:38 他需要把这个钱付给你00:01:39 假设你买了100块钱的稳定币00:01:42 那么未来的某一天00:01:43 你想把它换成美元或者换成别的货币的时候00:01:46 他需要把这个钱兑付给你00:01:48 所以对于稳定币的发行机构来说00:01:50 他是欠你100块钱00:01:51 那随时需要偿还这100块钱00:01:53 那么他的应付就是0+10000:01:57 那么左右是平衡的00:01:58 左边加10000:01:59 右边加10000:02:00 对应的银行账户呢00:02:02 稳定币发行机构的银行账户上面00:02:04 对应的是从零变成了10000:02:07 是0+10000:02:08 那么对应的呢是银行欠稳定币发行机构00:02:12 100块钱00:02:13 因为这是稳定币发行机构开设的银行账户00:02:17 相当于这个银行欠稳定币发行机构100块钱啊00:02:20 这100块钱是你给他转过去的钱00:02:24 这个钱存到了稳定币的发行机构00:02:27 所以呢是右边加10000:02:29 左边加10000:02:30 但是现在这个时候由于稳定币发行机构00:02:33 它的稳定币捆绑了美债00:02:35 所以他要把钱转成债00:02:38 那么对应的就是减100块钱加100块钱的债00:02:41 于是呢00:02:42 稳定币的发行机构00:02:43 就要求他的银行账户去买短期国债00:02:47 因为稳定币发行机构肯定也要开银行账户啊00:02:50 开的是公司名义的银行账户00:02:52 对应的就是公司上面的钱00:02:54 减100+100的短期国债00:02:56 这就是稳定币捆绑短期国债00:02:59 那它造成的效果是什么样的呢00:03:02 相当于在美联储的资产负债表上面00:03:04 减100的银行准备金00:03:06 那么这100块钱是怎么做账的呢00:03:08 相当于是稳定币发行机构00:03:12 在美联储资产负债表上的银行准备金减10000:03:15 因为他要去买短期国债啊00:03:17 所以本质上的操作是借银行准备金10000:03:22 代替这账户00:03:23 100就需要从银行准备金划拨100到TJ账户00:03:27 假设稳定币的银行机构00:03:29 在美联储的账户上面有200的银行准备金00:03:32 那就需要减100的银行准备金支付给TJ账户00:03:37 支付给美国政府00:03:38 那么最终下来这一长串的会计记账00:03:41 最后实现的是什么样的效果呢00:03:43 它就是借银行准备金贷TJA账户00:03:48 实际上最终简化的版本就是借银行准备金00:03:51 贷TJA00:03:52 因为你的稳定币和短期国债进行捆绑了00:03:55 最终实现的效果是什么呢00:03:57 概括起来就是抽银行的水买短期国债00:04:01 如果我们再进行简化00:04:02 那么它就是肥政府售银行00:04:05 实际上这整个过程会对银行准备金00:04:08 产生抽水的效果00:04:09 把银行准备金转化成为了短期国债00:04:13 那么市场的效率就受到了影响了00:04:16 为什么呢00:04:17 因为一开始的时候是银行在分配00:04:21 整个市场的资金00:04:22 银行分配资金效率的高低00:04:25 直接影响了整个社会的运行效率00:04:28 但现在的情况是00:04:30 他把钱抽给了美国政府00:04:32 那么最终呢你就要看美国政府的效率了啊00:04:36 那美国政府的效率如何呢00:04:38 你就要看美国政府钱花在哪里00:04:40 毕竟呢他从银行抽了这些水上来00:04:43 他要把这个钱花出去00:04:45 那么最终就要看美国政府花钱的时候00:04:48 把钱花哪儿了00:04:49 如果他只是支付利息呢00:04:51 啊那就相当于是抽银行的水肥了00:04:56 那些买国债的人00:04:57 谁买国债00:04:58 谁就能从政府的手里把钱再赚回来00:05:01 如果是打仗呢00:05:02 比方说打伊朗00:05:03 那你的钱的运行效率就变差了00:05:06 因为本来这些银行呢他可以去搞投资00:05:09 但是呢你花了这么多钱去打仗00:05:11 没有什么效果00:05:12 还打不赢00:05:12 那就更差劲了00:05:14 或者是你投资00:05:16 那么你就得看政府的投资效率如何了00:05:19 如果政府的投资项目一大堆都不挣钱00:05:22 比方说投资了一大堆的芯片厂00:05:24 或者投资了一大堆的云服务00:05:26 结果到最后不挣钱00:05:28 那么就证明你政府的投资效率不如银行00:05:31 花了钱还没干成事00:05:32 那你的效率就会变差00:05:34 或者是干脆就发福利00:05:36 所以归根到底就是一句话00:05:38 稳定币能不能成00:05:40 最终看的是什么呢00:05:42 看的是政府效率00:05:43 你搞了这么多短期国债00:05:45 最后你把这个钱花到哪00:05:47 如果你只是乱花钱瞎花钱00:05:49 那么最后这一整套系统其实没有多大的用00:05:52 反而会对银行准备金产生流动性的压力00:05:55 归根到底呢还是因为稳定币挂钩了国债00:05:58 如果稳定币没有挂钩国债的话00:06:00 他就没有这么多问题00:06:02 如果稳定币没有挂钩国债的话00:06:04 那么到这块儿就是我笔画的这个位置就结束了00:06:09 他就是在银行系统里面运转就足够了00:06:12 他没有那么多问题00:06:13 但是一旦挂钩了短期国债00:06:16 就相当于从银行准备金划拨到了TJ账户00:06:19 从银行的钱变成了财政的钱00:06:22 那就看你财政花钱的效率高不高了00:06:24 我们再来看数字人民币1.000:06:26 其实数字人民币1.000:06:28 和美国的稳定币恰恰是相反的效果00:06:31 数字人民币1.0变成2.0的时候呢00:06:34 它实际上是释放的流动性00:06:36 或者说产生了信用扩张的效果00:06:38 对于中国来说00:06:39 中国原本的数字人民币1.000:06:41 它是在央行下面的00:06:43 它和准备金是平行的效果00:06:45 都相当于是最基础的基础货币00:06:48 也就是说在数字人民币1.0原始的架构下面00:06:51 它的货币金字塔是这个样子的00:06:54 最基础的是准备金00:06:56 黄金00:06:57 还有数字货币00:06:58 他们是最基础的基础货币00:06:59 在这个地方再下一层呢是商业银行的存款00:07:03 是第二层级00:07:04 再下一层呢是债股00:07:06 还有各种各样的金融衍生品00:07:08 这是数字人民币1.0的货币框架00:07:11 变成了数字人民币2.0的时候就不一样了00:07:14 数字人民币2.0的时候呢00:07:16 他把数字人民币往下挪了一个层级00:07:19 挪到了第二层00:07:20 和商业存款是并行的结构00:07:23 而且适用于银行准备金00:07:25 也就是它有信用扩张的效果00:07:27 实际上是产生了信用放大00:07:29 他不再和银行准备金00:07:31 还有黄金放在同一个层级了00:07:33 而是放到了商业存款00:07:36 有点类似于是商业存款的Q币00:07:39 或者是商业存款的代币00:07:41 但它不需要捆绑人民币国债啊00:07:44 他就没有这种抽水的效果00:07:46 最后呢就产生了这样一个效果00:07:48 商业银行下面有欠个人的钱00:07:50 也有数字货币00:07:52 它是货币金字塔的第二层级00:07:54 实际上是对数字人民币的一个解放00:07:57 它产生了更多信用派生的效果00:07:59 它的应用范围更广00:08:01 比方说我们举个例子00:08:02 它可以绕过美国的swift支付系统00:08:06 我们举个例子啊00:08:07 假设非洲某个企业00:08:09 它叫企业A00:08:10 他是个矿企00:08:12 那么这个矿企卖矿给中国的企业一00:08:15 那么他就把矿提供给了中国企业00:08:18 中国企业支付数字人民币给非洲的A矿企00:08:22 那么非洲的A矿起呢00:08:24 它就有了数字人民币00:08:26 他就可以拿着数字人民币去中企二买电动车00:08:30 这两个中企都是中国企业00:08:32 那么数字人民币呢就可以流通起来了00:08:35 关键是这个结算的过程00:08:37 只要中企一和中企二都在中国的银行下面00:08:41 开设了数字人民币账户00:08:43 就可以顺利的完成结算00:08:44 你不需要通过swift系统00:08:47 就可以绕开美国的支付结算体系啊00:08:50 这是数字人民币一个非常重要的效果00:08:53 还有一点呢我们需要补充一下00:08:55 就是现在中国在搞的其实是数字双轨制00:08:58 就是在香港继续坚持稳定币00:09:01 然后在内地呢继续坚持数字人民币2.000:09:04 中间呢有换汇这个东西在卡着00:09:07 所以呢实际上它是有金融安全的00:09:10 那这种方式呢我觉得是比较安全的一种方式00:09:13 叫数字双轨制</p>
+<h2>未取到</h2>
+<ul>
+<li>画面（白板手写）未转录，只按口播还原。</li>
+<li>评论与完播数据未取。</li>
+</ul></article></body></html>
