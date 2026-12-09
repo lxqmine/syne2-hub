@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 月美联储会议，关注黄金走势</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 26pt;
+  --track: 0;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 13pt;
+  --body-lh: 23pt;
+  --title-size: 20pt;
+  --track: 0.01em;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 16pt;
+  line-height: 24pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14.5pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 11.5pt;
+  line-height: 18pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 13pt;
+  line-height: 23pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+/* 归档文档（博主原文/总结）的阅读样式
+   套在 work 档的 report.css 之上：只放大、调匀，不动报告本身 */
+
+:root {
+  --doc-body: 14pt;
+  --doc-lh: 2.0;
+  --doc-track: 0.015em;
+  --doc-measure: 44rem;
+}
+
+body.work article.doc {
+  max-width: var(--doc-measure);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.work article.doc h1 {
+  font-size: 21pt;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35em;
+}
+
+body.work article.doc h2 {
+  font-size: 15.5pt;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 1.9em 0 0.55em;
+}
+
+body.work article.doc h3 {
+  font-size: var(--doc-body);
+  line-height: 1.75;
+  font-weight: 700;
+  margin: 1.4em 0 0.4em;
+}
+
+body.work article.doc p,
+body.work article.doc li {
+  font-size: var(--doc-body);
+  line-height: var(--doc-lh);
+  letter-spacing: var(--doc-track);
+  color: #1c1c1c;
+}
+
+body.work article.doc p {
+  margin: 0 0 0.95em;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.work article.doc li {
+  margin: 0 0 0.45em;
+}
+
+body.work article.doc ul,
+body.work article.doc ol {
+  margin: 0 0 1em;
+  padding-left: 1.6em;
+}
+
+body.work article.doc blockquote {
+  margin: 1.1em 0;
+  padding: 0 0 0 1em;
+  border-left: 2px solid #d8d3c6;
+  color: #3a3a3a;
+}
+
+body.work article.doc table.md {
+  width: 100%;
+  font-size: 11.5pt;
+  line-height: 1.7;
+  margin: 1.1em 0 1.4em;
+}
+
+body.work article.doc table.md th {
+  font-weight: 700;
+}
+
+body.work article.doc hr {
+  border: 0;
+  border-top: 1px solid #ddd8cb;
+  margin: 2em 0;
+}
+
+body.work article.doc .meta {
+  font-size: 9.5pt;
+  letter-spacing: 0.02em;
+  color: #7a7468;
+  margin: 0 0 2.2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #e4dfd2;
+}
+
+@media print {
+  body.work article.doc {
+    max-width: none;
+    padding: 0;
+    font-size: 12pt;
+  }
+  body.work article.doc p,
+  body.work article.doc li {
+    font-size: 12pt;
+    line-height: 1.85;
+  }
+}
+
+body { background:#fff; margin:0; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>平台：bilibili</li>
+<li>人物：姜汁汽水</li>
+<li>发布：2026-12-09 04:49</li>
+<li>作品 ID：BV159CezjEBW</li>
+<li>形态：视频 07:45（有 ai-zh 字幕）</li>
+<li>取法：node .tmp/subs-1205.mjs BV159CezjEBW 取字幕，206 行 2,443 字</li>
+</ul>
+<h2>原文</h2>
+<div class="codeblock"><pre><code>00:00:00 大家好
+00:00:01 今天的这期视频是一期短视频
+00:00:03 我们在美联储会议之前
+00:00:04 简单的对美联储会议
+00:00:06 还有黄金的走势进行一个分析
+00:00:09 首先我们先来说一下我对美联储会议的看法
+00:00:12 12月份加息0.25的概率最高
+00:00:15 卧时不会明确的告诉市场
+00:00:17 1月份到底加不加息
+00:00:18 它不会提供任何前瞻指引
+00:00:20 第二点
+00:00:21 卧室可能会强调物价稳定和充分就业
+00:00:24 仍然是美联储的目标啊
+00:00:25 就是说一些废话呃
+00:00:27 仍然强调要控制物价
+00:00:29 同时呢卧室可能还会说
+00:00:31 最近一段时间市场的表现
+00:00:33 证明美联储的政策是有效的
+00:00:36 市场对美联储的反应符合美联储的预期
+00:00:39 最近一段时间市场下跌了啊
+00:00:41 说明美联储的紧缩是有效果的
+00:00:44 第三点呢
+00:00:45 卧室可能还会给一些相对鸽派的发言
+00:00:48 比方说他可能会强调
+00:00:50 如果金融系统不稳定的话
+00:00:52 他可能会采取相应的措施
+00:00:54 这是一个偏鸽派的发言
+00:00:55 他可能会说这句话
+00:00:57 我个人猜测呢是点阵图中偏鹰啊
+00:01:01 是中性偏鹰
+00:01:02 卧室的发言是中性偏鸽
+00:01:05 目前的数据仍然不支持
+00:01:07 卧室给出特别鸽牌的发言
+00:01:09 我认为大概率是中偏鸽
+00:01:11 不会特别的鸽派
+00:01:13 未来如果连续三次出现通胀数据下降的话
+00:01:16 卧室可能会给出一个明显的鸽派信号
+00:01:18 或者说特别鸽派的信号
+00:01:20 美联储会议结束之后
+00:01:21 我们要重点观察这两个数据
+00:01:23 这两个数据会直接告诉我们
+00:01:26 市场认为美联储是鹰还是鸽啊
+00:01:29 这两个数据非常非常的重要
+00:01:31 一个是fat watch的数据
+00:01:32 一个是两年期国债利率的变化
+00:01:35 截止到我录视频的时候
+00:01:36 1月份加息的概率是68%
+00:01:39 加3.5%
+00:01:40 如果美联储会议结束之后
+00:01:42 1月份加息的概率能够降低到50%左右
+00:01:45 那么就说明美联储会议是偏鸽派的
+00:01:48 同时我们还要观察两年期国债利率的变化
+00:01:51 如果会议结束之后
+00:01:53 两年期国债利率出现了下跌
+00:01:55 那么也是偏鸽派的
+00:01:57 还有一个我们需要重点关注的就是RNP
+00:02:00 其实我个人认为啊
+00:02:01 这次别管美联储到底是鹰派还是鸽派
+00:02:05 你别管他的发言到底如何
+00:02:06 别管点阵图到底如何
+00:02:08 我认为真正重要的是RNP
+00:02:11 如果美联储重启RMP的购买的话
+00:02:14 那么短期国债利率就会下降
+00:02:16 可能会导致两年期国债利率跟着一起下降啊
+00:02:20 我认为这个东西的重要性是最高的
+00:02:22 它比美联储的发言要重要得多啊
+00:02:27 我认为这个东西直接影响了市场的整体
+00:02:29 流动性啊
+00:02:30 它非常非常的重要
+00:02:32 因为美联储再不重启RMP的话
+00:02:34 可能银行准备金真的会有问题啊
+00:02:37 总体上来说
+00:02:38 我们对于这一次的美联储会议不要太过乐观
+00:02:41 你不要把自己的预期打得特别满
+00:02:43 最好保守一些
+00:02:44 但是我们可以对美联储会议结束之后的
+00:02:47 一些经济数据保持乐观
+00:02:50 因为美联储会议结束之后
+00:02:52 后续的经济数据会反映11月份的油价下跌
+00:02:56 也会反映11月份的股价下跌
+00:02:58 油价下跌和股市下跌都会带动通胀的下降
+00:03:02 尤其是美股的下跌会带动财富效应的下降
+00:03:06 美联储现在的所作所为就是为了防止二次传导
+00:03:10 因为石油价格的波动传导到商品价格
+00:03:13 它是需要一定的时间的
+00:03:15 他们想要切断这个传导的过程
+00:03:17 市场认为11月份的通胀数据会有所改善啊
+00:03:21 接下来的这些数据呢是市场的预期
+00:03:24 11月份CPI月增-0.1
+00:03:26 核心CPI月增0.2
+00:03:28 PPPI月增-0.2
+00:03:29 PPI去除食品能源是0.2
+00:03:32 PCE可能也是在0.2
+00:03:35 也就是说后续的这些经济数据会逐渐的改善
+00:03:38 如果11月份的CPIP
+00:03:40 PI和PCE都有所下降的话
+00:03:42 那么1月份加息的概率还会继续的下降
+00:03:46 其实呢这个市场目前的反应啊是不太正常的
+00:03:49 我们来看这张图
+00:03:51 蓝色的是10年期美债平衡通胀率
+00:03:53 那么红色的呢是10年期美债收益率
+00:03:56 总体上来看呢
+00:03:57 它们的趋势是趋同的啊
+00:03:59 但是最近一段时间出现了明显的背离
+00:04:02 我们可以看到11月这条线是大幅下降的
+00:04:05 10年期美债利率还在上升
+00:04:07 这条蓝色的线呢
+00:04:08 实际上反映的是未来通胀的预期
+00:04:12 当它下降的时候
+00:04:14 实际上反映的是未来通胀预期的下降啊
+00:04:18 它已经下降了很多了
+00:04:19 但是10年期美债利率还在涨
+00:04:21 这两个中间肯定有一个是错的
+00:04:24 要么是大家低估了通胀
+00:04:27 要么是大家低估了衰退
+00:04:29 如果是衰退的话
+00:04:31 那么时间期美债利率就会往下走
+00:04:34 如果是通胀的话
+00:04:36 那么蓝色的线就会往上涨
+00:04:38 要么呢是大家低估了通胀
+00:04:40 要么呢是大家低估了衰退啊
+00:04:42 反正肯定有一个是错的
+00:04:43 接下来我们来说一下黄金
+00:04:45 前两期视频我们说了
+00:04:46 黄金大概率是走这样一个楔形结构
+00:04:49 或者说上行通道
+00:04:50 我们希望的是美联储会议之前
+00:04:52 他先往下走一走啊
+00:04:54 只要不跌破前面这个低点就算是相对安全的
+00:04:58 然后美联储会议之后再出现一波上涨
+00:05:01 这是我们希望看到的效果
+00:05:03 我们不希望看到的是
+00:05:04 周一周二直接冲破3900以上
+00:05:07 我们不希望看到这样的现象
+00:05:09 因为这相当于是把预期打满了
+00:05:12 这种情况是比较危险的
+00:05:14 相当于你预期自己能考100分
+00:05:17 但是最后卷子下来只有90分
+00:05:19 如果你把鸽派的预期打满了
+00:05:22 一旦不符合你的预期
+00:05:23 就会快速的下跌啊
+00:05:25 我们不希望看到这样的现象发生
+00:05:27 目前来看还是在走这个上行通道
+00:05:29 或者说楔形通道啊
+00:05:31 关键的区间呢就是这个位置啊
+00:05:34 不要跌破这个位置就算是相对安全的
+00:05:37 刚才我们给大家展示的是纽约金期货
+00:05:39 如果你看伦敦现货金差不多也是同样的走势
+00:05:42 就是走这样一个上行通道
+00:05:44 或者说楔形通道
+00:05:46 我们希望看到的是他在美联储会议之前啊
+00:05:49 能稍微往下走一走
+00:05:50 然后美联储会议之后再往上走
+00:05:53 比较关键的是下面这个区间啊
+00:05:56 这个区间最好不要跌破
+00:05:57 我们不希望看到周一周二的时候直接涨上去
+00:06:01 涨破3900
+00:06:02 这是我们不希望看到的
+00:06:04 如果走成这种趋势的话
+00:06:06 反而它有可能会大跌啊
+00:06:08 这是提前透支了上涨的预期
+00:06:10 道理非常的简单
+00:06:11 底部如果横盘筑底的时间越长
+00:06:14 那么它反弹的时候就会越高
+00:06:16 如果只是一个非常短的筑底啊
+00:06:19 那它反弹的过程也不会太高
+00:06:21 所以我们不希望他直接一下子就冲到
+00:06:23 3900以上
+00:06:23 我们不希望看到这样的现象
+00:06:25 底部打的时间更长一些啊
+00:06:27 相对来讲会更健康
+00:06:29 刚才我们说的是短期走势
+00:06:31 如果你眼光放长远
+00:06:32 比方说从中长期的角度来看
+00:06:35 最稳的走法是再测一下这个区间两条腿儿
+00:06:39 比方说下来了之后涨一波上去
+00:06:42 然后再出一波回调
+00:06:44 站稳这个区间
+00:06:45 走出第二条腿再往上走
+00:06:47 这种走法是比较健康的
+00:06:49 因为这个底部啊会打的比较牢靠一些
+00:06:51 比较牢固一些
+00:06:53 这是从中长期的角度来看啊
+00:06:55 那短期的话
+00:06:56 短期我们重点关注这个位置就可以了
+00:06:59 我们看一下过去的走势啊
+00:07:01 过去这条蓝色的下跌趋势线啊
+00:07:03 基本符合最近一段时间的走势
+00:07:06 你可以看到四小时的很多条下影线
+00:07:08 都打在这个位置啊
+00:07:10 都在这个位置止跌了
+00:07:12 那么这条趋势线呢是一个下跌趋势线啊
+00:07:15 这儿的一个下跌趋势线
+00:07:17 还有一个回踩的重要位置
+00:07:20 就是这个位置正好是在这个收敛三角形
+00:07:23 也就是紫色的收敛三角形的边缘位置
+00:07:27 所以呢这个区间是比较重要的一个区间啊
+00:07:31 如果未来出现回调的话
+00:07:33 最好能站稳这个区间
+00:07:34 不破这个区间
+00:07:35 那么它还会有一段上涨
+00:07:36 重点就盯住这个位置
+00:07:38 如果在美联储会议之前
+00:07:40 他先往下走一走
+00:07:41 那么美联储会议之后
+00:07:42 他可能还会往上谈一谈</code></pre></div></article></body></html>
