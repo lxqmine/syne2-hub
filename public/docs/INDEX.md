@@ -6,8 +6,8 @@
 
 | 平台 | 人物 | 条数 | 周记 |
 |---|---|---|---|
-| bilibili | [靳卫萍](bilibili/靳卫萍/INDEX.md) | 10 | 3 |
-| bilibili | [姜汁汽水](bilibili/姜汁汽水/INDEX.md) | 3 | 0 |
+| bilibili | [靳卫萍](bilibili/靳卫萍/INDEX.md) | 11 | 4 |
+| bilibili | [姜汁汽水](bilibili/姜汁汽水/INDEX.md) | 3 | 1 |
 
 ## 规矩（全文见 `agent-specs/社交平台输入_命名与归档_v1.md`）
 
