@@ -34,8 +34,8 @@ console.log(`报告产物同步 ${copied} 个 → hub/public/reports`);
 // 3) 推服务器（22 通即可，8080 由安全组决定）
 let sshMsg = '跳过';
 try {
-  run('bash', ['-lc', `tar -C '${HUB}/public' -cf - . | ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 ubuntu@123.207.200.227 'mkdir -p ~/syne-hub/public && tar -C ~/syne-hub/public -xf -'`]);
-  const size = run('bash', ['-lc', `ssh -o BatchMode=yes -i ~/.ssh/id_ed25519 ubuntu@123.207.200.227 'du -sh ~/syne-hub/public'`]);
+  run('bash', ['-lc', `tar -C '${HUB}/public' -cf - . | ssh -o BatchMode=yes syne 'mkdir -p ~/syne-hub/public && tar -C ~/syne-hub/public -xf -'`]);
+  const size = run('bash', ['-lc', `ssh -o BatchMode=yes syne 'du -sh ~/syne-hub/public'`]);
   sshMsg = `已同步 ${size}`;
 } catch (e) {
   sshMsg = `同步失败：${e.message}`;
