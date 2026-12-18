@@ -42,6 +42,14 @@ try {
 }
 console.log(`服务器：${sshMsg}`);
 
+// 3.5) 社交中间件代码也跟着同步；有变化才传并重启 syne-social
+try {
+  const soc = run(process.execPath, [join(ROOT, 'tools/social/sync-server.mjs')]);
+  console.log(`社交中间件：${(soc || '').split('\n').pop()}`);
+} catch (e) {
+  console.log(`社交中间件同步失败：${e.message}`);
+}
+
 // 4) 推 GitHub（SSH key 已配；没有变更就跳过 commit）
 let gitMsg = '跳过';
 if (!noPush) {
