@@ -1,0 +1,1027 @@
+{
+  "updatedAt": "2026-12-20T11:10:25.947Z",
+  "top": 20,
+  "platforms": [
+    {
+      "key": "tgb",
+      "label": "淘股吧 · 题材热榜",
+      "act": "hot",
+      "at": "2026-12-20T11:10:24.103Z",
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "海南自贸",
+          "meta": "涨停 8 · 涨 25 · 跌 4 · 热比 2.07"
+        },
+        {
+          "rank": 2,
+          "title": "旅游",
+          "meta": "涨停 3 · 涨 35 · 跌 7 · 热比 0.94"
+        },
+        {
+          "rank": 3,
+          "title": "四代核电钍基熔盐",
+          "meta": "涨停 1 · 涨 7 · 跌 9 · 热比 1.38"
+        },
+        {
+          "rank": 4,
+          "title": "通信安全",
+          "meta": "涨停 1 · 涨 5 · 跌 6 · 热比 1.13"
+        },
+        {
+          "rank": 5,
+          "title": "食品安全",
+          "meta": "涨停 1 · 涨 15 · 跌 12 · 热比 1.52"
+        },
+        {
+          "rank": 6,
+          "title": "预制菜",
+          "meta": "涨停 2 · 涨 16 · 跌 10 · 热比 1.07"
+        },
+        {
+          "rank": 7,
+          "title": "创新药出海",
+          "meta": "涨停 1 · 涨 12 · 跌 7 · 热比 0.99"
+        },
+        {
+          "rank": 8,
+          "title": "AI辅助诊断",
+          "meta": "涨停 1 · 涨 10 · 跌 12 · 热比 1.18"
+        },
+        {
+          "rank": 9,
+          "title": "蚂蚁阿福概念",
+          "meta": "涨停 1 · 涨 5 · 跌 7 · 热比 1.19"
+        },
+        {
+          "rank": 10,
+          "title": "石油油气",
+          "meta": "涨停 0 · 涨 42 · 跌 10 · 热比 1.15"
+        },
+        {
+          "rank": 11,
+          "title": "龙头抱团",
+          "meta": "涨停 0 · 涨 8 · 跌 8 · 热比 1"
+        },
+        {
+          "rank": 12,
+          "title": "中美海运",
+          "meta": "涨停 0 · 涨 23 · 跌 3 · 热比 1.16"
+        },
+        {
+          "rank": 13,
+          "title": "碳化硅",
+          "meta": "涨停 1 · 涨 8 · 跌 6 · 热比 1.34"
+        },
+        {
+          "rank": 14,
+          "title": "中吉乌铁路概念",
+          "meta": "涨停 0 · 涨 12 · 跌 4 · 热比 0.87"
+        },
+        {
+          "rank": 15,
+          "title": "冰雪旅游概念",
+          "meta": "涨停 1 · 涨 15 · 跌 18 · 热比 0.83"
+        },
+        {
+          "rank": 16,
+          "title": "复苏消费概念",
+          "meta": "涨停 5 · 涨 82 · 跌 59 · 热比 0.99"
+        },
+        {
+          "rank": 17,
+          "title": "农药一品一证",
+          "meta": "涨停 0 · 涨 6 · 跌 0 · 热比 1.27"
+        },
+        {
+          "rank": 18,
+          "title": "寒潮概念",
+          "meta": "涨停 1 · 涨 71 · 跌 33 · 热比 1.09"
+        },
+        {
+          "rank": 19,
+          "title": "华龙一号",
+          "meta": "涨停 1 · 涨 16 · 跌 16 · 热比 1.32"
+        },
+        {
+          "rank": 20,
+          "title": "可控核聚变",
+          "meta": "涨停 2 · 涨 26 · 跌 25 · 热比 1.1"
+        }
+      ]
+    },
+    {
+      "key": "ths",
+      "label": "同花顺 · 热股榜",
+      "act": "hot",
+      "at": "2026-12-20T11:10:24.214Z",
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "海能达 002583",
+          "meta": "热度 20.9万 · 涨跌 9.9785%"
+        },
+        {
+          "rank": 2,
+          "title": "二六三 002467",
+          "meta": "热度 13.7万 · 涨跌 3.7584%"
+        },
+        {
+          "rank": 3,
+          "title": "电科网安 002268",
+          "meta": "热度 11.1万 · 涨跌 5.957%"
+        },
+        {
+          "rank": 4,
+          "title": "东方海洋 002086",
+          "meta": "热度 10.8万 · 涨跌 -8.284%"
+        },
+        {
+          "rank": 5,
+          "title": "西安饮食 000721",
+          "meta": "热度 10.0万 · 涨跌 10.0211%"
+        },
+        {
+          "rank": 6,
+          "title": "东信和平 002017",
+          "meta": "热度 9.6万 · 涨跌 10.0119%"
+        },
+        {
+          "rank": 7,
+          "title": "江淮汽车 600418",
+          "meta": "热度 9.1万 · 涨跌 0.0557%"
+        },
+        {
+          "rank": 8,
+          "title": "常山北明 000158",
+          "meta": "热度 9.1万 · 涨跌 1.087%"
+        },
+        {
+          "rank": 9,
+          "title": "巨轮智能 002031",
+          "meta": "热度 8.8万 · 涨跌 10.0791%"
+        },
+        {
+          "rank": 10,
+          "title": "九阳股份 002242",
+          "meta": "热度 8.1万 · 涨跌 1.8626%"
+        },
+        {
+          "rank": 11,
+          "title": "康强电子 002119",
+          "meta": "热度 7.5万 · 涨跌 9.9849%"
+        },
+        {
+          "rank": 12,
+          "title": "峨眉山A 000888",
+          "meta": "热度 7.5万 · 涨跌 10%"
+        },
+        {
+          "rank": 13,
+          "title": "国光电器 002045",
+          "meta": "热度 7.3万 · 涨跌 9.9673%"
+        },
+        {
+          "rank": 14,
+          "title": "首开股份 600376",
+          "meta": "热度 6.9万 · 涨跌 6.5903%"
+        },
+        {
+          "rank": 15,
+          "title": "金科股份 000656",
+          "meta": "热度 6.9万 · 涨跌 -10.5263%"
+        },
+        {
+          "rank": 16,
+          "title": "荣联科技 002642",
+          "meta": "热度 6.6万 · 涨跌 10.0198%"
+        },
+        {
+          "rank": 17,
+          "title": "大连热电 600719",
+          "meta": "热度 6.4万 · 涨跌 10.0671%"
+        },
+        {
+          "rank": 18,
+          "title": "太极股份 002368",
+          "meta": "热度 6.4万 · 涨跌 9.9846%"
+        },
+        {
+          "rank": 19,
+          "title": "海马汽车 000572",
+          "meta": "热度 6.0万 · 涨跌 10.0629%"
+        },
+        {
+          "rank": 20,
+          "title": "华电辽能 600396",
+          "meta": "热度 5.9万 · 涨跌 9.9776%"
+        }
+      ]
+    },
+    {
+      "key": "xueqiu",
+      "label": "雪球 · 热股榜",
+      "act": "hot",
+      "at": "2026-12-20T11:10:24.378Z",
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "瑞芯微 SH603893",
+          "meta": "热度 2115 · 现价 235.04 · -1.66%"
+        },
+        {
+          "rank": 2,
+          "title": "中矿资源 SZ002738",
+          "meta": "热度 1901 · 现价 33.21 · -0.98%"
+        },
+        {
+          "rank": 3,
+          "title": "Anthropic ANT",
+          "meta": "热度 1357 · 现价 155.07 · 12.78%"
+        },
+        {
+          "rank": 4,
+          "title": "广田集团 SZ002482",
+          "meta": "热度 1327 · 现价 0.88 · -10.2%"
+        },
+        {
+          "rank": 5,
+          "title": "剑桥科技 SH603083",
+          "meta": "热度 1315 · 现价 100.57 · -4.54%"
+        },
+        {
+          "rank": 6,
+          "title": "XD贵州茅 SH600519",
+          "meta": "热度 981 · 现价 1516.44 · 2.02%"
+        },
+        {
+          "rank": 7,
+          "title": "电科网安 SZ002268",
+          "meta": "热度 841 · 现价 27.57 · 5.96%"
+        },
+        {
+          "rank": 8,
+          "title": "江淮汽车 SH600418",
+          "meta": "热度 759 · 现价 17.97 · 0.06%"
+        },
+        {
+          "rank": 9,
+          "title": "九安医疗 SZ002432",
+          "meta": "热度 712 · 现价 63.5 · 4.96%"
+        },
+        {
+          "rank": 10,
+          "title": "长鑫科技 SH688825",
+          "meta": "热度 655 · 现价 41.38 · 2.12%"
+        },
+        {
+          "rank": 11,
+          "title": "药明康德 SH603259",
+          "meta": "热度 560 · 现价 153.5 · 1.86%"
+        },
+        {
+          "rank": 12,
+          "title": "泡泡玛特 09992",
+          "meta": "热度 552 · 现价 137 · 2.39%"
+        },
+        {
+          "rank": 13,
+          "title": "智谱 02513",
+          "meta": "热度 537 · 现价 510 · 7.19%"
+        },
+        {
+          "rank": 14,
+          "title": "中际旭创 SZ300308",
+          "meta": "热度 526 · 现价 452 · -1.31%"
+        },
+        {
+          "rank": 15,
+          "title": "MINIMAX-W 00100",
+          "meta": "热度 504 · 现价 218.8 · 1.67%"
+        },
+        {
+          "rank": 16,
+          "title": "英伟达 NVDA",
+          "meta": "热度 496 · 现价 141.22 · 2.5%"
+        },
+        {
+          "rank": 17,
+          "title": "中远海控 SH601919",
+          "meta": "热度 492 · 现价 17.74 · 2.31%"
+        },
+        {
+          "rank": 18,
+          "title": "天普股份 SH605255",
+          "meta": "热度 491 · 现价 46.35 · -4.02%"
+        },
+        {
+          "rank": 19,
+          "title": "腾讯控股 00700",
+          "meta": "热度 464 · 现价 341 · -0.29%"
+        },
+        {
+          "rank": 20,
+          "title": "宁德时代 SZ300750",
+          "meta": "热度 441 · 现价 205.3 · -0.69%"
+        }
+      ]
+    },
+    {
+      "key": "weibo",
+      "label": "微博 · 热搜",
+      "act": "hot",
+      "at": "2026-12-20T11:10:24.562Z",
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "央视曝光吴小姐韩代物流造假",
+          "meta": "热 热度 117.3万"
+        },
+        {
+          "rank": 2,
+          "title": "#病猪事件60人被采取刑事强制措施#",
+          "meta": "热度 105.1万"
+        },
+        {
+          "rank": 3,
+          "title": "#一组数据读懂经济脉动新活力#",
+          "meta": "热度 64.7万"
+        },
+        {
+          "rank": 4,
+          "title": "领导要求43秒无删减剪成30秒",
+          "meta": "热 热度 59.6万"
+        },
+        {
+          "rank": 5,
+          "title": "人民日报谈发朋友圈幸福者退让",
+          "meta": "热度 55.4万"
+        },
+        {
+          "rank": 6,
+          "title": "星光大赏座位图",
+          "meta": "新 热度 55.2万"
+        },
+        {
+          "rank": 7,
+          "title": "华莱士百事撕哈拍档超好吃",
+          "meta": "热度 55.0万"
+        },
+        {
+          "rank": 8,
+          "title": "#横店暴雪必出爆剧#",
+          "meta": "热 热度 52.5万"
+        },
+        {
+          "rank": 9,
+          "title": "考研408",
+          "meta": "热度 40.4万"
+        },
+        {
+          "rank": 10,
+          "title": "#星光大赏内场#",
+          "meta": "新 热度 40.4万"
+        },
+        {
+          "rank": 11,
+          "title": "年轻人发朋友圈幸福者退让",
+          "meta": "新 热度 40.3万"
+        },
+        {
+          "rank": 12,
+          "title": "王楚然美甲掉进厕所",
+          "meta": "新 热度 40.3万"
+        },
+        {
+          "rank": 13,
+          "title": "宫百万",
+          "meta": "热 热度 40.3万"
+        },
+        {
+          "rank": 14,
+          "title": "关晓彤星光大赏坐第二排",
+          "meta": "新 热度 40.2万"
+        },
+        {
+          "rank": 15,
+          "title": "星光大赏",
+          "meta": "新 热度 40.2万"
+        },
+        {
+          "rank": 16,
+          "title": "宫百万主人连夜回国",
+          "meta": "热度 40.1万"
+        },
+        {
+          "rank": 17,
+          "title": "#王楚然不吃了裙子有点勒#",
+          "meta": "热 热度 40.1万"
+        },
+        {
+          "rank": 18,
+          "title": "#曝许飞被加拿大开发商告了#",
+          "meta": "热 热度 40.1万"
+        },
+        {
+          "rank": 19,
+          "title": "#魅族前高管称烧Token能写出鸿蒙系统#",
+          "meta": "热度 40.0万"
+        },
+        {
+          "rank": 20,
+          "title": "#AG俱乐部也该为选手直播内容把关#",
+          "meta": "热度 40.0万"
+        }
+      ]
+    },
+    {
+      "key": "douyin",
+      "label": "抖音 · 热榜",
+      "act": "hot",
+      "at": "2026-12-20T11:10:24.775Z",
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "三个关键词看习主席迈阿密之行",
+          "meta": "热度 - · 视频 1"
+        },
+        {
+          "rank": 2,
+          "title": "考研数学结束",
+          "meta": "热度 11883409 · 视频 1"
+        },
+        {
+          "rank": 3,
+          "title": "澳门回归祖国27周年",
+          "meta": "热度 11820607 · 视频 1"
+        },
+        {
+          "rank": 4,
+          "title": "“冰雪热”解锁新玩法",
+          "meta": "热度 11727879 · 视频 1"
+        },
+        {
+          "rank": 5,
+          "title": "跨年烟花去哪看",
+          "meta": "热度 11473530 · 视频 1"
+        },
+        {
+          "rank": 6,
+          "title": "新闻联播",
+          "meta": "热度 10667240 · 视频 1"
+        },
+        {
+          "rank": 7,
+          "title": "晴西湖雨西湖又见雪西湖",
+          "meta": "热度 10606117 · 视频 1"
+        },
+        {
+          "rank": 8,
+          "title": "湖人114:106战胜掘金",
+          "meta": "热度 9355556 · 视频 1"
+        },
+        {
+          "rank": 9,
+          "title": "全网沦陷雪中悍刀行",
+          "meta": "热度 9331223 · 视频 1"
+        },
+        {
+          "rank": 10,
+          "title": "60人涉宰销病猪被采取强制措施",
+          "meta": "热度 9330050 · 视频 1"
+        },
+        {
+          "rank": 11,
+          "title": "虎与凤为何相聚在一面鼓上",
+          "meta": "热度 9315966 · 视频 1"
+        },
+        {
+          "rank": 12,
+          "title": "吴宜泽6:5希金斯晋级决赛",
+          "meta": "热度 9301403 · 视频 1"
+        },
+        {
+          "rank": 13,
+          "title": "特鲁索娃产后复出夺全俄冠军",
+          "meta": "热度 9286947 · 视频 1"
+        },
+        {
+          "rank": 14,
+          "title": "新年将至手势舞",
+          "meta": "热度 9284603 · 视频 1"
+        },
+        {
+          "rank": 15,
+          "title": "视力谣言辨一辨",
+          "meta": "热度 9276565 · 视频 1"
+        },
+        {
+          "rank": 16,
+          "title": "歌手伍佳丽病逝年仅40岁",
+          "meta": "热度 9248321 · 视频 1"
+        },
+        {
+          "rank": 17,
+          "title": "刘德华香港演唱会直拍",
+          "meta": "热度 9165676 · 视频 1"
+        },
+        {
+          "rank": 18,
+          "title": "中国选手提前包揽苏格兰赛冠亚军",
+          "meta": "热度 9159139 · 视频 1"
+        },
+        {
+          "rank": 19,
+          "title": "弗拉格48分率独行侠大胜公牛",
+          "meta": "热度 9143845 · 视频 1"
+        },
+        {
+          "rank": 20,
+          "title": "不小心拍出了人生街拍",
+          "meta": "热度 9138389 · 视频 1"
+        }
+      ]
+    },
+    {
+      "key": "bilibili",
+      "label": "B站 · 热门",
+      "act": "hot",
+      "at": "2026-12-20T11:10:24.915Z",
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "一口气跳完2026年热门舞蹈！",
+          "meta": "宅舞 · 播放 615.8万 · 弹幕 2267",
+          "url": "https://www.bilibili.com/video/BV1sFUtzoErg"
+        },
+        {
+          "rank": 2,
+          "title": "我泡到了全国最美的天然野温泉！这竟然0元？！",
+          "meta": "日常 · 播放 9.6万 · 弹幕 545",
+          "url": "https://www.bilibili.com/video/BV1xTUpz2Emm"
+        },
+        {
+          "rank": 3,
+          "title": "你管这叫圣诞老人？？",
+          "meta": "明星舞蹈 · 播放 13.9万 · 弹幕 429",
+          "url": "https://www.bilibili.com/video/BV1LDmfzFEw6"
+        },
+        {
+          "rank": 4,
+          "title": "GPT6.3 Astra回答“人应该怎样度过一生？”竟然如此感性和通透！",
+          "meta": "日常 · 播放 60.5万 · 弹幕 1103",
+          "url": "https://www.bilibili.com/video/BV1VxU8zmEXE"
+        },
+        {
+          "rank": 5,
+          "title": "第300次离家出走的大肥鱼？",
+          "meta": "综合 · 播放 6.6万 · 弹幕 219",
+          "url": "https://www.bilibili.com/video/BV1zVUjzEEYB"
+        },
+        {
+          "rank": 6,
+          "title": "胡桃单曲《嗷》最终版【原神旅途正长 × bilibilionly】",
+          "meta": "鬼畜调教 · 播放 94.4万 · 弹幕 3769",
+          "url": "https://www.bilibili.com/video/BV19iC2zjEKZ"
+        },
+        {
+          "rank": 7,
+          "title": "【科学修仙】我的痛苦在你之上！！！【up动画】",
+          "meta": "小剧场 · 播放 3.4万 · 弹幕 577",
+          "url": "https://www.bilibili.com/video/BV1M4UWzXEiE"
+        },
+        {
+          "rank": 8,
+          "title": "云堇·手书｜戏 文 说【原神旅途正长 × bilibilionly】",
+          "meta": "动态漫·广播剧 · 播放 16.0万 · 弹幕 111",
+          "url": "https://www.bilibili.com/video/BV1NHCrzHEnT"
+        },
+        {
+          "rank": 9,
+          "title": "⚡️2026年梗都在这里了⚡️",
+          "meta": "鬼畜调教 · 播放 112.7万 · 弹幕 3830",
+          "url": "https://www.bilibili.com/video/BV1NbmfzLECZ"
+        },
+        {
+          "rank": 10,
+          "title": "复联5前传：蜘蛛侠大战死侍＆金刚狼【复联5平行宇宙】",
+          "meta": "预告·资讯 · 播放 14.9万 · 弹幕 608",
+          "url": "https://www.bilibili.com/video/BV1WSUnzgEZP"
+        },
+        {
+          "rank": 11,
+          "title": "「卡俄斯地球纪行Vol.4」⚡️‌朋 友 的 酒🍺⚡️‌",
+          "meta": "同人·手书 · 播放 24.5万 · 弹幕 516",
+          "url": "https://www.bilibili.com/video/BV1xuUazTETE"
+        },
+        {
+          "rank": 12,
+          "title": "停更危机！？《植物娘大战僵尸》前瞻第6期！",
+          "meta": "单机游戏 · 播放 13.6万 · 弹幕 648",
+          "url": "https://www.bilibili.com/video/BV1SpUHz2ENA"
+        },
+        {
+          "rank": 13,
+          "title": "全网都在找的操场上跳neon的孩子们带着运镜版来了",
+          "meta": "明星舞蹈 · 播放 17.9万 · 弹幕 121",
+          "url": "https://www.bilibili.com/video/BV1L8UezhEvd"
+        },
+        {
+          "rank": 14,
+          "title": "我们拍到了蓝鲸！",
+          "meta": "科学科普 · 播放 61.6万 · 弹幕 7240",
+          "url": "https://www.bilibili.com/video/BV1dAUJzQEUs"
+        },
+        {
+          "rank": 15,
+          "title": "此夜少年回头望",
+          "meta": "电子竞技 · 播放 5.5万 · 弹幕 74",
+          "url": "https://www.bilibili.com/video/BV1BHUnzbEWn"
+        },
+        {
+          "rank": 16,
+          "title": "母语注入灵魂！恭喜你获得了来自八位神明的权能！",
+          "meta": "GMV · 播放 30.8万 · 弹幕 242",
+          "url": "https://www.bilibili.com/video/BV1feUBzVEhm"
+        },
+        {
+          "rank": 17,
+          "title": "蓝狗唱片机",
+          "meta": "综合 · 播放 8.5万 · 弹幕 41",
+          "url": "https://www.bilibili.com/video/BV11bmfz5E5C"
+        },
+        {
+          "rank": 18,
+          "title": "⚡《新念诗之王》｜ 赵本山巡演美国场⚡【AI MV大赛】",
+          "meta": "音乐综合 · 播放 203.4万 · 弹幕 2907",
+          "url": "https://www.bilibili.com/video/BV1FLU8zsEkD"
+        },
+        {
+          "rank": 19,
+          "title": "B站点开即玩《宝可梦竞技场⚡》突破50万人次！3.0版本大更新UI玩法全面升级！【B站AI创造公开赛】",
+          "meta": "单机游戏 · 播放 1.6万 · 弹幕 102",
+          "url": "https://www.bilibili.com/video/BV1LhUpzcEgB"
+        },
+        {
+          "rank": 20,
+          "title": "舞伴僵尸拟人！",
+          "meta": "绘画 · 播放 28.2万 · 弹幕 262",
+          "url": "https://www.bilibili.com/video/BV17gU5zkEmq"
+        }
+      ]
+    },
+    {
+      "key": "em",
+      "label": "东财 · 7x24",
+      "act": "fast_news",
+      "at": "2026-12-20T11:10:25.009Z",
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "湖北：前瞻布局具身智能、脑机接口、6G、量子精密测量等未来产业",
+          "meta": "2026-12-20 19:08:09"
+        },
+        {
+          "rank": 2,
+          "title": "库布其鄂尔多斯400万千瓦新能源送出工程顺利投运",
+          "meta": "2026-12-20 18:50:49"
+        },
+        {
+          "rank": 3,
+          "title": "6G工业场景技术试验在湖北武汉启动",
+          "meta": "2026-12-20 18:49:44"
+        },
+        {
+          "rank": 4,
+          "title": "俄官员：乌克兰问题谈判前景仍不明朗",
+          "meta": "2026-12-20 18:39:39"
+        },
+        {
+          "rank": 5,
+          "title": "伊朗议会批准博瓦尔德正式出任石油部长",
+          "meta": "2026-12-20 18:28:55"
+        },
+        {
+          "rank": 6,
+          "title": "国产6000米级电动作业级无人遥控潜水器进入研制阶段",
+          "meta": "2026-12-20 18:20:23"
+        },
+        {
+          "rank": 7,
+          "title": "中央气象台12月20日18时继续发布低温黄色预警",
+          "meta": "2026-12-20 18:15:00"
+        },
+        {
+          "rank": 8,
+          "title": "700项重要国家标准发布！涉高新、安全、民生",
+          "meta": "2026-12-20 18:06:57"
+        },
+        {
+          "rank": 9,
+          "title": "中信证券：2027年港股有望较A股更受益于国内消费复苏",
+          "meta": "2026-12-20 18:06:18"
+        },
+        {
+          "rank": 10,
+          "title": "中信证券：新一轮智能爆发拉动产业热度在2027年一季度重新跃升的概率正在增加",
+          "meta": "2026-12-20 18:01:03"
+        },
+        {
+          "rank": 11,
+          "title": "十大机构论市：横盘之后 市场将如何选择方向？",
+          "meta": "2026-12-20 18:00:41"
+        },
+        {
+          "rank": 12,
+          "title": "消息称扎卢日内有意竞选乌克兰总统",
+          "meta": "2026-12-20 17:52:44"
+        },
+        {
+          "rank": 13,
+          "title": "美媒：美国国防授权法案未在参议院通过",
+          "meta": "2026-12-20 17:52:13"
+        },
+        {
+          "rank": 14,
+          "title": "俄方拘捕两名涉克里米亚破坏活动人员",
+          "meta": "2026-12-20 17:51:48"
+        },
+        {
+          "rank": 15,
+          "title": "华康洁净越南电子半导体EPC项目进入建设阶段",
+          "meta": "2026-12-20 17:46:14"
+        },
+        {
+          "rank": 16,
+          "title": "中信建投：政策靠前发力，关注内需修复与经济转型",
+          "meta": "2026-12-20 17:42:21"
+        },
+        {
+          "rank": 17,
+          "title": "中信建投：欧洲混动配额影响11月出口 零售数据回暖渗透率持续走高",
+          "meta": "2026-12-20 17:40:52"
+        },
+        {
+          "rank": 18,
+          "title": "微软将关键产品和服务的后量子密码迁移目标提前至2027年底",
+          "meta": "2026-12-20 17:38:21"
+        },
+        {
+          "rank": 19,
+          "title": "纳指ETF汇添富：将于12月21日开市起至当日10:30停牌",
+          "meta": "2026-12-20 17:31:00"
+        },
+        {
+          "rank": 20,
+          "title": "机构：香港11月商厦租赁“价量齐升” 预计12月交投量将突破550宗水平",
+          "meta": "2026-12-20 17:25:35"
+        }
+      ]
+    },
+    {
+      "key": "cls",
+      "label": "财联社 · 电报",
+      "act": "roll",
+      "at": "2026-12-20T11:10:25.088Z",
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "湖北：前瞻布局具身智能、脑机接口、6G、量子精密测量等未来产业",
+          "meta": "阅读 1.3万"
+        },
+        {
+          "rank": 2,
+          "title": "6G工业场景技术试验在湖北武汉启动",
+          "meta": "阅读 4.0万"
+        },
+        {
+          "rank": 3,
+          "title": "张国清会见来沪出席世界人工智能合作组织理事会全体会议的伊朗副总统阿夫辛",
+          "meta": "阅读 7.0万"
+        },
+        {
+          "rank": 4,
+          "title": "俄官员：乌克兰问题谈判前景仍不明朗",
+          "meta": "阅读 10.2万"
+        },
+        {
+          "rank": 5,
+          "title": "伊朗议会批准博瓦尔德正式出任石油部长",
+          "meta": "阅读 14.7万"
+        },
+        {
+          "rank": 6,
+          "title": "中央气象台12月20日18时继续发布低温黄色预警",
+          "meta": "阅读 16.2万"
+        },
+        {
+          "rank": 7,
+          "title": "中信证券：新一轮智能爆发拉动产业热度在2027年一季度重新跃升的概率正在增加",
+          "meta": "阅读 19.9万"
+        },
+        {
+          "rank": 8,
+          "title": "该细分领域被誉为机器人的“肌腱”，是动力传动核心装置，受益于下游机器人需求爆发，市场规模正呈",
+          "meta": "阅读 0"
+        },
+        {
+          "rank": 9,
+          "title": "中信证券：2027年港股有望较A股更受益于国内消费复苏",
+          "meta": "阅读 20.5万"
+        },
+        {
+          "rank": 10,
+          "title": "中信建投：政策靠前发力 关注内需修复与经济转型",
+          "meta": "阅读 23.2万"
+        },
+        {
+          "rank": 11,
+          "title": "美国国防授权法案未在参议院通过",
+          "meta": "阅读 24.4万"
+        },
+        {
+          "rank": 12,
+          "title": "财联社12月20日电，印度就近期边境渗透事件召见巴基斯坦外交官。",
+          "meta": "阅读 24.9万"
+        },
+        {
+          "rank": 13,
+          "title": "中信建投：欧洲混动配额影响11月出口 零售数据回暖渗透率持续走高",
+          "meta": "阅读 27.5万"
+        },
+        {
+          "rank": 14,
+          "title": "机构：香港11月商厦租赁“价量齐升” 预计12月交投量将突破550宗水平",
+          "meta": "阅读 31.6万"
+        },
+        {
+          "rank": 15,
+          "title": "①物理AI机器人进入真实产线验证，这家公司真实场景数据+海外工厂降本形成差异化竞争优势，布局",
+          "meta": "阅读 0"
+        },
+        {
+          "rank": 16,
+          "title": "上海发布中心城区低温蓝色预警",
+          "meta": "阅读 36.1万"
+        },
+        {
+          "rank": 17,
+          "title": "剑桥科技：调整收购苏州鼎芯20%股权方案 业绩考核期延长至2028年",
+          "meta": "阅读 40.4万"
+        },
+        {
+          "rank": 18,
+          "title": "宁德时代首列锂电池通用箱专列开行",
+          "meta": "阅读 38.2万"
+        },
+        {
+          "rank": 19,
+          "title": "①特斯拉正为Optimus人形机器人进行数据训练，机构称全球人形机器人产业正持续加速发展，这",
+          "meta": "阅读 0"
+        },
+        {
+          "rank": 20,
+          "title": "我国中东部地区出现2024年11月以来最强低温雨雪冰冻过程",
+          "meta": "阅读 41.5万"
+        }
+      ]
+    },
+    {
+      "key": "hn",
+      "label": "Hacker News · Newest",
+      "act": "newest",
+      "at": "2026-12-20T11:10:25.947Z",
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "Doctors Fear AI Could Hurt Patients, but They're Still Training It",
+          "meta": "points 1 · 评论 0",
+          "url": "https://www.proofnews.org/doctors-are-making-up-to-400-an-hour-training-ai-some-fear-the-risks-for-patients/"
+        },
+        {
+          "rank": 2,
+          "title": "The Most Enlightening Words Possible",
+          "meta": "points 1 · 评论 1",
+          "url": "https://www.gurwinder.blog/p/the-most-enlightening-words-youll"
+        },
+        {
+          "rank": 3,
+          "title": "Big Model on Low Effort or Small Model on High Effort",
+          "meta": "points 1 · 评论 0",
+          "url": "https://rex.mindmeld360.com/blog/big-model-low-effort-or-small-model-high-effort"
+        },
+        {
+          "rank": 4,
+          "title": "Update: Brain-computer interfaces gain ground in Chinese hospitals",
+          "meta": "points 1 · 评论 0",
+          "url": "https://english.news.cn/20261219/42d20c62ee8d4e7c8b974d0b8acae234/c.html"
+        },
+        {
+          "rank": 5,
+          "title": "A clinical psychiatrist's take on AI 'brain fry'",
+          "meta": "points 1 · 评论 0",
+          "url": "https://www.unite.ai/a-clinical-psychiatrists-take-on-ai-brain-fry/"
+        },
+        {
+          "rank": 6,
+          "title": "Show HN: SnapVerto – on-device OCR translator for screenshots and camera text",
+          "meta": "points 1 · 评论 0",
+          "url": "https://play.google.com/store/apps/details?id=com.devtrollo.snapverto&hl=en_US"
+        },
+        {
+          "rank": 7,
+          "title": "Show HN: PokeSuite – Free Pokémon randomizer, 3D pack simulator and spin wheel",
+          "meta": "points 1 · 评论 0",
+          "url": "https://www.pokesuite.com/"
+        },
+        {
+          "rank": 8,
+          "title": "Manjul Bhargava: What Is the Birch and Swinnerton-Dyer Conjecture? [video]",
+          "meta": "points 1 · 评论 0",
+          "url": "https://www.youtube.com/watch?v=_-feKGb6-gc"
+        },
+        {
+          "rank": 9,
+          "title": "Ruby 4.1 Is the Most Memory Efficient Version of Ruby",
+          "meta": "points 1 · 评论 0",
+          "url": "https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/"
+        },
+        {
+          "rank": 10,
+          "title": "US found forever chemicals, sewage sludge in milk, beef; downplayed risk",
+          "meta": "points 3 · 评论 1",
+          "url": "https://apnews.com/article/forever-chemicals-investigation-4645c8ca5a52ea82419a0a3601027388"
+        },
+        {
+          "rank": 11,
+          "title": "Why Developers Stopped Using Soap [video]",
+          "meta": "points 1 · 评论 0",
+          "url": "https://www.youtube.com/watch?v=VWZ2a3SzV3A"
+        },
+        {
+          "rank": 12,
+          "title": "I built a Smart TV Remote app for Android – looking for brutally honest feedback",
+          "meta": "points 1 · 评论 1",
+          "url": "https://play.google.com/store/apps/details?id=com.smarttvremote.wificast&hl=en_US"
+        },
+        {
+          "rank": 13,
+          "title": "TestGuru Achieved 2.0 GHz (500 ps Clock Period) on picorv32",
+          "meta": "points 1 · 评论 0",
+          "url": "https://github.com/verifai-ai/testguru-picorv32"
+        },
+        {
+          "rank": 14,
+          "title": "Quantum Computing as a Future Career",
+          "meta": "points 2 · 评论 1",
+          "url": "https://news.ycombinator.com/item?id=50975400"
+        },
+        {
+          "rank": 15,
+          "title": "Show HN: I built a narrative game about running a thrift shop in early 2000s",
+          "meta": "points 2 · 评论 1",
+          "url": "https://store.steampowered.com/app/2961120/Shop_Crush/"
+        },
+        {
+          "rank": 16,
+          "title": "Decompiling My First PlayStation Game",
+          "meta": "points 2 · 评论 0",
+          "url": "https://blog.chrislewis.au/decompiling-my-first-playstation-game/"
+        },
+        {
+          "rank": 17,
+          "title": "Model Checking GenServers with Lynx",
+          "meta": "points 1 · 评论 0",
+          "url": "https://dashbit.co/blog/model-checking-genservers-with-lynx"
+        },
+        {
+          "rank": 18,
+          "title": "Chinese Researcher Stirs Encryption Fears with Claim of AI Breakthrough",
+          "meta": "points 2 · 评论 1",
+          "url": "https://www.wsj.com/tech/ai/chinese-researcher-stirs-encryption-fears-with-claim-of-ai-breakthrough-81947eca"
+        },
+        {
+          "rank": 19,
+          "title": "Rushing Toward the AI Wave",
+          "meta": "points 1 · 评论 0",
+          "url": "https://www.dewolff.co/journal/rushing-toward-the-ai-wave-2026-12-19-005b6f"
+        },
+        {
+          "rank": 20,
+          "title": "After opening up (follow up on \"how and why AI affected my mental health\")",
+          "meta": "points 2 · 评论 0",
+          "url": "https://isellsoap.net/articles/after-opening-up/"
+        }
+      ]
+    }
+  ]
+}
