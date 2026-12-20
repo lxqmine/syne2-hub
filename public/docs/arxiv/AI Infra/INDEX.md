@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Scheduler-Aware Evaluation of Job Duration Prediction in HPC Scheduling](2026-12/daily-024-2026-12-16-2612.27045.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Arma: a high-performance BFT ordering service for Chaguar](2026-12/daily-023-2026-12-16-2612.27544.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Leveraging Collective Communication to Relieve Straggler Situation in Hybrid Parallel LLM Training](2026-12/daily-022-2026-12-16-2612.27662.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [NuXS: Efficient Execution of Adaptive-Compute MoEs](2026-12/daily-021-2026-12-17-2612.27681.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Beyond Static Fidelity: Append-Observational Distortion for KV Cache Compression](2026-12/daily-020-2026-12-17-2612.27765.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [A Multi-GPU Study of 2D Operator Dynamics: Timing, Autocorrelation, and Pauli Weight](2026-12/daily-019-2026-12-17-2612.27778.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [BevoDB: Subsecond Private Information Retrieval on Multi-Terabyte Databases Without GPUs or Client Hints](2026-12/daily-018-2026-12-17-2612.27817.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [StallRelay: Separating Stall Detection from Recovery in Distributed Training](2026-12/daily-017-2026-12-17-2612.27823.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [ToolKV: Turning Tool Waits into Scheduling Opportunities for Programmatic Tool-Calling Agents](2026-12/daily-016-2026-12-17-2612.27994.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [SAKI-RL: Kernel-Independent Sampling-Time Alignment for Aggressive Reinforcement Learning Rollouts](2026-12/daily-015-2026-12-17-2612.28051.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Streaming ChaNGa Simulation Output to VisIVO and ParaView: Costs and Benefits of an In-situ Pipeline](2026-12/daily-014-2026-12-17-2612.28219.%E5%8E%9F%E6%96%87.md) |

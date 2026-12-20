@@ -1,6 +1,6 @@
 # syne 服务器注册表
 
-> 自动生成自 ops/registry.json（2026-12-15T14:43:41.443Z）。改请改 registry.json 再跑 `node tools/ops/registry.mjs publish`。
+> 自动生成自 ops/registry.json（2026-12-20T15:01:39.044Z）。改请改 registry.json 再跑 `node tools/ops/registry.mjs publish`。
 
 - 主机：ubuntu@123.207.200.227（Ubuntu 24.04）
 - 防火墙：ufw active，仅放行 22/tcp；8080 与 5432 只绑 127.0.0.1，对外走 ssh 隧道
@@ -12,8 +12,12 @@
 |---|---|---|---|
 | syne-hub | undefined | 127.0.0.1:8080 | 静态站点：报告 html/pdf/md、归档、registry.json |
 | postgresql | undefined | 127.0.0.1:5432 | syne 库（raw/md/metric/judge/public 五层） |
-| agent | undefined | - | agent 工具箱：~/agentic-engineering 可写，~/code ~/dsh ~/shared 只读；docker exec syne-agent |
+| agent | undefined | - | agent 工具箱：软件工程文档与 review 脚本；/srv/agentic-engineering 可写，/srv/code /srv/dsh /srv/shared 只读（bind 挂载） |
 | social-mcp | undefined | 127.0.0.1:4330 | 社交 MCP（streamable HTTP）：tools social_platforms/hot/search/text/endpoints/call；复用 dsh-social 引擎（11 clients） |
+| rsshub | undefined | 127.0.0.1:1200 | RSSHub 自建：微博 / X RSS（env TWITTER_AUTH_TOKEN、RSSHUB_PROXY_URI） |
+| we-mp-rss | undefined | 127.0.0.1:8001 | 微信公众号抓取（weread_mp 模式，env WEREAD_COOKIE） |
+| mihomo | undefined | 7890/9090（host 网络） | 出口代理（X 用） |
+| syne-wx | syne-wx.service | 127.0.0.1:4780 | 微信桥 iLink + DSH ACP brain |
 
 ## 定时任务（crontab）
 

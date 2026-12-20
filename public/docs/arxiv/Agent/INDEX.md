@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [TriLoupe: A Self-Evolving Multimodal Reasoning Agent for Hierarchical Taxonomic Identification and Discovery](2026-12/daily-024-2026-12-17-2612.29210.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Distribution-Based Synthetic Responses Support Psychometric Item Pretesting](2026-12/daily-023-2026-12-17-2612.29211.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [MisLocus: A single-cell imaging benchmark for protein mislocalization](2026-12/daily-022-2026-12-17-2612.29218.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Learning to Bargain Through an Allocation-Sensitive Value Bridge](2026-12/daily-021-2026-12-17-2612.29219.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving](2026-12/daily-020-2026-12-17-2612.29249.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Generative Verification of Evolving Code States for Early Feedback and RL Rewards](2026-12/daily-019-2026-12-17-2612.29253.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Coordinating AI Agent Emergency Shutdowns](2026-12/daily-018-2026-12-17-2612.29291.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Executable contracts and version selection govern capability retention in artificial intelligence agents](2026-12/daily-017-2026-12-17-2612.29296.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [ReelBranch: Reinforcement Learning for Long-Horizon Agentic Video Generation](2026-12/daily-016-2026-12-17-2612.29305.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [PluribusBench: Can AI Agents Competently Represent Your Interests in Multi-Party Negotiations?](2026-12/daily-015-2026-12-17-2612.29306.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [ReAdam: Reformulating Adam for Low-bit Quantization](2026-12/daily-014-2026-12-17-2612.29311.%E5%8E%9F%E6%96%87.md) |
