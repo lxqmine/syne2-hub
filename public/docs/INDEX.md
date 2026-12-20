@@ -13,6 +13,8 @@
 | wechat | [一瑜中的](wechat/一瑜中的/INDEX.md) | 1 | 0 |
 | wechat | [智堡Mikko](wechat/智堡Mikko/INDEX.md) | 1 | 0 |
 | wechat | [中金宏观](wechat/中金宏观/INDEX.md) | 1 | 0 |
+| wechat | [集智俱乐部](wechat/集智俱乐部/INDEX.md) | 1 | 0 |
+| wechat | [留富兵法](wechat/留富兵法/INDEX.md) | 1 | 0 |
 
 ## 规矩（全文见 `agent-specs/社交平台输入_命名与归档_v1.md`）
 
@@ -21,3 +23,13 @@
 3. 编号按人、按时间升序，永不复用。
 4. 每天凌晨 03:00 查一次：有新增才处理，没有就一行"无新增"结束，不调推理。
 5. 处理完推送 GitHub Pages。
+
+## arXiv（主题跟踪）
+
+| 主题 | 条数 | 索引 |
+|---|---|---|
+| AI Infra | 8 | [INDEX](arxiv/AI%20Infra/INDEX.md) |
+| Agent | 8 | [INDEX](arxiv/Agent/INDEX.md) |
+| Web Science | 8 | [INDEX](arxiv/Web%20Science/INDEX.md) |
+
+总索引：[arxiv/INDEX.md](arxiv/INDEX.md)；事件：paper.published。

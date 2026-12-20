@@ -1,0 +1,8 @@
+# arXiv / 量化_组合与因子
+
+| 日期 | 论文 |
+|---|---|
+| 2026-12/da | [Multi-Period Portfolio Optimization via Spatio-Temporal Graph Attention Networks for Tactical Wealth Accumulation](2026-12/daily-004-2026-12-12-2612.19974.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Can a Fund Deliver a Forecast?](2026-12/daily-003-2026-12-14-2612.23261.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [LEXICON: Making Factors Talk with Language-Grounded Anchors in Stock Return Prediction](2026-12/daily-002-2026-12-14-2612.23417.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [On the Geometry of Signal-Driven Allocations: Between Mean-Variance and Isotropy](2026-12/daily-001-2026-12-16-2612.26674.%E5%8E%9F%E6%96%87.md) |

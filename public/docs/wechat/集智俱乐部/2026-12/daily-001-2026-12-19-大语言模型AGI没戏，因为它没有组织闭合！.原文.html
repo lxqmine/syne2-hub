@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-12-19 19:00 · 大语言模型AGI没戏，因为它没有组织闭合！（原文）</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 26pt;
+  --track: 0;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 13pt;
+  --body-lh: 23pt;
+  --title-size: 20pt;
+  --track: 0.01em;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 16pt;
+  line-height: 24pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14.5pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 11.5pt;
+  line-height: 18pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 13pt;
+  line-height: 23pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+/* 归档文档（博主原文/总结）的阅读样式
+   套在 work 档的 report.css 之上：只放大、调匀，不动报告本身 */
+
+:root {
+  --doc-body: 14pt;
+  --doc-lh: 2.0;
+  --doc-track: 0.015em;
+  --doc-measure: 44rem;
+}
+
+body.work article.doc {
+  max-width: var(--doc-measure);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.work article.doc h1 {
+  font-size: 21pt;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35em;
+}
+
+body.work article.doc h2 {
+  font-size: 15.5pt;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 1.9em 0 0.55em;
+}
+
+body.work article.doc h3 {
+  font-size: var(--doc-body);
+  line-height: 1.75;
+  font-weight: 700;
+  margin: 1.4em 0 0.4em;
+}
+
+body.work article.doc p,
+body.work article.doc li {
+  font-size: var(--doc-body);
+  line-height: var(--doc-lh);
+  letter-spacing: var(--doc-track);
+  color: #1c1c1c;
+}
+
+body.work article.doc p {
+  margin: 0 0 0.95em;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.work article.doc li {
+  margin: 0 0 0.45em;
+}
+
+body.work article.doc ul,
+body.work article.doc ol {
+  margin: 0 0 1em;
+  padding-left: 1.6em;
+}
+
+body.work article.doc blockquote {
+  margin: 1.1em 0;
+  padding: 0 0 0 1em;
+  border-left: 2px solid #d8d3c6;
+  color: #3a3a3a;
+}
+
+body.work article.doc table.md {
+  width: 100%;
+  font-size: 11.5pt;
+  line-height: 1.7;
+  margin: 1.1em 0 1.4em;
+}
+
+body.work article.doc table.md th {
+  font-weight: 700;
+}
+
+body.work article.doc hr {
+  border: 0;
+  border-top: 1px solid #ddd8cb;
+  margin: 2em 0;
+}
+
+body.work article.doc .meta {
+  font-size: 9.5pt;
+  letter-spacing: 0.02em;
+  color: #7a7468;
+  margin: 0 0 2.2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #e4dfd2;
+}
+
+@media print {
+  body.work article.doc {
+    max-width: none;
+    padding: 0;
+    font-size: 12pt;
+  }
+  body.work article.doc p,
+  body.work article.doc li {
+    font-size: 12pt;
+    line-height: 1.85;
+  }
+}
+
+body { background:#fff; margin:0; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>平台：微信公众号（mp.weixin.qq.com）</li>
+<li>人物：集智俱乐部</li>
+<li>发布：2026-12-19 19:00</li>
+<li>链接：https://mp.weixin.qq.com/s/XkDmrAs4tmJvfiPfrgnKqg</li>
+<li>来源：公众号文章页；公开链接直接抓取（未用登录）</li>
+<li>biz：MzIzMjQyNzQ5MA==</li>
+<li>归档时间：2026-12-19 22:56</li>
+</ul>
+<h2>原文</h2>
+<p>导语生命系统与非生命系统的根本区别是什么？为什么人工智能能够表现出复杂的认知行为，却未必拥有生命意义上的自主性？理解这些问题的一个关键概念是“组织闭合”（organizational closure）：生命系统通过内部循环因果关系，不断生产和维持自身存在所需的条件。2026年8月，发表于 Frontiers in Artificial Intelligence 的一篇理论综述，从思想谱系的角度出发，追溯了组织闭合在数理逻辑、控制论、一般系统理论、认知生物学与关系生物学中的理论起源，系统梳理了自指、自创生、动力因闭合、语义闭合与约束闭合等概念之间的联系。作者进一步提出，生命的组织闭合可能无法被纯粹的算法描述所穷尽。这一理论视角不仅为理解生命、心智与意义生成之间的连续性提供了新的解释框架，也为重新审视人工智能的自主性与认知计算的边界提供了重要启示。关键词：组织闭合、自指、循环因果性、自创生、动力因闭合、生物自主性、意义生成、生命与心智连续性、可计算性郭瑞东丨作者张江、赵思怡丨审校论文题目：Genealogies of organizational closure: from logical paradox to mind in life论文链接：https://doi.org/10.3389/frai.2026.1806435发表时间：2026年8月27日论文来源：Frontiers in Artificial Intelligence目录摘要引言组织闭合的数理逻辑起源:自指、无穷回溯与逻辑悖论心智的物理学：控制论、目的因与循环因果性生命的物理学：一般系统理论、开放系统与热力学从负熵到生物组织从物理秩序到生物组织开放系统：从等终性到动力学吸引子从开放系统走向组织闭合生物计算机实验室：从认知生物学与二阶控制论到自创生的运作闭合从信息闭合到循环闭合认知生物学：从知觉-行动回路到自主性自创生：从自指到物质生产的闭合组织二阶控制论与观察者问题自创生的形式化及其计算局限组织闭合概念的形成与传播理论生物学中心：从生物物理学与关系生物学到动力因闭合从数学生物物理学到关系生物学代谢-修复系统：如何终结因果关系的无穷回溯?动力因闭合：生命组织的因果基础蛋白质折叠：组织闭合的生物学实例停机问题:组织闭合能否被计算?计算、形式化与科学解释的三重限度关系生物学的理论愿景：作为非算法现象的复杂性生物计算机实验室与理论生物学中心之后:近期发展与未来展望从语义闭合到催化闭合从代谢闭合到约束闭合从生命存续到演化创新：闭合的时间维度组织闭合与意义生成人工智能与大语言模型：组织闭合还是工程化近似？组织闭合的思想谱系与统一解释框架物理-因果定义认识论意涵理论解释价值未来方向:合成生物学与认知科学摘要在当代关于自主性、预期、能动性、意义生成以及生命与心智连续性的理论中，组织闭合（organizational closure）占据着核心地位。围绕这一概念，研究者提出了多种相关解释，包括信息闭合（closure to information）、循环闭合（cyclic closure）、运作闭合（operational closure）、语义闭合（semantic closure）、动力因闭合（closure to efficient causation）、代谢闭合（metabolic closure）和约束闭合（closure of constraints）。这些解释分别揭示了组织闭合的重要侧面，但解释的不断增多也带来了概念上的含混，使组织闭合常常与反馈回路、递归算法、自组织或生化循环混为一谈。本文从思想谱系的角度，对这些解释所源自的研究纲领展开概念分析，追溯它们在数理逻辑、一阶与二阶控制论、一般系统理论、热力学、代谢理论、关系生物学和认知生物学中的起源。这一分析不仅厘清了不同解释的思想来源及其相互关系，也为评估各种闭合概念所涉及的理论承诺提供了系统框架。本文尤其关注自指、循环因果性、复制映射、语义、自由能、自动机、运作与约束等概念在塑造当代组织闭合理解中的作用。在此基础上，本文提出一个解释性论题：对组织闭合最为连贯的解释，是将其视为动力因的循环组织，生命系统通过这种循环组织不断生产和维持自身存在所需的条件。 从这一视角出发，组织闭合似乎无法还原为源自丘奇–图灵论题的纯算法描述。这并不是说生命系统的某些方面不能通过计算模拟，而是说，仅凭状态决定的句法程序，无法完整刻画生命系统通过自身的因果活动产生其实现条件的过程。这一解释不仅有助于厘清组织闭合与其他容易混淆的概念之间的区别，也为审视当前有关人工智能、大语言模型（LLMs）、语义意义，以及面对歧义与逻辑悖论时的意义生成等问题的争论提供了理论框架。引言维勒（Friedrich Wöhler）人工合成尿素，打破了活力论对生命与非生命的区分。此后，克洛德·贝尔纳（Claude Bernard）提出的“内环境”（milieu intérieur）概念，从另一个角度维系了生命与非生命之间的界限。正如他所写道：各种生命过程尽管形式各异，却只有一个目标，即维持内环境的恒定，而内环境的恒定是自由、独立的生命得以存在的条件。（Bernard, 1850, p. 84）后来，沃尔特·坎农（Walter Cannon）将内环境的恒定性重新表述为“稳态”（homeostasis）（Cannon, 1929）。这一思想推动了控制论的兴起，也促成了算法时代“机器认知”的发展。以算法计算为基础的机器认知，表现出日益复杂的行为，这容易使人产生一种印象：可计算性似乎已成为衡量科学解释是否成立的唯一标准，凡是可计算的，似乎既符合物理规律，又具有科学上的合理性。然而，仅凭可计算性是否足以解释生命系统的认知，至今仍不明确。即使机器认知能够独立生成科学知识，也不意味着它能够克服生物认知本身所面临的认识论限制。因此，或许可以从生命认知的基本特征出发，重新理解内环境的恒定性，即通过组织闭合实现持续的自我生产（self-production）（Maturana, 1980）。然而，自我生产描述的是系统生产自身的过程，而作为这一过程的因果机制，组织闭合在理论上始终难以得到充分解释。尤其值得注意的是，组织闭合似乎无法还原为现有物理学所描述的机制，而这些机制的数学表述大多具有算法性质。概念上的频繁混用进一步加剧了这一理论难题。组织闭合常常与反馈回路、自组织、递归算法、耗散结构、自催化循环或生化循环混为一谈。随着研究的深入，围绕组织闭合逐渐形成了多种理论解释及相关概念，包括信息闭合（Ashby, 1952）、复制映射或动力因闭合（Rosen, 1958, 1991b）、循环闭合（Piaget, 1967）、运作闭合（Maturana and Varela, 1973）、语义闭合（Pattee, 1982）、催化闭合（Kauffman, 1986）、代谢闭合（Letelier et al., 2006）和约束闭合（Montévil and Mossio, 2015）。这些理论对于解释组织闭合如何在因果关系和时间演化中得以实现，都具有重要价值。然而，不同解释的不断增多，可能非但没有澄清这一概念，反而造成了更多混淆。如今，以人工智能、机器学习和大语言模型（LLMs）为代表的机器认知技术，已经广泛应用于生物学、法学、天文学、经济学、认知科学和气候科学等领域，这使得厘清组织闭合的内涵变得尤为迫切。在这一背景下，有必要建立一个关于组织闭合的统一解释框架。但关键并不在于从现有理论中选出一个“最佳”定义，也不在于提出一个终极定义，而在于从思想谱系的角度重新审视这一问题。这种研究方法并非简单地重构科学思想的发展历史，而是通过概念分析与理论溯源，揭示不同研究纲领如何逐渐汇聚到组织闭合这一共同的解释问题上。只有厘清这些理论之间的关系，才能避免将生命与认知的计算模型，同使生命与心智得以存在的组织条件混为一谈。本文提出两个彼此有别又相互关联的论点：其一，从思想谱系的角度展开概念分析，考察组织闭合的不同理论解释如何从数理逻辑、一阶与二阶控制论、一般系统理论、热力学、代谢理论、关系生物学和认知生物学等研究纲领中逐步发展而来。其二，提出并阐述一个解释性论题：作为生物自我生产的因果机制，组织闭合可以被理解为动力因的循环组织。这一区分在今天尤为重要。随着人工智能系统表现出越来越复杂的行为，一个关键问题随之浮现：适应性行为与程序赋予的自主性，是否足以构成组织闭合？还是说，组织闭合还需要某些当前人工系统尚不具备的组织条件？本文第2节考察数学基础危机中的自指、无穷回溯与逻辑悖论，揭示它们如何在形式层面预示了组织闭合问题。第3节和第4节分别追溯对心智与生命的物理学基础的探索，分析不同科学学科如何逐步形成对组织闭合的因果解释。第5节和第6节讨论自创生理论（autopoiesis）与代谢–修复系统（metabolism–repair systems，简称 (M,R 系统），这两种理论代表了从因果角度刻画组织闭合的不同路径。最后，第7节综合上述思想谱系，梳理组织闭合的多种理论解释，并阐明它们对当代生命、认知与人工智能研究的意义。组织闭合的数理逻辑起源：自指、无穷回溯与逻辑悖论在数学基础危机中，无穷回溯（infinite regress）与自指（self-reference）是两个具有决定性意义的概念。它们之所以与组织闭合有关，并不是因为它们提供了关于组织闭合的理论，而是因为它们预示了后来在理解生物组织、自主性与自我生产时反复出现的若干概念难题。无穷回溯是指一个解释需要另一个解释作为依据，而后者又需要进一步的解释，如此无限延续。这暴露出将数学完全建立在自明原则之上的困难。自指则是指一个陈述、命题或集合指涉其自身，并常常由此产生逻辑悖论。一个典型的例子是以自指陈述形式出现的说谎者悖论[1]。[1] 说谎者悖论：设陈述 S 为“这个陈述是假的”。如果 S 为真，那么根据其陈述内容，S 必须为假；如果 S 为假，那么“这个陈述是假的”便不成立，因此 S 必须为真。无论假定 S 为真还是为假，都会导出矛盾，由此构成一个逻辑悖论。逻辑悖论表明，意义本身，尤其是涉及真假判断的意义，可能引发矛盾。一个句子即使在语法和句法上完全正确，也可能无法被一致地赋予真值。归根结底，逻辑悖论与无穷回溯都指向一个更深层的问题：意义如何生成？这些理论难题在20世纪初的数学基础危机中集中显现，催生了三个相互竞争的数学基础重建纲领：弗雷格（Frege）与罗素（Russell）的逻辑主义、希尔伯特（Hilbert）的形式主义，以及布劳威尔（Brouwer）的直觉主义（Kleene, 1967）。逻辑主义的集大成之作是怀特海与罗素合著的《数学原理》（Principia Mathematica），其目标是证明“一切纯数学都可以从纯粹的逻辑前提中推导出来”（Whitehead and Russell, 1925, p. 27）。希尔伯特纲领（Hilbert and Ackermann, 1928）将这一计划进一步推向极致，试图建立一种纯粹基于句法的数学体系，并使其满足三个基本要求：一致性（consistency）：系统内部不存在矛盾；完备性（completeness）：所有相关的数学真命题都能够得到证明；可判定性（decidability）：存在能够判定任一命题是否可证的有效程序。逻辑主义与形式主义都试图将数学完全建立在句法规则与符号操作之上，从而排除语义以及自指所带来的含混性。哥德尔不完备性定理（Gödel, 1931）打破了这一设想。通过对元数学陈述进行算术编码，哥德尔证明，对于满足一定条件、具有足够表达能力且一致的形式系统，必然存在无法在系统内部证明的命题。由此，作者认为，句法无法穷尽意义，也无法彻底消除自指。试图排除自指的努力，反而揭示了自指在形式系统中的结构性作用，使《数学原理》与希尔伯特纲领所追求的数学基础目标面临根本性的挑战。随后，丘奇（Church, 1936）与图灵（Turing, 1936）对“有效程序”（effective procedure）的概念进行了形式化。丘奇借助 λ 可定义性与递归函数来刻画有效程序，图灵则提出了后来以他命名的抽象计算机器。由此，有效程序成为一种可以按照明确规则执行的算法式符号操作。按照本文对丘奇–图灵论题（Church–Turing thesis）的解读，有效程序能够刻画物理现象的前提，是这些现象不涉及自指，并且能够按照希尔伯特所设想的方式得到形式化描述。从这一角度看，丘奇–图灵论题可以被视为《数学原理》与希尔伯特纲领所追求目标的延伸，只不过其研究对象从形式系统扩展到了自然系统。数学语言塑造着我们对科学知识的理解（Gisin, 2020），也由此限定了能够通过形式化方法获得的知识范围（Rosen, 1991c）。因此，以句法为核心的数学观念深刻影响了20世纪的科学。基于这一观念对自然系统进行建模，取得了非凡的成功（Wigner, 1960）。然而，在作者看来，这种构成当代“机器认知”基础的建模方式，在解释非生命现象时最为成功。它要么将自指排除在自然系统的形式模型之外，要么将意义的赋予转移到观察者所在的元层次，从而使观察者在认识论上独立于被观察的系统。在试图理解意识、量子测量、生命起源乃至蛋白质折叠等问题时，这一理论矛盾再次显现。在作者看来，这些领域涉及无法被简单排除的观察者、意义与生物组织问题。无论计算能力如何提升，这类句法系统仍然沿用独立于观察者的理论框架，并受到相应认识论条件的限制。近年来，机器学习领域一些直接涉及自指问题的研究，也揭示了纯句法系统的局限性，表明这些数学基础问题对于当代人工智能研究依然具有重要意义（Ben-David et al., 2019; Castelvecchi, 2019; Reyzin, 2019）。由此可见，数学基础危机揭示了仅凭句法规则消除循环性与观察者所面临的内在局限，也使语义与组织问题重新进入理论视野。这些概念上的难题后来以新的形式出现在控制论和理论生物学中。在这些领域，循环性不再仅仅是逻辑系统的一种形式属性，而成为系统如何实现因果组织的问题。需要指出的是，从数理逻辑到控制论与理论生物学的过渡，并不是一个逻辑演绎的过程。更确切地说，围绕自指、循环性、意义与组织的相似理论难题，在不同的科学研究领域中反复出现。在本文接下来的讨论中，“不可计算”（non-computable）并非简单地指实际计算能力的限制、计算复杂性过高或无法进行计算模拟，而是特指这样一个解释性主张：组织闭合无法被完整地刻画为丘奇–图灵论题意义下的、由状态决定的句法程序。因此，问题不在于生命组织的某些方面能否通过计算建模，而在于系统通过循环因果关系不断生产自身实现条件的过程，能否被算法描述完整地刻画。心智的物理学：控制论、目的因与循环因果性尽管哥德尔揭示了句法形式化的局限，而丘奇–图灵论题又将有效程序刻画为算法，自指却以一种新的形式重新出现：它不再表现为含混且不可判定的逻辑悖论，而是成为一种能够刻画生物系统与人工系统行为的因果循环结构。这一转向始于1943年发表的两篇开创性论文：《神经活动中内在观念的逻辑演算》（A Logical Calculus of the Ideas Immanent in Nervous Activity）（McCulloch and Pitts, 1943）和《行为、目的与目的论》（Behavior, Purpose and Teleology）（Rosenblueth et al., 1943）。麦卡洛克（Warren McCulloch）后来回忆，他本人对《数学原理》深感兴趣，而皮茨（Walter Pitts）则关注“循环性问题，即如何处理闭合回路中的再生性神经活动”（McCulloch, 1974, p. 68）。《逻辑演算》源于皮茨在拉舍夫斯基（Nicolas Rashevsky）指导下开展的研究。该论文将神经活动形式化为一个布尔网络，这是拉舍夫斯基连续双因子模型的离散形式（Rashevsky, 1933, 1939），在结构上可与图灵机相类比。文中提出的三个定理表明：一个由阈值元件（形式神经元）构成的网络，能够计算且只能计算图灵机使用有限长度纸带所能计算的数。（McCulloch, 1974, p. 97）由此，神经元被建模为能够执行与、或、非等逻辑运算的二值自动机，将当时人们所理解的神经功能与有限自动机理论联系起来（Kleene, 1956）。这一形式化方法为梅西控制论会议（Macy Conferences, 1946–1952）的召开以及三条主要研究路线的发展奠定了基础：（i）基于自动机理论的系统研究，由冯·诺依曼进一步拓展至数字计算与自复制自动机（Von Neumann, 1945, 1966）；（ii）以《青蛙的眼睛告诉青蛙的大脑什么》（What the Frog’s Eye Tells the Frog’s Brain）为代表，立足于生物学的知觉与神经组织研究（Lettvin et al., 1959）；（iii）基因调控网络的布尔模型，后来发展为考夫曼（Stuart Kauffman）的 NK 模型框架（Kauffman, 1971）。这三条研究路线分别从不同角度推动了组织闭合理论的多元化发展（图1）。图 1：组织闭合的谱系。 图中箭头所表示的谱系关系按照时间顺序自上而下展开。例如，冯·贝塔朗菲、拉舍夫斯基和图灵的相关研究可以追溯至20世纪30年代，而阿什比和罗森的闭合概念分别形成于20世纪50年代和80年代末。虚线箭头与实线箭头的交叉不表示二者之间存在关联。与此同时，《行为、目的与目的论》试图将工程学与生理学纳入同一个解释框架。诺伯特·维纳（Norbert Wiener）关注高射炮瞄准系统中的自校正问题，阿图罗·罗森布吕特（Arturo Rosenblueth）则研究意向性震颤的神经生理机制。两人的研究最终汇聚到一个共同的理论框架：无论是生物系统还是人工系统，都可以通过连接感受器、效应器与比较器的闭合回路来描述。借鉴坎农（Cannon, 1929）的研究，这一框架将目的论重新引入科学，并将其界定为以循环因果性为基础的目标导向行为。在这一概念重构过程中，长期以来被视为形而上学概念的亚里士多德式目的因（final cause），以目的性行为的形式重新进入科学讨论。目的论随即被重新解释为闭合回路或循环因果性：感受器与效应器分别被视为信号处理系统的输入端与输出端。随着香农信息理论的引入（Shannon, 1948），信号被赋予纯粹的句法性质，不再涉及其语义内容。目的论与神经网络的引入，标志着科学解释从单纯关注能量，转向同时关注信息处理以及输入与输出之间的因果组织。这一转变也将数学基础危机遗留下来的问题带入了自然系统的组织研究之中。控制论的思想萌芽于梅西会议（1946–1952），这些会议明确致力于探索“心智的物理基础”（Heims, 1991）。创造了“控制论”（cybernetics）一词的维纳，曾对这种物理基础作出如下早期阐述：中枢神经系统不再被视为一个自成一体的器官，从感官接收输入，再向肌肉发出输出。恰恰相反，它的一些最具特征的活动，只有通过循环过程才能得到解释：这些过程从神经系统延伸至肌肉，再经由感觉器官返回神经系统。（Wiener, 1948, p. 24）然而，在控制论吸收这一思想的过程中，心智与行为所具有的目的性循环结构，被重新解释为一种反馈机制。反馈概念源于麦克斯韦对离心调速器的分析，后来从机器领域被引入神经系统与心智的组织研究。这种等同关系不仅被维纳接受，也被梅西会议的大多数参与者视为理所当然。于是，循环因果性被等同于反馈回路，研究者由此能够通过误差校正机制对自我调节与稳态进行建模。这一研究路线最终发展出阿什比（W. Ross Ashby）的稳态器（homeostat）这一状态决定系统（Ashby, 1952），以及科南特–阿什比定理（Conant–Ashby theorem）。该定理指出，每一个良好的调节器都必须包含其所调节系统的一个模型（Conant and Ashby, 1970）。由此，一阶控制论将心智具体刻画为一种基于反馈的自我调节过程：这一关系式成为一阶控制论的标志，并深刻影响了早期人工智能与心智的机械化研究（Dupuy, 2009）。[2][3][2]文中的箭头用于概括论证所涉及的概念发展脉络，表示理论解释之间的关系，而非具体的因果机制。[3]20世纪50年代末，控制论思想通过在比利时那慕尔举行的国际控制论大会（1956年和1958年）在欧洲广泛传播。与会者包括比尔（Beer）、明斯基（Minsky）、帕斯克（Pask）和冯·福斯特等人，他们在这些会议上的交流产生了重要影响。大约在同一时期（1958年），由明斯基和香农在英国国家物理实验室组织的“思维过程的机械化”会议（Davies, 1959），进一步巩固了正在兴起的符号主义认知研究路径，这一路径后来成为人工智能的重要理论基础。麦卡洛克、阿什比、比尔、罗森布拉特和帕斯克均参加了相关会议。然而，这一解释框架的局限很快显现出来。冯·诺依曼的自动机理论（Von Neumann and Burks, 1966）[4]、以感知机为代表的联结主义模型（Rosenblatt, 1958），以及知觉神经科学的实验研究（Lettvin et al., 1959），都对纯粹的串行符号计算提出了挑战，转而强调分布式、网络化和自组织的涌现过程。[5]不过，除了上述实验研究之外，这些理论方法仍然处于计算范式之内，与丘奇–图灵论题相容。[4]自复制自动机是一种有限状态系统，类似于图灵机，能够按照外部规定的状态转移规则生成模式并表现出自组织行为。其动力因结构执行预先设定的指令，因此仍然具有他律性（heteronomy）。从动力因的角度看，它们是开放的，因为其组织并非由自身生产。[5]1960年，围绕自组织系统举行了三场重要的学术研讨会，其中两场由 Yovits 和 Cameron（1960）组织，另一场由 Zopf 和冯·福斯特（1962）组织。后者汇聚了贝塔朗菲、阿什比、麦卡洛克、比尔、帕斯克、罗森布拉特、拉波波特、斯佩里和哈耶克等控制论与系统理论领域的重要人物，推动了自组织思想在控制论研究群体中的传播。在这一背景下，阿什比发表了关于自组织系统的重要研究（Ashby, 1962a），其思想后来与生物计算机实验室（BCL）的研究，以及马图拉纳对状态决定系统的理论阐述（Maturana, 1975）相呼应。梅西会议文集最后一卷的导言进一步揭示了一个关键的理论问题。海因茨·冯·福斯特（Heinz von Foerster）将循环因果过程描述为“一种能够再生产自身的状态，如同一个有机体”（von Foerster, 1952, p. 13）。这一表述暗示了某种无法还原为反馈机制的闭合形式。因此，组织闭合概念虽然继承了控制论中的循环因果性思想，却也揭示了控制论解释的局限：因果性的机械化与语义的缺失。 当生物组织重新成为解释生命及其物理基础的核心问题时，这一被忽略的维度也再次进入研究者的视野。生命的物理学：一般系统理论、开放系统与热力学随着控制论的兴起，理解生命物理基础的需求也日益增长。然而，与控制论学者致力于探寻心智的目的性不同，理论生物学家和物理学家逐渐将生命的目的理解为维持其自身边界之内的条件，即将这种维持本身视为目的。生物学家与物理学家从不同角度研究这一问题。物理学家主要关注有序结构与低熵状态如何产生和维持，由此形成了一条从玻尔兹曼（Ludwig Boltzmann）延伸至薛定谔（Erwin Schrödinger）、拉舍夫斯基（Nicolas Rashevsky）和普里戈金（Ilya Prigogine）的思想脉络（图1）。不过，即使在物理学内部，也可以区分出两条不同的研究路径。从负熵到生物组织其中一种具有深远影响的解释来自薛定谔的《生命是什么？》（What is Life?）。他在书中提出：发生在生命体空间边界之内的时空事件，如何用物理学和化学来解释？（Schrödinger, 1945, p. 47）薛定谔的回答围绕负熵（negative entropy）与密码脚本（code-script）展开。后来的研究将负熵重新表述为“反熵”（anti-entropy）。反熵并非简单地指热力学熵的减少，而是被理解为吉布斯自由能的一个组成部分，与多层次、相互整合且受到调控的生物组织的涌现有关（Bailly and Longo, 2009）。这一研究方向的早期探索可以追溯至冯·福斯特和阿特兰（Henri Atlan）。他们都试图超越经典热力学描述及基于香农信息理论的相关解释，进一步刻画生物组织（von Foerster, 1960; Atlan, 1972a,b）。然而，罗森（Robert Rosen）和马图拉纳（Humberto Maturana）都对将香农信息理论作为理解生命组织的基础持批评态度（Rosen, 1977; Maturana, 1983）。罗森同样质疑仅凭吉布斯自由能解释生命组织的做法（Rosen, 1964）。在罗森看来，薛定谔研究的关键既不在于负熵本身，也不在于信息本身，而在于密码脚本，以及它超越单纯密码子与基因组层面解释的意义（Rosen, 1999; Rubin, 2017）。简而言之，薛定谔的研究思路可以概括为：[6][6]关于薛定谔《生命是什么？》的另一种系统性解读，即不同于传统分子生物学中心法则及其“序列假说”决定论的解释，可主要参见罗森（Rosen, 1999）著作的第1章，以及考夫曼（Kauffman, 2020）的相关研究。近年来，研究者又尝试通过自由能原理（Free Energy Principle，FEP）及相关的主动推断（active inference）框架重新理解负熵（Friston, 2013; Ramstead et al., 2018）。不过，在作者看来，这一框架似乎更适合解释生命系统的关系性领域，即认知，而非生命系统自身的组织构成（Rubin, 2023）。现有物理学与薛定谔所预期的、理解生命所必需的“新物理学”之间究竟存在怎样的关系，仍有待进一步研究。在这方面，巴伊（Francis Bailly）和隆戈（Giuseppe Longo）关于生命独特性的分析，为结合数学基础问题理解物理学与生物学之间的关系作出了重要贡献（Bailly and Longo, 2011）。从物理秩序到生物组织与薛定谔的研究大致同期，拉舍夫斯基发展了反应–扩散系统，将其作为解释有序结构涌现的模型（Rashevsky, 1940）。随后，图灵从化学形态发生（chemical morphogenesis）的角度重新阐述了这一问题（Turing, 1952），普里戈金则从不可逆热力学与耗散结构的角度展开研究（Prigogine and Nicolis, 1967）。乍看之下，这一思想脉络可以概括为：然而，秩序（order）与组织（organization）并不是等价的概念。在物理学中，秩序通常通过开放或封闭系统中的熵减或对称性破缺来理解。相比之下，在生物学中，组织指的是“使一个系统成为统一整体的各组分之间的关系”，这些关系“决定了系统所属类别的不变性”（Maturana, 1975, p. 82）。拉舍夫斯基曾鲜明地指出，要理解生命系统，就必须“保留组织，舍弃物质”（Rashevsky, 1954, p. 97）。因此，组织闭合的思想谱系始于这样一个认识：生物组织不能简单地还原为物理秩序。正如罗森后来所言：我们需要一门关于有组织物质的物理学。（Rosen, 1991b, p. 196）在生物学的发展历史中，组织始终与生物形态问题密切相关，而目的性则主要围绕形态的起源与维持来理解。这一研究视角在恩斯特·海克尔（Ernst Haeckel）和汉斯·德里施（Hans Driesch）的研究中得到突出体现，[7]并通过达西·汤普森（D’Arcy Thompson）、路德维希·冯·贝塔朗菲（Ludwig von Bertalanffy）和康拉德·沃丁顿（Conrad Waddington）等人的工作，推动了理论生物学与数学生物学的建立。[7]汉斯·德里施曾于1886年和1887年分别在弗赖堡大学师从奥古斯特·魏斯曼（August Weismann），在耶拿大学师从恩斯特·海克尔。开放系统：从等终性到动力学吸引子1891年，德里施通过海胆胚胎实验揭示了等终性（equifinality）现象：将早期胚胎的卵裂球彼此分离后，它们仍然能够各自发育成完整的个体。在缺乏相应机械论解释的情况下，德里施援引了亚里士多德的“隐德莱希”（entelechy，亦译为“实现态”）概念。[8]早在1928年，冯·贝塔朗菲就将等终性与动力学系统中点吸引子的稳定性联系起来（von Bertalanffy, 1950）。[9]由此，等终性现象可以通过开放系统中的稳态（Fließgleichgewicht，流动平衡）与吸引子得到解释。[8]这一概念与质料和形式、潜能与现实之间的区分密切相关。[9]关于如何从约束的角度理解组织闭合对生物稳定性的促进作用，以及组织闭合与变异之间的相互关系，可参见 Mossio et al.（2016）。按照贝塔朗菲的观点，封闭系统的热力学平衡态并不等同于动力学意义上的吸引子，因为封闭系统缺乏使系统轨迹持续趋向特定状态所需的耗散或外部驱动（von Bertalanffy, 1972）。这一研究视角使热力学第二定律与生物形态及组织问题得以在同一框架下理解。这一思想脉络可以概括为：正如罗森（Rosen, 1999）后来指出的，德里施的错误在于将物理学等同于封闭系统的物理学。[10]由此可以得到三点重要启示。[10]贝塔朗菲的研究后来得到了阿什比的深入理解，尤其体现在状态决定系统理论的发展中。不过，在作者看来，对贝塔朗菲生物学思想及其理论意义理解最为深入的是罗森（参见脚注29）。第一，无论从物理学还是数学的角度看，开放系统都比封闭系统更具一般性。第二，开放系统的理论研究仍不充分。 正如罗森所指出的：人们仍然习惯于将封闭系统视为基本系统，而仅仅将开放系统看作受到某种规范扰动的封闭系统。（Rosen, 1985c, p. 71）第三，从数学上看，开放系统通常不具备封闭系统所特有的对称性与守恒律。 不过，拉舍夫斯基（Rashevsky, 1940）证明，这类系统能够自发形成形态发生梯度。这一研究预示了图灵的化学形态发生理论（Turing, 1952），以及普里戈金关于对称性破缺与耗散结构的研究（Prigogine and Nicolis, 1967）。此后，围绕图样形成与物理化学自组织发展出了大量研究成果。从开放系统走向组织闭合到20世纪50年代，开放系统理论为一般系统理论（General System Theory，GST）奠定了基础，后者逐渐成为系统分析的核心理论之一（von Bertalanffy, 1968）。[11]现代系统生物学、系统化学与系统生态学至今仍在继承这一理论传统。与此同时，远离平衡态的热力学与熵理论也为理论生物学开辟了新的研究方向，推动了对生命组织普遍解释的探索。[12][11]1954年，冯·贝塔朗菲与拉波波特（Rapoport）、杰拉德（Gerard）、博尔丁（Boulding）等学者共同创建了一般系统研究学会（Society for General Systems Research）。该学会后来更名为国际系统科学学会（International Society for Systems Science，ISSS），汇聚了阿什比、罗森、克利尔（Klir）和普里戈金等系统思想领域的重要人物，并在复杂系统与开放系统研究的制度化发展过程中发挥了重要作用。[12]20世纪60年代，一系列学术会议推动了理论生物学研究议程的形成，其核心议题包括生物组织、发育（后成发生）、遗传（记忆与保真性）、超越新达尔文主义的演化理论，以及生命的热力学基础（Waddington, 1968）。这些活动包括莫罗维茨（Morowitz）在耶鲁大学组织的理论与数学生物学系列讲座（Waterman et al., 1965）、沃丁顿组织的贝拉焦理论生物学研讨会（1966—1967年），以及丹尼利（Danielli）在美国国家航空航天局资助下于科罗拉多州组织的理论生物学暑期研讨会（Danielli, 1969）。贝拉焦研讨会汇聚了古德温（Goodwin）、帕蒂（Howard Pattee）、阿比布（Arbib）、罗斯勒（Rossler）、托姆（Thom）、考夫曼和康拉德（Conrad）等学者。科罗拉多研讨会则汇聚了罗森、阿什比、帕蒂、康拉德、考夫曼、古德温和纽曼（Newman）等人。在为期六周的会议中，阿什比与罗森进行了深入交流（Rosen, 1985e）。关键在于，将生物系统理解为动力学上开放的系统，而不仅仅是热力学上开放的系统，为组织闭合概念的形成提供了一个既相互对立又彼此互补的理论背景。正是在这一背景下，将生物系统理解为组织上闭合的系统这一思想，才逐渐发展起来。生物计算机实验室：从认知生物学与二阶控制论到自创生的运作闭合从信息闭合到循环闭合1958年，海因茨·冯·福斯特（Heinz von Foerster）创立了生物计算机实验室（Biological Computer Laboratory，BCL）。[13]正是在这一学术环境中，将生物系统理解为组织上闭合的系统这一思想逐渐形成。[13]1958年，冯·福斯特在与麦卡洛克和罗森布吕特共同开展为期一年的学术休假研究后，创立了生物计算机实验室。此前，他于1948年发表《记忆：一项量子力学研究》，薛定谔曾对其进行评阅。麦卡洛克邀请冯·福斯特担任梅西会议文集的编辑，并于1951年推荐他担任伊利诺伊大学教授。冯·福斯特一直领导该实验室，直至1975年退休。阿什比、比尔、勒夫格伦、冯·格拉泽斯费尔德、马图拉纳、瓦雷拉和帕斯克等人都曾在该实验室开展研究或学术访问。这一理论转向最早由罗斯·阿什比（W. Ross Ashby）加以阐述。他提出了一类“对能量开放，但对信息与控制闭合的系统，即信息闭合（information tight）的系统”（Ashby, 1958, p. 154）。尽管阿什比直到1961年才正式加入生物计算机实验室，他的研究却对组织闭合概念的发展发挥了决定性作用。“环境并不规定系统的内部组织，而那些看似来自外部的‘输入’，实际上是由系统内部决定的”（von Foerster, 1960），这一观点直接源于信息闭合思想。在生物计算机实验室的研究中，循环因果性重新与组织闭合概念早期的思想根源建立了联系。正如冯·福斯特所回忆的：我们在生物计算机实验室所关注的问题，有别于控制论的主要概念。当时的控制论被称为“一阶控制论”，现在有些人称之为“恒温器控制论”。在我看来，这些问题并不那么引人入胜。真正令我着迷的是循环因果性。反馈、正反馈、负反馈、控制，这些概念当然有趣，但是……（von Foerster et al., 1985, p. 267）冯·福斯特所说的循环因果性，恰恰与第2节讨论的数学基础危机密切相关。受到罗素类型论的约束，一阶控制论曾回避这些问题。在作者看来，这种回避促使人工智能从控制论中分离出来，成为一个独立的研究领域，而控制论则被简化为“应用于生命体的控制理论”（Franchi et al., 1995, p. i）。因此，冯·福斯特认为：控制论必须成为一个能够超越罗素类型论的理论出发点，其关键在于恰当地处理循环性问题，无论这种循环性表现为循环因果关系、论证本身的循环结构，还是悖论与自指。（von Foerster and Pakman, 1996）换言之，将循环因果性的研究重心转向自指，而不再仅仅将其等同于反馈回路，是组织闭合概念得以形成的关键一步：然而，这一转变也带来了新的理论难题。阿什比的信息闭合概念无法为自指提供因果层面的解释，它仍然是一种建立在香农句法信息基础上的数学形式体系。生物学家让·皮亚杰（Jean Piaget）提出的物质性“循环闭合”（cyclic closure）概念，试图克服这一局限。皮亚杰将循环闭合视为冯·贝塔朗菲开放系统理论的必要补充。他指出：核心的含混之处在于“开放系统”这一概念。如果一个系统能够作为系统而存在，那么其中必然存在某种闭合。因此，循环闭合与交换过程的开放性并不处于同一个层面……系统的循环特性尤其重要，因为组织是通过适应与同化得以实现的。（Piaget, 1967, p. 397）受到控制论与一般系统理论的影响，皮亚杰认为，这种循环闭合对于生物调节与认知组织都不可或缺（Damiano, 2012）。尽管他从未加入生物计算机实验室，但他的研究与曾在该实验室开展访问研究的马图拉纳和瓦雷拉的工作，在时间与思想上都高度契合。认知生物学：从知觉–行动回路到自主性与皮亚杰类似，温贝托·马图拉纳（Humberto Maturana）认为，冯·贝塔朗菲的开放系统理论对于理解生命是必要的，却并不充分。他试图从生命体作为自主系统的存在方式中寻找理解生命的关键。[14]马图拉纳的视觉实验结果对知觉的信息加工理论与表征主义解释提出了挑战。由此，他得出结论：知觉产生于行动–知觉（感觉运动）回路之中（Maturana, 1969）。[15][14]马图拉纳回顾自己在20世纪60年代的思想发展时指出，贝塔朗菲等研究者试图从系统整体的角度理解生命，强调开放系统及其能量处理方式；而他认为，理解生命体的关键在于认识到它们是彼此独立的自主存在者（Maturana et al., 2011, p. 584）。[15]近年来，自由能原理（FEP）及主动推断框架重新关注了这种行动–知觉感觉运动回路，将其描述为主动状态与感觉状态之间的动力学关系。尽管一些研究者认为，完整的生成认知解释还需要有机体能够自主改变自身的动力学规律与状态空间（Di Paolo et al., 2022），自由能原理仍然为研究与认知生物学思想相容的行动–知觉回路提供了一个可操作的形式框架。在此基础上，马图拉纳进一步推断，神经活动必须以闭合系统的方式组织起来，类似于有机体的代谢组织。这样，他便将循环因果性与自主性联系起来，将自主性理解为一种由系统内部决定的、动态的物质生产过程。生命体由此被理解为一种“自我参照”（self-referred）的系统，而神经系统则能够生成自身的参照条件。这一理论框架随后被称为“认知生物学”（Biology of Cognition），其核心观点是：生命系统就是认知系统，生命过程就是认知过程。这一论断适用于所有有机体，无论它们是否具有神经系统。（Maturana, 1970, p. 13）与“环世界”（Umwelt）理论传统大体一致，认知生物学认为，无论有机体是否具有神经系统，知觉都不是通过句法规则对独立于观察者的外部世界中的客观信息进行计算加工。相反，认知涌现于以组织闭合为基础的具身知觉–行动回路之中，其核心问题在于如何选择下一步行动（Valdés-Zorrilla et al., 2023, 2024）。自创生：从自指到物质生产的闭合组织然而，在形成上述理论认识的过程中，马图拉纳逐渐意识到，自指概念并不能令人满意，因为它似乎预设了一个已经存在的系统整体。[16]这一困难促使他与弗朗西斯科·瓦雷拉（Francisco Varela）合作提出自创生（autopoiesis）概念。[17]瓦雷拉后来回忆道：当时我们所研究的问题是：如果暂时搁置神经系统的组织问题，转而关注细胞层面生命的自主性，我们能够得出什么认识？关于生命体代谢的循环性质及其与认知活动之间关系的思考，虽然在《认知生物学》的最终版本中只占了短短一页，却成为自创生思想得以发展的关键出发点。（Varela, 1996b, p. 412）[16]马图拉纳并非数学家，也没有明确研究过哥德尔的工作。他对自指概念的不满，很可能并非源于形式数学意义上的逻辑悖论或非直谓性，而是源于部分与整体之间的关系问题。将生命体描述为自指系统，似乎意味着组分的动力学从属于由这些组分的活动所产生的整体。马图拉纳希望避免这种预设，转而解释生命体如何作为整体，从组分之间的局部相互作用中自发产生。[17]瓦雷拉于1966年成为马图拉纳的学生，随后于1967—1970年在哈佛大学研究昆虫视觉并攻读博士学位。他于1968年结识冯·福斯特，此后频繁访问生物计算机实验室。1969年底，他接触到皮亚杰的相关研究。1970年返回智利后，他与马图拉纳共同发展自创生理论。值得注意的是，两人早期的自创生著作并未明确使用“闭合”或“闭合组织”等术语，而是强调分子生产关系的因果闭合领域。1973年7月，自创生理论在智利圣地亚哥举办的“认知过程的控制论”系列研讨会上得到充分讨论。自创生理论对生物组织的刻画，使循环因果性超越了反馈机制、开放系统、形式逻辑悖论以及纯粹自指的范畴，转而关注物质生产（代谢过程）的闭合组织（Maturana and Varela, 1973）。这种自我生产的组织方式，最终使生命与心智在这一理论框架下具有同一性，并将自主性置于生物现象学的核心（Thompson, 2010）：在这一理论转变中，沃伦·麦卡洛克（Warren McCulloch）关于心智的实验认识论（experimental epistemology）发挥了关键作用。这一研究路径旨在保留观察者在认知解释中的地位（McCulloch, 1965; Van de Vijver, 1992）。自创生理论正是沿着这一思想脉络，经由认知生物学发展而来，直接回应了一阶控制论、基于香农理论的信息加工模型，以及符号人工智能所代表的更广泛的计算主义范式带来的表征主义问题。在作者看来，这些理论都未能充分解释认知主体的自主性。传统解释要么系统性地排除观察者的亲身经验及其生命活动，要么将这些经验还原为不涉及主体的反馈机制、自动机或图灵机。二阶控制论与观察者问题为克服这一局限，冯·福斯特倡导建立了二阶控制论（second-order cybernetics）（von Foerster, 1976; Froese, 2010）。这一理论框架通过自指过程的涌现，以数学形式将观察者纳入系统描述之中。自指过程进一步产生“协调的协调”（coordination of coordinations），并表现为稳定的本征行为（Eigen-behaviors）。然而，在作者看来，这仍然不足以解决问题。数学基础危机所揭示的那些难题（见第2节）只是被转移到了新的层次，而没有得到真正解决。符号人工智能则再次尝试将所有自然系统，包括生命系统及其现象学特征，都解释为纯粹基于句法规则、不涉及观察者的系统。在自创生理论中，这些问题触及了生物组织的核心。它提出的解决方案，是从系统自身的运作过程出发，将观察者理解为一个通过自我生产而实现自身存在的实体。换言之，观察者的存在，正是其自身活动的结果（Maturana and Varela, 1987; Froese, 2011）。在作者看来，这一方案与哥德尔不完备性定理具有思想上的呼应：后者通过一个元系统来考察算术系统，而这一元系统可以被理解为观察者所在的层次。作者认为，这一视角在丘奇–图灵论题中被消除了（Penrose, 1990; Rosen, 1991b; Rubin, 2023）。自创生的形式化及其计算局限颇具悖论意味的是，自创生理论最初的形式化尝试，仍然沿用了希尔伯特纲领意义上的可计算模型。这些模型建立在冯·诺依曼的自复制自动机之上，其中关键的催化剂由系统外部提供（Varela et al., 1974）。然而，在此之前，罗森（Rosen, 1959）已经从形式理论的角度论述了自复制自动机作为生命系统模型的局限性，[18]阿什比随后也表达了类似观点（Ashby, 1962a）。[19]这一认识影响了瓦雷拉后续对自创生的建模研究，尤其是他对拉尔斯·勒夫格伦（Lars Löfgren）研究成果的借鉴。[20]勒夫格伦（Löfgren, 1968）认为，尽管罗森的证明是正确的，但如果从独立于自动机本身的外部公理系统来规定自我复制过程，仍然可以保证其形式上的一致性。[18]马图拉纳和瓦雷拉后来分别得出结论，认为自复制自动机不能恰当地刻画组织闭合。瓦雷拉指出，冯·诺依曼机器及输入–输出范式不适合描述生命组织。马图拉纳也认为，冯·诺依曼机器的运行过程并不是细胞繁殖的恰当模型。不过，直到今天，自复制自动机仍然是分子生物学与物理学视角下理解生命系统的重要模型之一。[19]阿什比在发表于首届国际生物模拟研讨会论文集中的研究（Ashby, 1962b）明确承认罗森（Rosen, 1959）对他的影响。该会议于1960年在瑞士洛迦诺举行，麦卡洛克、帕斯克、冯·福斯特等人均参与其中。[20]勒夫格伦可能是生物计算机实验室成员中最熟悉罗森研究的人之一。他的工作构成了该实验室与芝加哥大学数学生物学委员会之间的重要联系。该委员会后来推动了理论生物学中心的建立。然而，系统自我复制的一致性需要依赖外部公理系统，这很可能正是瓦雷拉对这一方案感到不满的原因。此后，他转向乔治·斯宾塞-布朗（George Spencer-Brown）的指示演算（calculus of indications）（Spencer-Brown, 1969），试图为自创生寻找其他形式化方法。瓦雷拉证明，自创生所涉及的自指可以通过自我指示（self-indication）自主地产生（Varela, 1975）。这一结果虽然在形式层面进一步完善了对观察者问题的解决方案，却仍然缺乏必要的因果（物理）基础，因而尚不足以说明如何在自然系统中实现这种组织，并克服自创生自动机的局限。不过，在作者看来，它仍然提示了组织闭合可能存在某种不可计算的形式（Rubin, 2023）。组织闭合概念的形成与传播正是在上述研究基础上，组织闭合概念逐渐形成于生物计算机实验室成员与访问学者之间持续的学术交流之中。[21][21]当伊莎贝尔·斯唐热（Isabelle Stengers）询问闭合思想的起源时，冯·福斯特强调，这一概念来自研究者之间密切的合作与讨论，很难归功于某一个人。马图拉纳尤其积极地推动了闭合思想在知觉研究中的应用。帕斯克也指出，组织闭合是其研究团队经常使用的概念。不过，根据本文作者的考察，“组织闭合”这一术语最早正式出现于瓦雷拉1979年的出版物中。瓦雷拉也曾强调，自创生理论并非简单重复生物计算机实验室已有的思想，而是对这些问题的进一步发展。瓦雷拉分别在《闭合的算术》（Arithmetic of Closure）（Varela and Goguen, 1978）和《论自主性》（On Being Autonomous）（Varela, 1978）中首次发表了两个关于闭合的论题：每一个作为整体的系统，在组织上都是闭合的。每一个自主系统，在组织上都是闭合的。这两个论题具有重要意义，因为它们表明，自主性是组织闭合的构成性特征，也是自我生产得以通过系统内部因果关系实现的构成性条件（Thompson, 2010）。瓦雷拉对组织闭合的综合性解释，主要汲取了阿什比的信息闭合、皮亚杰的循环闭合、马图拉纳的闭合因果组织、冯·福斯特的二阶控制论，以及格雷戈里·贝特森（Gregory Bateson）的相关思想（Bateson, 1979）。这一理论综合最终在《生物自主性原理》（Principles of Biological Autonomy）（Varela, 1979）一书中得到系统阐述。这一综合既继承了数学基础危机所留下的语义问题，尤其是自指问题，也整合了一般系统理论、控制论、关系生物学和认知生物学的重要理论成果。[22]随后，马图拉纳和瓦雷拉（Maturana and Varela, 1987）进一步将组织闭合具体表述为“运作闭合”（operational closure）。[23]生物计算机实验室解散后，组织闭合概念通过多个研究机构与非传统学术交流平台得到进一步传播，其中尤为重要的是林迪斯法恩协会（Lindisfarne Association，1972—2012）（Thompson, 1987, 1991）。[24][22]瓦雷拉在确定《生物自主性原理》这一书名之前，曾考虑过《整体系统：自指的控制论与认识论》《自主性与认知：自然系统及其认知过程的循环性》和《自主性的模式》等名称。这些书名的演变反映了组织闭合的思想谱系及其理论综合过程，涉及数学中的自指、一般系统理论中的整体系统、控制论中的循环性、关系生物学中的自然系统，以及认知生物学中的自主性。[23]近年来，《生物自主性原理》出版了由埃塞基耶尔·迪保罗（Ezequiel Di Paolo）和埃文·汤普森（Evan Thompson）修订并注释的新版本。《知识之树》也出版了新的意大利语版本，并附有毛罗·切鲁蒂（Mauro Ceruti）和路易莎·达米亚诺（Luisa Damiano）的文章。[24]林迪斯法恩协会由威廉·欧文·汤普森（William Irwin Thompson）创立并领导，汇聚了詹姆斯·洛夫洛克、琳恩·马古利斯、亨利·阿特兰、卡尔·萨根、拉尔夫·亚伯拉罕、马图拉纳、瓦雷拉、路易斯·考夫曼和格雷戈里·贝特森等学者。相关思想也通过《Whole Earth》和《CoEvolution Quarterly》等出版物得到传播。在林迪斯法恩协会，瓦雷拉接触到了贝特森《心智与自然》（Mind and Nature）（Bateson, 1979）的早期手稿，而琳恩·马古利斯（Lynn Margulis）则认识到自创生理论对于盖亚理论乃至整个生物学的重要意义（Margulis and Sagan, 1986; Margulis, 1997; Rubin et al., 2020, 2021）。这些跨学科交流还推动了相关研究与禅宗之间持续的思想对话，促进了心智与生命研究所（Mind and Life Institute）的建立（Hayward and Varela, 1992）、神经现象学（neurophenomenology）的形成（Varela, 1996a），以及冥想神经科学（contemplative neuroscience）的兴起（Barinaga, 2003）。理论生物学中心：从生物物理学与关系生物学到动力因闭合从数学生物物理学到关系生物学早在梅西会议、一般系统理论以及薛定谔关于生命的奠基性研究出现之前，尼古拉斯·拉舍夫斯基（Nicolas Rashevsky）就提出了一个雄心勃勃的愿景：让“数学生物学达到与数学物理学同等的水平”（Rashevsky, 1938, p. 168）。这一研究纲领促成了《数学生物物理学通报》（Bulletin of Mathematical Biophysics，下称《通报》）的创立。[25]该期刊后来吸引了沃尔特·皮茨（Walter Pitts）、沃伦·麦卡洛克（Warren McCulloch）、马文·明斯基（Marvin Minsky）、罗伯特·罗森（Robert Rosen），以及近年来的丰塔纳（Walter Fontana）和巴斯（Leo Buss）等杰出研究者（Fontana and Buss, 1994）。[25]拉舍夫斯基在学术机构建设方面也产生了深远影响。芝加哥大学在其领导下建立了数学生物物理学部门，后来发展为数学生物学委员会。这些工作推动了数学生物学学会的建立，并对詹姆斯·丹尼利（James Danielli）于20世纪60年代初创立纽约州立大学布法罗分校理论生物学中心（Center of Theoretical Biology，CTB）和《理论生物学杂志》（Journal of Theoretical Biology）产生了重要影响。拉舍夫斯基还与弗拉基米尔·维尔纳茨基、哈钦森、维纳、韦弗、麦卡洛克和冯·福斯特等人保持学术通信。皮茨在十几岁时便加入拉舍夫斯基的研究团队，并改进了后者提出的连续型双因子神经网络模型。这一合作直接促成了麦卡洛克与皮茨关于神经活动的奠基性论文《逻辑演算》（McCulloch and Pitts, 1943），该论文也发表于拉舍夫斯基创办的《通报》。拉舍夫斯基在20世纪三四十年代开展的研究极具前瞻性，其研究范围不仅涵盖神经网络，还延伸至化学反应–扩散系统（Rashevsky, 1940）等领域。反应–扩散后来成为自组织研究的核心概念之一，而拉舍夫斯基的相关研究早于图灵的化学形态发生理论和普里戈金的耗散结构理论。薛定谔的《生命是什么》（1945）出版后，拉舍夫斯基也将注意力转向了生物学的这一核心问题。他提出了一种根本性的视角转变：要理解有机体，必须暂时撇开其具体的物质构成，保留其背后的组织关系（Rashevsky, 1954）。他将这一研究路径称为“关系生物学”（Relational Biology），其基础是一种“生物拓扑映射”（bio-topological mapping）：无论有机体的具体物质构成如何，“所有有机体都可以相互映射，并在这一映射过程中保持某些基本关系不变”（Rashevsky, 1954, p. 323）。这一研究的最终目标，是寻找一切生命系统所共有的普适“组织图”（organization chart），或者说代谢功能的共同模式。在这一框架下，高等生物的复杂过程可以被理解为低等生物中较简单过程的映射（Rashevsky, 1956; Bich and Damiano, 2008）：例如：这种关系生物学的研究路径不同于控制论、一般系统理论和分子生物学，却经常遭到误解。例如，诺伯特·维纳曾批评拉舍夫斯基学派“过于受到能量、势以及经典物理学方法的支配”（Wiener, 1948, p. 13）。拉舍夫斯基昔日的学生罗伯特·罗森后来为其辩护，认为维纳的评论是“一种彻底的、而且几乎可以肯定是有意为之的曲解”（Rosen, 1991b, p. 112）。尤其值得注意的是，皮茨的布尔神经网络在本质上正是拉舍夫斯基连续型双因子网络模型的离散化形式。代谢–修复系统：如何终结因果关系的无穷回溯？罗森在拉舍夫斯基的关系生物学中找到了探寻生命系统共同组织方式的方法论路径。借助范畴论（Category Theory）这一强大的数学语言，罗森得以分析形式逻辑，并比较不同形式系统之间的关系。1958年，他提出了代谢–修复系统（metabolic-repair system），即（M, R）系统，试图从根本上解决生物组织中的无穷回溯问题（Rosen, 1958）。正如他后来所指出的：我将范畴论应用于（M, R）系统……并进一步应用于一般意义上的建模问题……这是为了借助那些使定理得以导出、或有时无法导出的蕴涵模式。（Rosen, 2006, p. xv）（M, R）系统是一个从因果关系出发刻画生命整体组织方式的模型。它包含代谢功能 M 和修复功能 R：前者处理来自环境的物质或信号，后者则负责生产实现代谢功能 M 所需的组分。与此同时，M 又通过一个复制映射（replication map）产生 R（Rosen, 1972b）。从（M, R）系统的视角来看，无穷回溯问题可以这样理解：假设催化剂 F 能够将来自环境的物质 A 转化为 B，那么就需要另一种催化剂 F₁，利用 B 生产 F；而为了生产 F₁，又需要催化剂 F₂，利用 F 生产 F₁。如此不断追溯下去，就会产生一个潜在的无穷回溯问题。关键在于，（M, R）系统通过一个由系统内部产生、但无法在物理上单独分离出来的复制映射，使这些因果关系在系统内部形成闭合，从而解决无穷回溯问题。这种闭合意味着，代谢、修复和复制活动之间的区别并不是绝对的。正如罗森所指出的：原则上，一个给定的（M, R）系统可以得到扩展，使原有的代谢组分成为修复组分，而原有的修复组分则成为复制组分。（Rosen, 1978c, p. xv）由此，系统的自我制造（self-fabrication）便成为其内部组织关系所蕴涵的结果。罗森进一步将上述催化剂 F 至 Fₙ₊₁ 对应于酶的活性位点（Rosen, 1972a）。[26][26]除了将酶的活性位点确定为催化剂之外，罗森在这一研究中提出的论证，与马图拉纳和瓦雷拉在同一年独立发表的研究，在结构上具有显著的相似性（Varela and Maturana, 1972）。动力因闭合：生命组织的因果基础为了从因果关系出发刻画生物组织，罗森引入了亚里士多德的四种因果范畴：质料因（material cause）、形式因（formal cause）、动力因（efficient cause）和目的因（final cause）。这并非出于一时的哲学偏好，而是一项经过深思熟虑的数学选择（Rosen, 1985d）。[27]借助这一框架，罗森将复制映射与动力因果关系联系起来，并由此提出其核心定理：一个物质系统是有机体，当且仅当它具有动力因闭合。（Rosen, 1991b, p. 244）[27]罗森借助范畴论对亚里士多德因果关系进行形式化的研究，得到了勒内·托姆（René Thom）的积极评价（Thom, 1986）。托姆本人也将亚里士多德的因果范畴应用于有机体研究（Thom, 1988）。罗森与托姆在思想上相互影响，两人都对经典牛顿物理学，尤其是普里戈金的相关研究持审慎或怀疑态度。相较于纯粹的自指、循环因果性以及自创生理论中的运作闭合，这标志着一次关键的概念转变。在这里，循环因果性不再仅仅被理解为动力因之间的循环组织，而是进一步被理解为：质料因、形式因、目的因和动力因能够在同一个组织框架内实现循环性的、结构上的相互转换。换言之，生物组织的结构实现涵盖了全部四种因果范畴，但系统中的各个组分并不固定地承担某一种因果角色。按照罗森的理论，这种循环性的建构动力学无法在非生命自然系统中实现。生命系统的自我制造意味着，其动力因不仅必须由系统内部产生，还必须具有承担其他三种因果角色的结构可塑性。基于这一认识，罗森论证了冯·诺依曼的自复制自动机作为生命系统模型存在逻辑上的不一致性（Rosen, 1959）。在他看来，这类模型混淆了动力因与质料因，也混淆了通用计算机与通用构造器（Rosen, 1985b）。[28][28]作者认为，这一研究所建立的形式论证，可能从根本上挑战分子生物学以及当代物理学解释生命的理论基础（另见脚注18）。此外，这一认识还使罗森揭示了状态决定系统（state-determined systems，即他所说的机械性系统）的纯句法性质。在他的理论框架下，这类系统无法容纳目的因，因而也无法容纳自牛顿力学兴起以来逐渐被排除在科学解释之外的语义成分（Rosen, 1985d）。因此，按照罗森的定义，当一个物质系统实现了（M, R）系统所描述的组织方式时，它便可以被视为生命系统。这种组织方式在形式上还蕴涵了以预期（anticipation）为表现形式的目的因果关系（Rosen, 1985a, 2022; Nadin, 2010; Louie, 2012）。基于（M, R）系统与其他系统之间的结构差异，罗森进一步论证，标准动力学系统无法充分地从形式上刻画生物组织、远离热力学平衡的系统以及控制论反馈系统（Rosen, 1971, 1973, 1978b, 1991a）。简言之，在罗森看来，生命系统是物理性的、具有因果组织的系统，但并不是通常意义上的机械性系统（Rosen, 1985d）。蛋白质折叠：组织闭合的生物学实例由此，在作者看来，（M, R）系统直接挑战了丘奇–图灵论题，以及仅凭句法规则处理自然系统的可行性（Rosen, 1962; Louie, 2020）。按照这一理论解释，有机体构成了一类自然系统的存在性证明：生命系统能够在图灵机模型与牛顿力学的描述范围之外，以物理方式实现自指（Rosen, 1985d, 1988; Louie, 2007; Lane, 2024）。罗森将酶的折叠视为通过动力因闭合实现自我生产的典型实例（Rosen, 1991b）（图2A）。按照这一解释，蛋白质折叠涉及非平凡的语义关系，而折叠后蛋白质的三维分子表型在本质上具有非句法性（即非算法性）。图 2：蛋白质折叠问题、组织闭合与非直谓性。(A) 蛋白质折叠因果链中组织闭合的一个典型例子。没有酶的已折叠催化位点，细胞便无法维持其组织；而在不变的细胞组织之外，酶也无法折叠其催化位点。(B) 组织闭合与停机问题。作者认为，仅凭蛋白质折叠构型的物理化学势能景观、DNA序列或翻译得到的多肽序列，无法完全推导或预测蛋白质的最终构型。尽管AlphaFold近年来取得了重大突破，其预测结果仍未能与实验室测定的蛋白质结构实现百分之百的一致。这些预测建立在大量实验测定的蛋白质结构数据之上，本质上是一种统计近似。作者据此认为，如果缺少这些实验结构数据，就无法获得此类计算近似结果。在AlphaFold所采用的可计算方法中，计算过程属于句法性的、直谓性的形式领域，而作者认为，蛋白质折叠过程本身具有内在的非直谓性（impredicativity），或者说具有某种“悖论性”。在生命起源的研究中，这一局限直接关联着“零起点”（ground zero）问题（Luisi, 2014）。在生物演化的研究中，蛋白质结构的改变则可能带来新的功能，例如核酮糖-1,5-二磷酸羧化酶／加氧酶（Rubisco）从其演化前体中产生，以及与之相关的大气氧积累和行星尺度的大氧化事件。在作者看来，这些现象表明，动力因闭合内在地包含了以预期形式表现出来的目的因果关系。[29][29]以预期形式表现的目的因果关系，是（M, R）系统区别于早期自创生理论的重要特征，也标志着马图拉纳与瓦雷拉后期理论发展方向的分歧。马图拉纳认为，有机体是结构决定系统，其行为取决于当前的结构构型，而不是外部规定的目标或未来目标。罗森则认为，机械性系统由于具有状态决定性，无法容纳目的因。瓦雷拉后来也认识到早期自创生理论的机械论基础存在局限，并试图将内在目的性理解为真正的生物学特征。在关系生物学中，目的因果关系并非来自外部设定的目的，而是作为动力因闭合的内在属性，以预期的形式重新进入理论解释。近期研究还尝试整合预期系统与结构决定系统的理论传统，探讨有机体如何选择能够触发个体发育与演化变化的环境交互空间。罗森的整个理论体系引发了广泛争论，尤其涉及非直谓性、动力因闭合、预期及其与可计算性之间的关系。本文并不试图裁决这些争议，也不打算对罗森的形式理论主张作出最终评判。这些问题至今仍是理论生物学与哲学生物学中的活跃研究议题。相反，本文将罗森的贡献重新置于其思想谱系之中，把它视为最具影响力的理论尝试之一：以因果关系为基础刻画组织闭合，并将生物组织与计算、意义和自主性等更广泛的问题联系起来。从思想谱系的角度来看，罗森的重要性不仅在于他所得到的具体结论，还在于他的研究所开辟的丰富概念空间。停机问题：组织闭合能否被计算？近年来，一些研究试图从数学上反驳罗森的主张，即有机体无法被可模拟的模型完整刻画，但相关争论仍未形成定论。阿洛伊修斯·H. 路易（Aloisius H. Louie, 2007）对其中若干反驳提出了有力质疑，尤其是针对Chu和Ho（2006）的批评。在某些情况下，表面上的矛盾源于研究者以更宽泛或不够严格的定义，替代了罗森原先精心构建的定义。例如，Mossio等人（2009）所采用的可计算性概念，并不要求计算过程必须在有限步数内终止。本文作者认为，如果严格要求每一个计算过程都必须在有限步数内终止，那么Mossio等人提出的动力因闭合模型便会面临不可计算性问题。在这一条件下，系统将直接涉及停机问题。作者据此认为，罗森最初的猜想得到了支持：真正的代谢闭合无法在标准的、要求计算终止的图灵机上得到完整模拟（图2B）。停机问题（Halting Problem）指出，不存在一个通用算法，能够判定任意给定的程序在指定输入下究竟会停止运行，还是会无限运行下去。将这一问题应用于有限时间内的组织闭合，作者提出了两个相互关联的难题：可判定性悖论： 要证明一个系统在有限时间内实现了有效的组织闭合，就必须由某个内部或外部的验证机制确认，所有因果回路均已成功闭合，而没有陷入无法实现其功能的无限等待状态。不可判定性映射： 判断一个由代谢与修复结构构成的自指关系图，能否在有限时间内满足全部依赖关系，可以被关联到判断一个程序是否停机的问题。由于停机问题具有不可判定性，作者认为，不存在能够预测或保证任意关系系统在有限时间内实现闭合的通用计算方法。在作者看来，如果转向一种严格要求计算终止的可计算性观念，那么我们对生命系统模拟的理解将在三个方面发生改变。首先，重新审视罗森的不可计算性主张。 作者认为，当且仅当可计算性被定义为能够终止的算法过程时，罗森关于（M, R）系统不可计算的主张才能成立。其次，将生命系统理解为持续运行的非停机过程。 生物组织闭合不应被理解为某种静态的“结果”或“输出”，而应被理解为一个持续运行、不以终止为目标的过程。最后，重新认识计算模拟的局限。 按照作者的观点，在数字硬件上实现的生命模拟无法获得真正的自主性，而只能成为无限因果链在某一时刻的“冻结”近似，或其在有限范围内的展开。此外，尽管Mossio等人（2009）采用的可计算性概念在计算机科学中得到广泛认可，但作者认为，更根本的问题在于，他们对罗森理论框架的形式化重构依赖于一组未能准确再现原始方案的方程。不过，这些结论仍然是暂时性的。组织闭合的解释究竟如何关联以下三个不同层面的理论问题，仍有待进一步研究：（i）计算的限度；（ii）形式化的限度；（iii）特定科学范式的边界。计算、形式化与科学解释的三重限度组织闭合所涉及的理论问题，并不能简单地归结为系统是否可计算。计算本身的限度、形式化描述的限度，以及特定科学范式的解释边界，分别对应着不同的理论主张，也具有不同的数学后果与经验后果（表1）。表1：组织闭合思想谱系中与不可计算性相关的理论主张及其数学与经验后果这三种理论主张并不等价。一个系统可能是图灵可计算的，却仍然无法在计算认知科学的框架下得到充分解释（iii）；它也可能能够通过计算进行模拟，却无法被完全公理化（ii）。罗森基于动力因闭合提出的最强理论主张，涉及前两个层面，即可计算性的限度（i）与形式化的限度（ii）。相比之下，马图拉纳、瓦雷拉以及当代生成认知（enactive approaches）的研究路径，主要对第三个层面提出挑战。这些理论强调，对生命与心智的解释不能局限于纯粹的句法计算，还必须将组织闭合、自主性与内在意义纳入其中。关系生物学的理论愿景：作为非算法现象的复杂性关系生物学的核心理论意涵在于，对组织闭合的深入理解可能推动现有物理学框架的扩展。这与薛定谔最终得出的结论相呼应：理解生命需要一种“新物理学”（见第7节）。从这一理论视角来看，纯粹基于句法规则的算法处理只是自然系统的一种特殊情形，而组织闭合则代表了更为一般的情形。罗森及其学生路易正是以这种系统层面的组织性质来定义复杂性（Rosen, 1988, 1991a,b; Louie, 2007, 2009）：尽管生命现象的某些方面可以通过计算手段，即机械论的、句法性的方式加以形式化，但这并不意味着有机体本身必然受限于图灵可计算模型的描述范围。如果复杂性本质上是一种非算法现象，那么这一认识将要求我们重新审视多个研究领域的基础理论假设，包括认知科学（Miller et al., 2025; Rodriguez-Vergara and Husbands, 2026）、生成演化理论（Maturana and Mpodozis, 1991; Varela et al., 1991; Mpodozis, 2022; Rubin, 2022）、细胞生物学（Hofmeyr, 2007; Vega, 2024），以及地球系统的运行机制（Rubin and Crucifix, 2021, 2022; Rubin et al., 2021）。这一认识也将对合成生物学与人工智能的未来发展产生深远影响。生物计算机实验室与理论生物学中心之后：近期发展与未来展望从语义闭合到催化闭合罗森是否了解自创生理论，以及是否意识到它与（M, R）系统之间的相似性，目前仍不清楚。瓦雷拉的《论自主存在》发表于克利尔（Klir, 1978）主编的《应用一般系统研究》论文集，该文集同时收录了罗森、帕蒂和勒夫格伦的研究成果。[30]据我们所知，这是罗森与瓦雷拉的研究首次发生交集。随后，克利尔主编的系列出版物又先后出版了罗森的《自然系统的测量与表征基础》和瓦雷拉的《生物自主性原理》。瓦雷拉相当熟悉帕蒂和罗森关于动力学系统理论在生物学中应用的部分研究，并在自己的著作中引用了这些成果。帕蒂也十分熟悉生物计算机实验室成员及访问学者的研究，与他们以及瓦雷拉本人均有私人交往。此外，帕蒂曾在理论生物学中心与罗森密切合作至少十年。考虑到两个研究机构成员的研究成果不仅通过克利尔主编的出版物产生交集，也通过《社会与生物结构期刊》（Journal of Social and Biological Structures）日益交织，罗森很可能已经了解自创生理论，以及逐渐形成的组织闭合概念。瓦雷拉、罗森，以及比尔（Beer）、冯·格拉泽斯费尔德（von Glasersfeld）等人发表于其他论文集（Trappl, 1986）的研究，进一步完善了对生命系统闭合组织的理论解释。在此期间，罗森逐渐将复制映射重新表述为动力因闭合，而瓦雷拉的研究则逐渐脱离控制论的概念语言。各种闭合理论开始成为填补生物科学与认知科学中重要解释空缺的有力工具。大约在同一时期，帕蒂提出了“语义闭合”（semantic closure）概念。继阿什比之后，他进一步将约束确立为核心解释范畴，并描述了符号约束与物理动力学之间的组织回路：前者被认为编码于DNA序列之中，后者则对应于牛顿力学意义上由状态决定的转移机制。这一思想试图解决冯·诺依曼自复制自动机的实现问题，即说明DNA序列中作为句法规则存在的约束，如何既能构建自身发挥功能的语境，又能解释这一语境。然而，帕蒂的语义闭合理论既没有采用罗森针对自复制自动机提出的理论论证，也没有对其作出反驳。随后，考夫曼受到麦卡洛克–皮茨神经网络模型的启发，提出了基因表达的NK模型。在这一模型与超循环理论（hypercycle）的基础上，考夫曼进一步引入了“催化闭合”（catalytic closure）概念，用以刻画这样一种条件：系统中的每一种分子，要么由外部作为“食物”提供，要么通过由自催化系统内部分子物种所催化的反应合成。考夫曼认为，一旦分子多样性超过某个临界阈值——这与冯·诺依曼提出的“等级阈值”相呼应——催化闭合就极有可能出现，标志着化学反应网络向自催化闭合发生相变。考夫曼后续的研究进一步将催化闭合与热力学做功循环联系起来。莫罗维茨（Morowitz）此前已经提出过类似思想：在一个处于稳态的开放系统中，能量从源流向汇的过程，将使系统内部至少产生一个循环。在考夫曼看来，引入热力学循环的关键在于：产生约束需要做功，而约束反过来又使能量转化为功成为可能。 这些功既可以用于产生更多约束，也可以用于维持系统自身的活动。这一研究简要引用了罗森1991年的著作，其后续发展也与蒙泰维尔和莫西奥的研究方向相呼应（见下文）。考夫曼还借助康德的思想讨论自创生：每一个部分既为了整体而存在，也依赖整体而存在；反过来，整体也为了各个部分而存在，并依赖这些部分而存在。然而，在马图拉纳看来，自创生理论超越了康德的这一思想。自创生系统中的分子相互作用发生于局部，并不需要参照由这些相互作用所构成的整体。正如他所指出的，分子“对自身活动所产生的后果视而不见”。从罗森的理论视角来看，语义闭合与催化闭合虽然存在重要区别——帕蒂强调DNA中的符号规则，而考夫曼则不再要求存在一个中心基因组——但二者仍然具有共同的特征，即在图灵机范式下的可计算性。至少，罗森在对考夫曼《秩序的起源》一书的评论中得出了这一结论。从代谢闭合到约束闭合随着组织闭合理论的发展，不仅提出这些理论的主要研究者开始相互讨论各自的解释，其他学者也开始考察不同闭合理论之间的关系。瓦雷拉的密切合作者约翰·斯图尔特（John Stewart）结合自创生理论以及帕蒂和罗森的研究，提出了如下论题：一个动力学系统是生命有机体，当且仅当它能够产生并解释语义铭刻（semantic inscriptions）。（Stewart, 2000, p. 161）随后，Zaretzky和Letelier（2002）首次展示了自创生与（M, R）系统之间的一种等价关系，[33]使Letelier及其合作者得以进一步发展“代谢闭合”（metabolic closure）概念（Letelier et al., 2003, 2006, 2011）。代谢闭合将时间维度明确引入组织闭合的分析之中，由此重新提出了动力因闭合如何在动力学过程中得以实现的问题。近年来，研究者已经对代谢闭合的一种富有成效的动力学实现方式进行了分析（Yun-Cárcamo et al., 2020），尽管其研究重点在于系统的稳定性，而非闭合本身（见脚注9）。上述不同的闭合理论共同推动了对生物组织的重新刻画，即“约束闭合”（closure of constraints）（Montévil and Mossio, 2015）。在这一理论中，约束被定义为作用于过程、同时在相关时间尺度上保持相对不变的实体。不同约束之间具有相互依赖关系：每一个约束既依赖其他约束得以维持，又参与维持其他约束。研究者认为，与运作闭合类似，约束闭合能够产生生物自主性（Moreno and Mossio, 2015）。这一研究也影响了考夫曼，使其进一步提出三种闭合形式：“约束闭合、做功任务闭合（work task closure）和催化闭合”（Kauffman, 2019, p. 30）。从生命存续到演化创新：闭合的时间维度上述理论发展的重要意义在于，组织闭合的主要解释路径如今逐渐汇聚到一组共同的当代科学问题之上。思想谱系分析表明，每一种闭合理论都试图回答同一个根本问题：一个生命系统如何通过自身的因果活动，产生使其得以持续存在的条件？然而，不同理论所指认的形成闭合的对象并不相同。时间维度的引入，则进一步将讨论的重心从&quot;什么在闭合&quot;转向&quot;闭合如何随时间发挥作用&quot;。近期基于催化闭合与组装理论的研究，考察了自催化闭合与开放式演化（open-ended evolution, OEE）之间的关系，并提供了数值证据，表明闭合不仅与系统多样性的持续增长相关，而且可能是推动这种多样性增长的因果驱动力（Faggian, 2025）。换言之，闭合不再仅仅表现为系统持续存在的条件，还可能成为演化创造性的一个来源。马图拉纳和瓦雷拉、马图拉纳和姆波多齐斯，以及瓦雷拉等人的研究，已经将生物演化谱系的多样性解释为自创生组织的不同结构实现方式。蒙泰维尔和莫西奥（2020）以及罗利（Roli）等人，也在约束闭合的理论框架下对结构变化进行了研究。尽管催化闭合并不等同于自创生或（M, R）系统意义上的组织闭合——因为催化剂本身并非由一个完全闭合的动力因网络所产生——但Faggian（2025）与Yun-Cárcamo等人（2020）的研究进一步支持了这样一种观点：闭合引入了一种独特的时间机制，使系统的组织能够约束并引导其未来的演化可能性。在这一背景下，可行性理论（viability theory）或许能够提供一个有用的数学框架，帮助我们从最基本的层面理解闭合如何随时间发挥作用。考夫曼的自催化集合理论关注的是闭合如何通过相互催化的反应涌现出来，而可行性理论则从另一个角度提出问题：在什么条件下，一个系统能够随着时间演化，始终保持在允许的状态集合之内？可行性理论的核心概念是“可行性核”（viability kernel），即能够使系统在不违反其存续所需约束的情况下继续演化的状态集合。可行性理论并不通过因果蕴涵来定义闭合，而是刻画系统在面对不确定性、扰动以及多种可能的演化轨迹时，仍然能够维持自身存在的条件。由此，研究的重心从“系统自身的原因如何产生”转向“系统在什么条件下能够继续存在”。在这一意义上，可行性理论是对自创生、动力因闭合和约束闭合的补充，而非替代。组织闭合与意义生成然而，在具有组织闭合的系统中，这些存续条件并非彼此独立，而是通过植根于组织动力学的意义生成（sense-making）过程得以实现。意义的涌现历来是生物符号学（biosemiotics）的研究主题。生物符号学认为，生命从根本上是一种符号现象，意义内在于生命组织之中（参见Jesper Hoffmeyer和Claus Emmeche等人的研究）。生物符号学的哲学根源包括皮尔士符号学、冯·于克斯屈尔（von Uexküll）的环世界（Umwelt）理论以及现象学。这些思想基础使生物符号学与自创生理论、生成认知理论及认知生物学具有天然的相容性。然而，另一种理论解释认为，生命组织中存在的并非意义，而是代码。按照这一观点，细胞并非自创生系统，而是能够生成新的有机代码（即基于规则建立的对应关系），并保存已有代码的系统。这类系统被称为“代码创生系统”（codepoietic systems）。对于马图拉纳和瓦雷拉而言，代码这一概念依赖于观察者。与此同时，如何从罗森关系生物学的视角理解代码生物学（code biology）与生物符号学之间的关系，目前仍是一个存在深入理论争论的问题。人工智能与大语言模型：组织闭合还是工程化近似？组织闭合与意义生成之间的关系，对于理解人工智能、机器认知和大语言模型的运作方式具有重要意义。在讨论当代人工智能时，必须认识到，基于Transformer架构的大语言模型并不只是经典意义上的静态符号处理器。近年来发展起来的人工智能架构，已经引入了一些能够部分模拟历史上与闭合相关特征的机制：上下文学习（in-context learning）： 模型无需改变自身参数，便能够在一次对话过程中动态调整行为。智能体系统（agentic systems）： 通过工具调用与环境反馈，引入循环往复的行动–观察回路。持久记忆架构（persistent memory architectures）： 使先前交互中获得的信息能够影响系统的后续行为。基于人类反馈的强化学习（RLHF）： 塑造相对稳定的行为倾向，使模型表现出看似具有目标导向性的行为。这些发展使人工智能系统超越了纯粹的前馈计算，引入了某些形式的运作循环性与适应性调节。然而，这类架构仍然从根本上依赖于外部设定的目标、训练程序、评价标准、计算基础设施以及能量供应。其反馈回路并不能重新生成使这些回路得以运行的约束，也不能自行生产维持自身持续存在的条件。在这些系统中，形成循环的是信息流、策略更新和状态转移，而不是那些使系统构成自主统一体的动力因之间的相互生产。因此，尽管当代大语言模型可能表现出日益复杂的自我修改、记忆整合与适应性行为，但在本文的理论框架下，这些特征更适合被理解为对组织闭合的工程化近似，而非组织闭合本身的实现。此外，近年来一些具有神经生物学基础的语言模型（Martin, 2020; Murphy, 2025），也为以下观点提供了支持：当前的大语言模型缺乏内生语义奠基（endogenous semantic grounding），而这种语义奠基在构成上依赖于生物系统的因果组织，而非单纯的句法计算。因此，在作者看来，大语言模型乃至更一般的算法程序，仍然是以计算为媒介的他律性（heteronomy）系统，而非能够实现自创生、构成性自主或内在意义生成的组织闭合系统。组织闭合的思想谱系与统一解释框架本文旨在通过思想谱系的概念分析，追溯组织闭合各种理论解释的起源，涵盖数理逻辑、一阶与二阶控制论、一般系统理论、热力学、代谢理论、关系生物学以及认知生物学（表2）。谱系分析表明，这些概念并非彼此独立的解释原则，而是对同一种复杂生物物理现象的不同形式化解释。这一现象正是组织闭合，也呼应了格雷戈里·贝特森（Gregory Bateson, 1978）所说的“联结万物的模式”（the pattern which connects）。组织闭合也可以被理解为“怪圈”（strange loop）在生物物理层面的对应物，这令人联想到道格拉斯·霍夫施塔特（Douglas Hofstadter）的相关分析。不过，需要注意的是，怪圈是一种跨越不同描述层次的、形式与认识论意义上的自指概念，其思想来源包括哥德尔不完备性定理、埃舍尔的递归绘画以及巴赫的递归音乐结构。相比之下，组织闭合关注的是物理系统（生命体）中动力因之间的因果闭合。尽管二者存在这一根本区别，但它们都可以追溯到自指这一共同的思想源头表2： 塑造组织闭合当代解释框架的关键思想谱系及其理论贡献本文采用的思想谱系研究路径，为不同组织闭合理论的分类提供了一套标准（表3）。此外，这一研究路径还揭示了贯穿不同理论的共同思想主线，为考察它们之间的等价关系提供了线索：这些理论在哪些方面相似，又在哪些方面存在差异？它们之间，以及它们与其他相关理论之间，具有怎样的概念联系与数学联系[34]？近期研究已经开始借助图论方法探索不同组织闭合理论之间的等价关系（Brown and Vittadello, 2025）。然而，这些研究往往尚未充分厘清组织闭合本身的内涵，以及其历史来源与理论解释的多样性。正如Chemero和Turvey（2008）所强调的，对组织闭合及其建模方法的可靠理解，最终必须建立在能够识别闭合何时实际发生的基础之上。[35][34]这些原理的典型例子包括超循环（Eigen and Schuster, 1979）、化学体（chemoton）（Gánti, 2003），以及自生体（autogen）——一个在自组织（自催化）与结构性自组装之间呈现出约束耦合的统一系统——这表明这种约束耦合本身具有目的动力学的性质（Deacon, 2021）。例如，考夫曼认为自催化集合与自生体十分相似（Kauffman, 2021），与自创生相一致，并体现为一种独特的&quot;约束闭合&quot;（Kauffman, 2019）。相比之下，帕蒂则对自生体作为生命系统可行模型的理论合理性提出了质疑（Pattee, 2021）。[35]这一本体论与认识论问题，在当代设计人工自主系统的尝试中显得尤为突出。仔细审视这些系统可以发现，某种程度的他律性通常已嵌入设计过程本身，因为人类设计者不可避免地引入外部约束与规范性选择，而这些从根本上塑造了系统的组织。此外，当分析被转移到模型最初设定之外的其他描述层次时，关于是否真正实现了组织闭合的疑问便会反复浮现。鉴于分子结构与热力学相互作用已经体现出受约束自主性的原初形式，物理化学领域或许能为化解这些含混提供一个有前景的经验起点。当前构建类生命框架或化学具身认知系统的工程实践，直接受益于这些内在属性；若能更深入地切入本文所讨论的理论与谱系问题，这些实践也将获得进一步的明晰（Deplazes-Zemp, 2016; Bich and Frick, 2018; Stano and Damiano, 2023）。表3：不同组织闭合理论的分类标准最后，通过上述思想谱系的重构，本文得以将组织闭合的理论内涵归纳为四个相互补充的维度：其物理–因果结构、其认识论意涵、其对生物组织与生命主体经验的解释价值，以及其对合成生物学与认知科学未来研究的意义。物理–因果定义从根本上说，组织闭合是动力因之间的循环蕴涵关系：这些动力因相互生产、相互再生，同时维持系统自身的边界条件。不同于只有在外部梯度持续存在时才能维持的暂态自组织过程，具有组织闭合的系统能够主动维持并重建使自身得以持续存在的约束。这类系统对外部物质流与能量流保持开放，但维持其自身存在所必需的因果角色，却是在系统内部产生并不断重构的。认识论意涵仅凭句法规则或状态决定的模型，无法完整刻画这一因果组织方式。组织闭合要求不同因果角色之间形成内生的蕴涵关系，因而涉及动力因、质料因与目的因之间的动态相互作用。在作者看来，这超出了牛顿力学与图灵意义上的计算所能提供的描述范围，意味着在两个层面上突破传统理论框架：一是希尔伯特纲领，二是对丘奇论题的强解释。生命系统体现了一种无法通过算法描述穷尽刻画的因果架构。其语义性、自主性与预期性，无法仅从外部施加的规则或固定的状态转移结构中推导出来（Rosen, 1991b; Varela, 2000; Louie, 2009）。理论解释价值组织闭合为区分生命系统与非生命系统提供了一个具有理论依据的判据，并有望成为判定生命的必要且充分条件。它推广了贝尔纳的“内环境”概念，同时阐明了为什么仅凭物理秩序、热力学开放性或信息反馈，尚不足以解释生物组织（Rosen, 1991b; Varela, 2000; Louie, 2009）。无论是理解、重现还是干预生命现象，从最小人工细胞和湿件系统，到生态系统乃至盖亚尺度的生命过程，都需要将组织闭合纳入理论考量。从这一视角来看，组织闭合可以被理解为贝特森所谓“联结万物的模式”背后的因果架构，为理解生命、心智与有组织的能动性之间的连续性奠定基础。未来方向：合成生物学与认知科学本文对组织闭合思想谱系的梳理，也为未来研究开辟了若干方向。首先，它为当前在湿件系统（wetware systems）中构建最小生物自主性的尝试提供了概念基础，例如能够维持内生因果角色的原细胞模型和化学具身网络。这些合成实验平台使研究者能够探索可能在前生命条件下出现的原初闭合形式，例如催化回路与代谢回路，同时检验这些回路在何种条件下能够共同形成组织闭合所特有的动力因内部蕴涵关系。在这一意义上，组织闭合为理解最小生命、合成细胞与化学具身认知领域的实验进展提供了具有理论依据的解释框架。近年来，关于最小湿件架构的理论与实验研究已经开始探索这些可能性，初步揭示了化学具身系统如何实现早期形式的因果性自我维持（Stano and Damiano, 2023; Rubin et al., 2024, 2025; Damiano et al., 2026）。其次，本文提出的理论解释直接关联认知科学与人工智能领域的当前争论。随着基于Transformer架构的语言模型等大规模计算系统展现出日益复杂的能力，关于意义、理解与解释本质的问题，再次成为亟待回应的理论挑战。从组织闭合的视角来看，这些系统尽管表现出令人瞩目的能力，却仍然缺乏生物自主性所要求的内生因果组织：其功能架构并非由系统内部生成，而是由外部设定的目标、训练程序与约束所规定，因而仍然具有他律性。因此，组织闭合不仅为评估认知计算模拟的能力与局限提供了一个独特的判据，也为阐明生命、心智与有组织的能动性之间的连续性提供了理论框架。最后，这一框架指向了一个更为广阔的研究议程：如何系统地比较计算、动力学、代谢与生态等不同形式的因果组织（Stano and Damiano, 2023; Rubin et al., 2025）？在何种条件下，人工系统虽然没有真正实现组织闭合，却能够接近、近似或模拟组织闭合的某些特征？这一研究纲领不仅有助于推动合成生物学与人工生命的发展，也将深化认知科学的概念基础，为未来从歧义与逻辑悖论出发，进一步探索自主性与意义生成问题奠定基础。参考文献[1] Ashby W. R. (1952). Design for a Brain: The Origin of Adaptive Behavior. Plenum Press, New York: Hoboken: J. Wiley.[2] Ashby W. R. (1958). An Introduction to Cybernetics. London: Chapman and Hall.[3] Ashby W. R. (1962a). “ Principles of the self-organizing system ” in Principles of Self-Organization: Transactions of the University of Illinois Symposium. eds. Zopf G. W. von Foerster H. ( London, UK: Pergamon Press ), 255–278.[4] Ashby W. R. (1962b). “ The self-reproducing system,” in Aspects of the Theory of Artificial Intelligence, eds. Muses C. A. McCulloch W. S. ( New York ), 9–19.[5] Astorga E. F. S. Letelier J. C. (2026). Anticipation and structural coupling: two sides of the same coin. Phil. Sci. Archive, preprint n. 29005. Available online at: https://philsci-archive.pitt.edu/29005/[6] Atlan H. (1972a). Du bruit comme principe d’auto-organisation. Communications 18, 21–36. doi: 10.3406/comm.1972.1256[7] Atlan H. (1972b). L’organisation biologique et la théorie de l’information. Paris: Hermann.[8] Aubin J.-P. (2009). Viability Theory. Boston: Birkhäuser.[9] Bailly F. Longo G. (2009). Biological organization and anti-entropy. J. Biol. Syst. 17, 63–96. doi: 10.1142/s0218339009002715[10] Bailly F. Longo G. (2011). Mathematics and the natural Sciences: the Physical Singularity of life. Singapore: Imperial College Press.[11] Barbieri M. (2012). Codepoiesis–the deep logic of life. Biosemiotics 5, 297–299. doi: 10.1007/s12304-012-9162-4[12] Barbieri M. (2018). What is code biology? Biosystems 164, 1–10. doi: 10.1016/j.biosystems.2017.10.005,[13] Barinaga M. (2003). Studying the well-trained mind. Science 302, 44–46. doi: 10.1126/science.302.5642.44,[14] Bateson G. (1978). The pattern which connects. Co-Evolution Quarterly, Summer 1978, 18, 4–15.[15] Bateson G. (1979). Mind and Nature: A Necessary Unity. New York: Bantam Books.[16] Ben-David S. Hrubeš P. Moran S. Shpilka A. Yehudayoff A. (2019). Learnability can be undecidable. Nat. Mach. Intell. 1, 44–48. doi: 10.1038/s42256-018-0002-3[17] Bernard C. (1850). Lectures on the Phenomena of life common to Animals and Plants. Paris: Thomas.[18] Bich L. Frick R. (2018). Synthetic modelling of biological communication: a theoretical and operational framework for the investigation of minimal life and cognition. Complex Syst. 27, 267–287. doi: 10.25088/ComplexSystems.27.3.267[19] Bich L. Damiano L. (2008). “ Order in the nothing: autopoiesis and the organizational characterization of the living,” in Physics of Emergence and Organization, (Singapore: World Scientific ), 339–369.[20] Brenner S. (2012). Life’s code script. Nature 482: 461. doi: 10.1038/482461a,[21] Brown E. Vittadello S. T. (2025). Studying organisational closure in biological systems with process-enablement graphs. Biosystems 257: 105567. doi: 10.1016/j.biosystems.2025.105567,[22] Cannon W. B. (1929). Organization for physiological homeostasis. Physiol. Rev. 9, 399–431. doi: 10.1152/physrev.1929.9.3.399[23] Castelvecchi D. (2019). Machine learning comes up against unsolvable problem. Nature 565: 277.[24] Casti J. Karlqvist A. (1989). Newton to Aristotle: Toward a Theory of Models for Living Systems. Boston: Birkhäuser.[25] Chemero A. Turvey M. T. (2008). Autonomy and hypersets. Biosystems 91, 320–330. doi: 10.1016/j.biosystems.2007.05.010,[26] Chu D. Ho W. K. (2006). A category theoretical argument against the possibility of artificial life: Robert Rosen’s central proof revisited. Artif. Life 12, 117–134. doi: 10.1162/106454606775186392,[27] Church A. (1936). A note on the Entscheidungsproblem. J. Symb. Log. 1, 40–41. doi: 10.2307/2269326[28] Conant R. C. Ashby W. R. (1970). Every good regulator of a system must be a model of that system. Int. J. Syst. Sci. 1, 89–97. doi: 10.1080/00207727008920220[29] Damiano L. (2012). Co-emergences in life and science: a double proposal for biological emergentism. Synthese 185, 273–294. doi: 10.1007/s11229-010-9725-3[30] Damiano L. Fleres A. Roli A. Stano P. (2026). Wetware network-based AI: a chemical approach to embodied cognition for robotics and artificial intelligence. Front. Robot. AI 12:1694338. doi: 10.3389/frobt.2025.1694338,[31] Davies D. (1959). Mechanization of thought processes. Nature 183, 225–226. doi: 10.1038/183225a0[32] Danielli J. F. (Ed.) (1969). Summer Colloquium in Theoretical Biology. Colorado: Fort Collins Report No. NASA-CR-107865. https://ntrs.nasa.gov/citations/19700009193[33] Deacon T. W. (2021). How molecules became signs. Biosemiotics 14, 537–559. doi: 10.1007/s12304-021-09453-9[34] Deplazes-Zemp A. (2016). Artificial cell research as a field that connects chemical, biological and philosophical questions. Chimia (Aarau). 70, 443–448. doi: 10.2533/chimia.2016.443[35] Di Paolo E. Thompson E. Beer R. (2022). Laying down a forking path: tensions between enaction and the free energy principle. Philos. Mind Sci. 3. doi: 10.33735/phimisci.2022.9187[36] Dupuy J.-P. (2009). On the Origins of Cognitive Science: The Mechanization of the mind. Boston: MIT Press.[37] Eigen M. Schuster P. (1979). The Hypercycle. A Principle of Natural Self-Organization. Berlin: Springer.[38] Faggian M. (2025). From correlation to causation: unraveling the impact of closure on open-ended evolution within the Kauffman model. Biosystems 257: 105574. doi: 10.1016/j.biosystems.2025.105574,[39] Fontana W. Buss L. W. (1994). “The arrival of the fittest”: toward a theory of biological organization. Bull. Math. Biol. 56, 1–64. doi: 10.1007/bf02458289[40] Franchi S. Güzeldere G. Minch E. (1995). Interview with Heinz von Foerster. Stanf. Humanit. Rev. 4, 288–307.[41] Friston K. (2013). Life as we know it. J. R. Soc. Interface 10: 20130475. doi: 10.1098/rsif.2013.0475,[42] Froese T. (2010). From cybernetics to second-order cybernetics: a comparative analysis of their central ideas. Constr. Found. 5, 75–85.[43] Froese T. (2011). From second-order cybernetics to enactive cognitive science: Varela’s turn from epistemology to phenomenology. Syst. Res. Behav. Sci. 28, 631–645. doi: 10.1002/sres.1116[44] Gánti T. (2003). Chemoton Theory: Theory of living Systems. Springer New York, NY: Springer Science &amp; Business Media.[45] Gisin N. (2020). Mathematical languages shape our understanding of time in physics. Nat. Phys. 16, 114–116. doi: 10.1038/s41567-019-0748-5[46] Gödel K. (1931). Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. Monatsh. Math. Phys. 38, 173–198.[47] Hayward J. W. Varela F. (1992). Gentle Bridges: Conversations with the Dalai Lama on the Sciences of Mind. Boston: Shambhala Publications.[48] Heims S. J. (1991). The Cybernetics Group. Cambridge, MA: MIT Press.[49] Hilbert D. Ackermann W. (1928). Grundzüge der theoretischen logik. Berlin: J. Springer.[50] Hofmeyr J.-H. S. (2007). “ The biochemical factory that autonomously fabricates itself: a systems biological view of the living cell,” in Systems Biology, (Amsterdam: Elsevier ), 217–242.[51] Hofstadter D. R. (1979). Gödel, Escher, Bach: an eternal golden braid. New York: Basic Books.[52] Howe R. H. von Foerster H. (1975). Introductory comments to Francisco Varela’s calculus for self-reference. Int. J. Gen. Syst. 2, 1–3. doi: 10.1080/03081077508960827[53] Kauffman S. (1969). Homeostasis and differentiation in random genetic control networks. Nature 224, 177–178. doi: 10.1038/224177a0,[54] Kauffman S. (1971). Cellular homeostasis, epigenesis and replication in randomly aggregated macromolecular systems. J. Cybern. 1, 71–96. doi: 10.1080/01969727108545830[55] Kauffman S. (1986). Autocatalytic sets of proteins. J. Theor. Biol. 119, 1–24. doi: 10.1016/s0022-5193(86)80047-9,[56] Kauffman S. A. (1990). The Sciences of Complexity and “Origins of order.” PSA: Proceedings of the Biennial Meeting of the Philosophy of Science Association. Cambridge, UK: Cambridge University Press, 299–322.[57] Kauffman S. (1995). At Home in the Universe: The Search for the Laws of Self-Organization and Complexity. London: Oxford University Press.[58] Kauffman S. (1996). Autonomous agents, self-constructing biospheres, and science. Complexity 2, 16–17. doi: 10.1002/(sici)1099-0526(199611/12)2:2&lt;&gt;3.0.co;2-l[59] Kauffman S. (2000). Investigations. New York: Oxford University Press.[60] Kauffman S. (2019). A World beyond Physics: the Emergence and Evolution of life. London: Oxford University Press.[61] Kauffman S. (2020). Answering Schrödinger’s “What Is Life?”. Entropy 22: 815. doi: 10.3390/e22080815[62] Kauffman S. (2021). Autogen is a Kantian whole in the non-entailed world. Biosemiotics 14, 569–572. doi: 10.1007/s12304-021-09466-4[63] Kauffman L. H. Varela F. (1980). Form dynamics. J. Soc. Biol. Struct. 3, 171–206.[64] Kiverstein J. Kirchhoff M. D. Froese T. (2022). The problem of meaning: the free energy principle and artificial agency. Front. Neurorobot. 16: 844773. doi: 10.3389/fnbot.2022.844773[65] Kleene S. C. (1956). “ Representation of events in nerve nets and finite automata ” in Automata Studies. eds. Shannon C. E. McCarthy J. ( Princeton: Princeton University Press ), 3–41.[66] Kleene S. C. (1967). Mathematical Logic. New York: John Wiley &amp; Sons.[67] Klir G. (1978) in Applied general Systems Research: recent Developments and Trends, ed. Klir G. J. ( New York: Springer Science &amp; Business Media ).[68] Lane P. A. (2024). Robert Rosen’s relational biology theory and his emphasis on non-algorithmic approaches to living systems. Mathematics 12: 3529. doi: 10.3390/math12223529[69] Letelier J.-C. Cárdenas M. L. Cornish-Bowden A. (2011). From L’Homme machine to metabolic closure: steps towards understanding life. J. Theor. Biol. 286, 100–113. doi: 10.1016/j.jtbi.2011.06.033,[70] Letelier J. C. Marın G. Mpodozis J. (2003). Autopoietic and (M, R) systems. J. Theor. Biol. 222, 261–272. doi: 10.1016/S0022-5193(03)00034-1,[71] Letelier J.-C. Soto-Andrade J. Abarzua F. G. Cornish-Bowden A. Cárdenas M. L. (2006). Organizational invariance and metabolic closure: analysis in terms of (M, R) systems. J. Theor. Biol. 238, 949–961. doi: 10.1016/j.jtbi.2005.07.007,[72] Lettvin J. Y. Maturana H. R. McCulloch W. S. Pitts W. H. (1959). What the frog’s eye tells the frog’s brain. Proc. IRE 47, 1940–1951. doi: 10.1109/JRPROC.1959.287207[73] Löfgren L. (1968). An axiomatic explanation of complete self-reproduction. Bull. Math. Biophys. 30, 415–425. doi: 10.1007/bf02476604[74] Löfgren L. (1974). A review of: dynamical system theory in biology, by Robert Rosen. Wiley-Interscience, New York, 1970. 302 pp. Int. J. Gen. Syst. 1, 78–79.[75] Louie A. H. (2007). A living system must have noncomputable models. Artif. Life 13, 293–297. doi: 10.1162/artl.2007.13.3.293,[76] Louie A. H. (2009). More than life itself: A synthetic Continuation in Relational Biology. Berlin, Boston: De Gruyter.[77] Louie A. H. (2012). Anticipation in (M,R)-systems. Int. J. Gen. Syst. 41, 5–22. doi: 10.1080/03081079.2011.622088[78] Louie A. H. (2020). Relational biology and Church’s thesis. Biosystems 197: 104179. doi: 10.1016/j.biosystems.2020.104179,[79] Luisi P. L. (2014). A new start from ground zero? Orig. Life Evol. Biosph. 44, 303–306. doi: 10.1007/s11084-014-9386-1,[80] Margulis L. (1997). “ Big trouble in biology: physiological autopoiesis versus mechanistic neo-Darwinism,” in Slanted Truths, eds. Margulis L. Sagan ( New York: Springer ), 265–282.[81] Margulis L. Sagan D. (1986). Microcosmos: Four Billion Years of Evolution from Our Microbial Ancestors. Los Angeles: University of California Press.[82] Martin A. E. (2020). A compositional neural architecture for language. J. Cogn. Neurosci. 32, 1407–1427. doi: 10.1162/jocn_a_01552,[83] Maturana H. (1969). “ Neurophysiology of cognition,” in Cognition: A Multiple View, ed. Garvin P. ( New York: Spartan Books ), 3–23.[84] Maturana H. (1970). Biology of Cognition. Urbana: Biological Computer Laboratory, University of Illinois.[85] Maturana H. (1975). The organization of the living: a theory of the living organization. Int. J. Man-Mach. Stud. 7, 313–332. doi: 10.1016/s0020-7373(75)80015-0[86] Maturana H. (1980). “ Autopoiesis: reproduction, heredity and evolution,” in Autopoiesis, Dissipative Structures and Spontaneous social Orders, AAAS Selected Symposium 55, (Boulder, Colorado: Westview Press ), 45–79.[87] Maturana H. R. (1983). Comment on “short articles on unsolved problems: all things are full of gods—or information by Fedanzo.”. J. Soc. Biol. Struct. 6, 155–159. doi: 10.1016/S0140-1750(83)80013-X[88] Maturana H. (2002). Autopoiesis, structural coupling and cognition: a history of these and other notions in the biology of cognition. Cybern. Hum. Knowing 9, 5–34.[89] Maturana H. Mpodozis J. (1991). The origin of species by means of natural drift. Rev. Chil. Hist. Nat. 73, 261–310.[90] Maturana H. R. Poerksen B. (2004). From Being to Doing: The Origins of the Biology of Cognition. Heidelberg: Carl-Auer Verlag.[91] Maturana H. Paucar-Caceres A. Harnden R. (2011). Preface to the second edition of “De Máquinas y Seres Vivos - autopoiesis: La organización de lo vivo” by Humberto Maturana. Syst. Res. Behav. Sci. 28, 583–600.[92] Maturana H. Varela F. (1973). De Máquinas y Seres Vivos: Una teoría sobre la organización biológica. Santiago de Chile: Universidad.[93] Maturana H. R. Varela F. J. (1987). Tree of Knowledge: The Biological Roots of Human Understanding. New York: Shambhala.[94] Maturana H. Varela F. (2024). L’albero della conoscenza. Le radici biologiche della conoscenza umana. Milan: La sfida della complessità.[95] McCulloch W. S. (1965). Embodiments of Mind. Boston: MIT Press.[96] McCulloch W. S. (1974). Recollections of the many Sources of Cybernetics ASC Forum, 5–16.[97] McCulloch W. S. Pitts W. (1943). A logical calculus of the ideas immanent in nervous activity. Bull. Math. Biophys. 5, 115–133.[98] Miller W. B. Jr. Baluška F. Reber A. S. Slijepčević P. (2025). Biological mechanisms contradict AI consciousness: the spaces between the notes. Biosystems 247: 105387. doi: 10.1016/j.biosystems.2024.105387[99] Montévil M. Mossio M. (2015). Biological organisation as closure of constraints. J. Theor. Biol. 372, 179–191. doi: 10.1016/j.jtbi.2015.02.029,[100] Montévil M. Mossio M. (2020). The identity of organisms in scientific practice: integrating historical and relational conceptions. Front. Physiol. 11: 611. doi: 10.3389/fphys.2020.00611,[101] Moreno A. Mossio M. (2015). Biological Autonomy: A Philosophical and Theoretical Enquiry. Dordrecht: Springer Netherlands.[102] Morowitz H. J. (1968). Energy Flow in Biology: Biological Organization as a Problem in Thermal Physics. New York: Academic Press.[103] Mossio M. Longo G. Stewart J. (2009). A computable expression of closure to efficient causation. J. Theor. Biol. 257, 489–498. doi: 10.1016/j.jtbi.2008.12.012,[104] Mossio M. Montévil M. Longo G. (2016). Theoretical principles for biology: organization. Prog. Biophys. Mol. Biol. 122, 24–35. doi: 10.1016/j.pbiomolbio.2016.07.005,[105] Mpodozis J. (2022). Natural drift: a minimal theory with maximal consequences. Constr. Found. 18, 94–101.[106] Murphy E. (2025). ROSE: a universal neural grammar. Cogn. Neurosci. 16, 49–80. doi: 10.1080/17588928.2025.2523875,[107] Nadin M. (2010). Anticipation and dynamics: Rosen’s anticipation in the perspective of time. Int. J. Gen. Syst. 39, 3–33. doi: 10.1080/03081070903453685[108] Pask G. (1996). Heinz von Foerster’s self organization, the progenitor of conversation and interaction theories. Syst. Res. 13, 349–362. doi: 10.1002/(sici)1099-1735(199609)13:3&lt;&gt;3.0.co;2-g[109] Pattee H. H. (1982). “ Cell psychology: an evolutionary approach to the symbol-matter problem,” in Laws, Lang Life, eds. Pattee H. H. Rączaszek-Leonardi J. ( Dordrecht: Springer Netherlands ), 165–179.[110] Pattee H. H. (2007). Laws, constraints, and the modeling relation–history and interpretations. Chem. Biodivers. 4, 2272–2295. doi: 10.1002/cbdv.200790187,[111] Pattee H. H. (2008). Physical and functional conditions for symbols, codes, and languages. Biosemiotics 1, 147–168. doi: 10.1007/s12304-008-9012-6[112] Pattee H. H. (2021). Symbol grounding precedes interpretation. Biosemiotics 14, 561–568. doi: 10.1007/s12304-021-09458-4[113] Penrose R. (1990). Précis of the emperor’s new mind: concerning computers, minds, and the laws of physics. Behav. Brain Sci. 13, 643–655. doi: 10.1017/S0140525X00080675[114] Piaget J. (1967). Biologie et connaissance; essai sur les relations entre les regulations organiques et les processus cognitifs. Paris: Gallimard.[115] Prigogine I. Nicolis G. (1967). On symmetry-breaking instabilities in dissipative systems. J. Chem. Phys. 46, 3542–3550. doi: 10.1063/1.1841255[116] Ramstead M. J. D. Badcock P. B. Friston K. J. (2018). Answering Schrödinger’s question: a free-energy formulation. Phys Life Rev 24, 1–16. doi: 10.1016/j.plrev.2017.09.001,[117] Rashevsky N. (1933). Outline of a physico-mathematical theory of excitation and inhibition. Protoplasma 20, 42–56. doi: 10.1007/BF02674811[118] Rashevsky N. (1938). Mathematical Biophysics: Physico-Mathematical Foundations of Biology. New York: Dover Publictions.[119] Rashevsky N. (1939). On the so called plasticity of the central nervous system. Bull. Math. Biophys. 1, 93–94. doi: 10.1007/BF02478107[120] Rashevsky N. (1940). An approach to the mathematical biophysics of biological self-regulation and of cell polarity. Bull. Math. Biophys. 2, 15–25. doi: 10.1007/BF02478028[121] Rashevsky N. (1954). Topology and life: in search of general mathematical principles in biology and sociology. Bull. Math. Biophys. 16, 317–348. doi: 10.1007/BF02484495[122] Rashevsky N. (1956). The geometrization of biology. Bull. Math. Biophys. 18, 31–56. doi: 10.1007/bf02477842[123] Reyzin L. (2019). Unprovability comes to machine learning. Nature 565, 166–167. doi: 10.1038/d41586-019-00012-4,[124] Rodriguez-Vergara F. Husbands P. (2026). Is every cognitive phenomenon computable? Mathematics 14: 535. doi: 10.3390/math1403053[125] Roli A. Patra S. Kauffman S. (2025). The creation of information: how evolution generates novel improvisations in the biosphere. Interface Focus 15: 20250038. doi: 10.1098/rsfs.2025.0038[126] Rosen R. (1958). A relational theory of biological systems. Bull. Math. Biophys. 20, 245–260. doi: 10.1007/bf02478302[127] Rosen R. (1959). On a logical paradox implicit in the notion of a self-reproducing automation. Bull. Math. Biophys. 21, 387–394. doi: 10.1007/bf02477897[128] Rosen R. (1962). Church’s thesis and its relation to the concept of realizability in biology and physics. Bull. Math. Biophys. 24, 375–393. doi: 10.1007/BF02477996,[129] Rosen R. (1964). The Gibbs’ paradox and the distinguishability of physical systems. Philos. Sci. 31, 232–236. doi: 10.1086/288005[130] Rosen R. (1970). Dynamical System Theory in Biology: Stability Theory and its Applications. New York: Wiley-Interscience.[131] Rosen R. (1971). Some realizations of (M, R)-systems and their interpretation. Bull. Math. Biophys. 33, 303–319. doi: 10.1007/BF02476776,[132] Rosen R. (1972a). On the relation between structural and functional descriptions of biological systems. Int. J. Neurosci. 3, 107–111. doi: 10.3109/00207457209147630,[133] Rosen R. (1972b). “ Some relational cell models: the metabolism-repair systems,” in Foundations of Mathematical Biology: Cellular Systems, ed. Rosen R. ( New York: Elsevier ), 217–253.[134] Rosen R. (1973). On the dynamical realization of (M, R)-systems. Bull. Math. Biol. 35, 1–9. doi: 10.1007/BF02558788,[135] Rosen R. (1977). Review on “stability and origin of biological information” by I. R. Miller. The University of Chicago Press. Q. Rev. Biol. 52, 73–74.[136] Rosen R. (1978c). Fundamentals of Measurement and Representation of Natural Systems. New York: North-Holland.[137] Rosen R. (1978a). “ Biology and systems research: an overview,” in Applied General Systems Research: Recent Developments and Trends, ed. Klir G. J. ( Boston: Springer ), 489–510. doi: 10.1007/978-1-4757-0555-3_37[138] Rosen R. (1978b). Review of: self-organization in nonequilibrium systems, by G. Nicolis and I. Prigogine, Jhon Wiley, New York, 1977, 491 pp. Int. J. Gen. Syst. 4, 266–269. doi: 10.1080/03081077808960692,[139] Rosen R. (1979). Sixth annual Ludwig von Bertalanffy memorial lecture. Behav. Sci. 24, 238–249. doi: 10.1002/bs.3830240403[140] Rosen R. (1985a). Anticipatory Systems: Philosophical, Mathematical and Methodological Foundations. Boston: Pergamon Press.[141] Rosen R. (1985b). “ Information and cause,” in Information Processing in Biological Systems, eds. Mintz S. L. Perlmutter A. ( Boston: Springer ), 31–54.[142] Rosen R. (1985c). “ Order and disorder in biological control systems,” in Thermodynamics and Regulation of Biological Processes, eds. Lamprecht I. Zotin A. I. (Boston: De Gruyter ), 205–212.[143] Rosen R. (1985d). “ Organisms as causal systems which are not mechanisms: an essay into the nature of complexity,” in Theoretical Biology and Complexity, (Orlando, FL: Academic Press ), 165–203.[144] Rosen R. (1985e). Second W. Ross Ashby memorial lecture 1984. The Physics of Complexity. Syst. Res. 2, 171–175. doi: 10.1002/sres.3850020211[145] Rosen R. (1986). “ The physics of complexity,. Ashby memorial lecture ” in Power, Autonomy, Utopia: New Approaches toward Complex Systems. ed. Trappl R. ( New York and London: Plenum Press ), 35–42. doi: 10.1007/978-1-4613-2225-2_3[146] Rosen R. (1988). Complexity and information. J. Comput. Appl. Math. 22, 211–218. doi: 10.1016/0377-0427(88)90401-3[147] Rosen R. (1991a). Beyond dynamical systems. J. Soc. Biol. Struct. 14, 217–220. doi: 10.1016/0140-1750(91)90337-P[148] Rosen R. (1991b). Life itself: a Comprehensive Inquiry into the Nature, origin, and Fabrication of life. New York: Columbia University Press.[149] Rosen R. (1991c). “ What can we know? ” in Beyond Belief: Randomness, Prediction and Explanation in Science, eds. Casti J. Karlqvist A. ( Boca Raton: CRC Press ), 1–13.[150] Rosen R. (1994). Review of: the origins of order: self-organization and selection in evolution, by Stuart a. Kauffman. Oxford university press, New York, 1993. xviii + 709 pp. Bull. Math. Biol. 56, 999–1003.[151] Rosen R. (1999). Essays on Life Itself. New York: Columbia University Press.[152] Rosen R. (2006). Autobiographical reminiscences of Robert Rosen. Axiomathes 16, 1–23. doi: 10.1007/s10516-006-0001-6[153] Rosen J. (2022). Robert Rosen’s anticipatory systems theory: the science of life and mind. Mathematics 10: 4172. doi: 10.3390/math10224172[154] Rosenblatt F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. Psychol. Rev. 65, 386–408. doi: 10.1037/h0042519[155] Rosenblueth A. Wiener N. Bigelow J. (1943). Behavior, purpose and teleology. Philos. Sci. 10, 18–24. doi: 10.1086/286788[156] Rubin S. (2017). From the cellular standpoint: is DNA sequence genetic ‘information’? Biosemiotics 10, 247–264. doi: 10.1007/s12304-017-9303-x[157] Rubin S. (2022). Is natural drift a mechanism? Constr. Found. 18, 112–114.[158] Rubin S. (2023). Cartography of the multiple formal systems of molecular autopoiesis: from the biology of cognition and enaction to anticipation and active inference. Biosystems 230: 104955. doi: 10.1016/j.biosystems.2023.104955,[159] Rubin S. Crucifix M. (2021). Earth’s complexity is non-computable: the limits of scaling laws, nonlinearity and chaos. Entropy (Basel, Switzerland) 23: 915. doi: 10.3390/e23070915,[160] Rubin S. Crucifix M. (2022). Taking the Gaia hypothesis at face value. Ecol. Complex. 49: 100981. doi: 10.1016/j.ecocom.2022.100981[161] Rubin S. Parr T. Da Costa L. Friston K. (2020). Future climates: Markov blankets and active inference in the biosphere. J. R. Soc. Interface 17: 202005. doi: 10.1098/rsif.2020.0503[162] Rubin S. Stano P. Roli A. Damiano L. (2024). Sense-Making in Embodied AI. Towards Autopoietic Chemical AI. Proceedings of the 28th World Multi-Conference on Systemics, Cybernetics and Informatics International Institute of Informatics and Systemics. 10–13[163] Rubin S. Stano P. Roli A. Damiano L. (2025). “ Steps to chemically embodied cognition,” in Artificial Life and Evolutionary Computation, eds. Carletti T. Njougouo T. Tuci E. ( Cham: Springer ), 84–97. doi: 10.1007/978-3-031-93631-9_7[164] Rubin S. Veloz T. Maldonado P. (2021). Beyond planetary-scale feedback self-regulation: Gaia as an autopoietic system. Biosystems 199: 104314. doi: 10.1016/j.biosystems.2020.104314,[165] Schrödinger E. (1945). What is Life?: The Physical Aspect of the Living Cell. London: The University Press.[166] Shannon C. E. (1948). A mathematical theory of communication. Bell Syst. Tech. J. 27, 379–423. doi: 10.1002/j.1538-7305.1948.tb01338.x[167] Spencer-Brown G. (1969). Laws of form. London: Allen and Unvvin.[168] Stano P. Damiano L. (2023). Synthetic cell research: is technical progress leaving theoretical and epistemological investigations one step behind? Front. Robot. AI 10: 1143196. doi: 10.3389/frobt.2023.1143196,[169] Stewart J. (2000). From autopoiesis to semantic closure. Ann. N. Y. Acad. Sci. 901, 155–162. doi: 10.1111/j.1749-6632.2000.tb06275.x,[170] Thom R. (1986). Review of “theoretical biology and complexity. Three essays on the natural philosophy of complex systems” edited by Robert Rosen. Academic press, Orlando. Q. Rev. Biol. 61, 245–246.[171] Thom R. (1988). Esquisse d’une sémiophysique: Physique aristotélicienne et théorie des catastrophes. Paris: InterEditions.[172] Thompson W. I. (1987). Gaia, a Way of Knowing: Political Implications of the New Biology. New York: Lindisfarne Press.[173] Thompson W. I. (1991) in Gaia 2: Emergence. The New Science of Becoming, ed. Thompson W. I. ( New York: Lindisfarne Press ).[174] Thompson E. (2010). Mind in Life: Biology, Phenomenology, and the Sciences of Mind. Harvard: Harvard University Press.[175] Trappl R. (Ed.) (1986). Power, Autonomy, Utopia: New Approaches toward Complex Systems. New York and London: Plenum Press.[176] Turing A. M. (1936). On computable numbers, with an application to the Entscheidungsproblem. J. Math 58: 5.[177] Turing A. (1952). The chemical bases of morphogenesis. Philosophical Transactions of the Royal Society of London, Series, Biological Sciences 237, 37–72. doi: 10.1098/rstb.1952.0012[178] Valdés-Zorrilla A. Letelier J.-C. Soto-Andrade J. (2023). “ Metaphorising and Bayesian inference according to biology of cognition and enaction ” in IOP Conference Series: Materials Science and Engineering (IOP Publishing), vol. 1292, 12012. doi: 10.1088/1757-899X/1292/1/012012[179] Valdés-Zorrilla A. Letelier J.-C. Soto-Andrade J. (2024). “ Object construction via the action-perception helix, Bayesian inference and metaphorisation ” in IOP Conference Series: Materials Science and Engineering (IOP Publishing), vol. 1321, 12014. doi: 10.1088/1757-899X/1321/1/012014[180] Van de Vijver G. (1992). “ The experimental epistemology of Walter S. McCulloch a minimalistic interpretation BT,” in New Perspectives on Cybernetics: Self-Organization, Autonomy and Connectionism, ed. Vijver G. ( Dordrecht: Springer Netherlands ), 105–123.[181] Varela F. (1975). A calculus for self-reference. Int. J. Gen. Syst. 2, 5–24. doi: 10.1080/03081077508960828[182] Varela F. J. (1978). “ On being autonomous: the lessons of natural history for systems theory,” in Applied general Systems Research: Recent Developments and Trends, ed. Klir G. J. ( Boston: Springer ), 77–84.[183] Varela F. (1979). Principles of Biological Autonomy. New York: North Holland.[184] Varela F. (1981). “ Describing the logic of the living. The adecuacy and limitations of the idea of autopoiesis,” in Autopoeisis: A Theory of the living Organization, ed. Zeleny M. ( New York: North-Holland ), 36–48.[185] Varela F. J. (1996a). Neurophenomenology: a methodological remedy for the hard problem. J. Conscious. Stud. 3, 330–349.[186] Varela F. J. (1996b). The early days of autopoiesis: Heinz and Chile. Syst. Res. 13, 407–416. doi: 10.1002/(sici)1099-1735(199609)13:3&lt;&gt;3.0.co;2-1[187] Varela F. (2000). El fenómeno de la vida. Santiago de Chile: Dolmen Ediciones.[188] Varela F. (2011). Preface to the second edition of “De Máquinas y Seres Vivos - autopoiesis: La organización de lo vivo.”. Syst. Res. Behav. Sci. 28, 601–617. doi: 10.1002/sres.1122[189] Varela F. J. (2025). Principles of Biological Autonomy, a new Annotated edition. MIT Press.[190] Varela F. Goguen J. A. (1978). The arithmetic of closure. J. Cybern. 8, 291–324. doi: 10.1080/01969727808927587[191] Varela F. Maturana H. (1972). Mechanism and biological explanation. Philos. Sci. 39, 378–382. doi: 10.1086/288458[192] Varela F. Maturana H. Uribe R. (1974). Autopoiesis: the organization of living systems, its characterization and a model. Biosystems 5, 187–196. doi: 10.1016/0303-2647(74)90031-8,[193] Varela F. Stengers I. Dupuy J.-P. (1985). “ Interview,” in Généalogies de l’auto-organisation, ( Paris: Cahiers du C.R.E.A ), 283–297.[194] Varela F. (1986). “ Steps to a cybernetics of autonomy ” in Power, Autonomy, Utopia: New Approaches toward Complex Systems. ed. Trappl R. ( New York and London: Plenum Press ), 117–122. doi: 10.1007/978-1-4613-2225-2_8[195] Varela F. Thompson E. Rosch E. (1991). The Embodied mind: Cognitive Science and human Experience. Boston: MIT press.[196] Vega F. (2018). A critique of Barbieri’s code biology through Rosen’s relational biology: reconciling Barbieri’s biosemiotics with Peircean biosemiotics. Biol. Theory 13, 261–279. doi: 10.1007/s13752-018-0302-1[197] Vega F. (2024). The cell as a semiotic system that realizes closure to efficient causation: the semiotic (M, R) system. Biosystems 240: 105226. doi: 10.1016/j.biosystems.2024.105226,[198] von Bertalanffy L. (1950). The theory of open systems in physics and biology. Science (New York, N.Y.) 111, 23–29. doi: 10.1126/science.111.2872.23,[199] von Bertalanffy L. (1968). General system Theory: Foundations, Development, Applications. New York: George Braziller.[200] von Bertalanffy L. (1972). The history and status of general systems theory. Acad. Manag. J. 15, 407–426. doi: 10.2307/255139[201] von Foerster H. (1948) in Das Gedächtnis: Eine quantenmechanische Untersuchung, ed. Deuticke F. ( Wien ).[202] von Foerster H. (ed.) (1952). Cybernetics: Circular Causal and Feedback Mechanisms in Biological and Social Systems. New York: Josiah Macy, Jr. Foundation.[203] von Foerster H. (1960). “ On self-organizing systems and their environments,” in Self-Organizing Systems, eds. Yovits M. C. Cameron S. ( London: Pergamon Press ), 31–50.[204] von Foerster H. (1976). Objects: Tokens for (eigen-) Behaviors. ASC Cybernetics Forum, Washington DC: 91–96.[205] von Foerster H. (2003). “ Cybernetics of cybernetics,” in Understanding: Essays on Cybernetics and Cognition, (New York, NY: Springer ), 283–286.[206] von Foerster H. Pakman M. (1996). Las Semillas de la Cibernética: Obras Escogidas. Madrid: Gedisa.[207] von Foerster H. Stengers I. Dupuy J.-P. (1985). “ Interview,” in Généalogies de l’auto-organisation, ( Paris: Cahiers du C.R.E.A ), 255–273.[208] Von Neumann J. (1945). First Draft on the EDVAC [Electronic Discrete Variable Automatic Computer]. Unpubl. Report. Philadelphia, PA: Moore School of Electrical Engineering, University of Pennsylvania, 27–69.[209] Von Neumann J. (1966) in Theory of Self-Reproducing Automata. ed. Burks A. W. ( Urbana and London: University of Illinois Press ).[210] Waddington C. H. (1968). Towards a theoretical biology. Nature 218, 525–527. doi: 10.1038/218525a0,[211] Walker S. I. Davies P. C. W. (2013). The algorithmic origins of life. J. R. Soc. Interface 10: 20120869. doi: 10.1098/rsif.2012.0869,[212] Waterman T. H. Morowitz H. J. Hoffman J. G. (1965). Theoretical and Mathematical Biology. New York: American Institute of Physics.[213] Weber A. Varela F. (2002). Life after Kant: natural purposes and the autopoietic foundations of biological individuality. Phenomenol. Cogn. Sci. 1, 97–125. doi: 10.1023/a:1020368120174[214] Whitehead A. N. Russell B. (1925). Principia Mathematica. London: Cambridge University Press.[215] Wiener N. (1948). Cybernetics Or Control and Communication in the Animal and the Machine. Boston: M.I.T. Press.[216] Wigner E. P. (1960). The unreasonable effectiveness of mathematics in the natural sciences. Commun. Pure Appl. Math. 13, 1–14. doi: 10.1002/cpa.3160130102[217] Yovits M. C. Cameron S. (Eds.) (1960). Self-Organizing Systems: Proceedings of an International Conference. Pergamon Press, London: Symposium Publications Division.[218] Yun-Cárcamo S. Carrasco S. Rogan J. Correa-Burrows P. Valdivia J. A. (2020). Stability and robustness of asymptotic autocatalytic systems. Sci. Rep. 10: 15498. doi: 10.1038/s41598-020-72580-9,[219] Zaretzky A. N. Letelier J. C. (2002). Metabolic networks from (M, R) systems and autopoiesis perspective. J. Biol. Syst. 10, 265–280. doi: 10.1142/S0218339002000573[220] Zopf G. W. von Foerster H. (1962). Principles of Self-Organization: Transactions. New York: Pergamon Press.参考文献可上下滑动查看随机动力学读书会集智俱乐部联合北京工业大学诸葛昌靖老师和北京化工大学王利老师共同发起「随机动力学」读书会。采用“一主一辅”的阅读模式，带领大家系统研读随机过程领域的两部经典著作，主读文献《Handbook of Stochastic Methods for Physics, Chemistry and the Natural Sciences》 ，辅助文献《Stochastic Processes in Physics and Chemistry》，通过物理直觉启发与数学理论推导的交织，助力参与者构建完整的随机动力学逻辑结构和知识体系。本读书会通过师生领读，系统化地梳理书中的重要概念，读完这两本书，我们将掌握随机过程的物理意义、基础理论与实用方法，在随机性的统一视角下，为跨学科建模应用铺路架桥。详情请见：随机动力学读书会启动：大模型背后那只“看不见的手”推荐阅读</p>
+<ol>
+<li>维也纳大学：为什么人工智能体不会成为真正的行动者？</li>
+<li>相比人工智能，我们的智能从何而来?｜ 书籍推荐</li>
+<li>英国皇家学会：生命系统逻辑的基本约束（全文翻译）</li>
+<li>9900分可兑换“涌现”文化衫，报名任意读书会送299积分！</li>
+<li>集智学园精品课程免费开放，解锁系统科学与 AI 新世界</li>
+<li>高考分数只是张入场券，你的科研冒险在这里启航！</li>
+<li>加入集智字幕组：成为复杂科学知识社区的“织网人”</li>
+</ol>
+<p>点击“阅读原文”，报名读书会</p></article></body></html>
