@@ -1,0 +1,119 @@
+{
+  "from": "2026-12-20-2034.json",
+  "to": "2026-12-20-2035.json",
+  "platforms": {
+    "tgb": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "ths": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "xueqiu": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "em_hot": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "weibo": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "weibo_fin": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "douyin": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "douyin_fin": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "bilibili": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "bilibili_fin": {
+      "added": [],
+      "dropped": [
+        "美国刹不住的贸易逆差，根本原因是什么?",
+        "马斯克突然辞职，但凡当初看点中国历史，也不至于被犹太人算计而不自知",
+        "马斯克辞职！斯克变法，最终还是变成了百日维新！",
+        "【JUMP】新《白雪公主》还是不够大胆",
+        "白酒暴跌67%！啤酒式微， 强爽8度如何撬动80亿市场？",
+        "又遥遥领先了！胖东来“恶性”涨薪上热搜？",
+        "驾照竟然还有这么多隐藏用法！",
+        "霸王茶姬，其实是一家伪装成奶茶店的“咖啡馆”"
+      ],
+      "up": [],
+      "down": []
+    },
+    "em": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "cls": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "hn": {
+      "added": [
+        "'People mountain people sea' enters Oxford English Dictionary"
+      ],
+      "dropped": [
+        "Show HN: Plumb – 2D physics in Rattle with proved linear momentum conservation"
+      ],
+      "up": [],
+      "down": []
+    },
+    "x_world": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    },
+    "x_us": {
+      "added": [
+        "Mensah"
+      ],
+      "dropped": [
+        "Secreto Millonario"
+      ],
+      "up": [],
+      "down": []
+    },
+    "x_jp": {
+      "added": [],
+      "dropped": [],
+      "up": [],
+      "down": []
+    }
+  }
+}
