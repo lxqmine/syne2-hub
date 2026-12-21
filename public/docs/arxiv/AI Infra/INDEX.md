@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [QHub : A Cost-Efficient Model Hub for Quantized Models](2026-12/daily-048-2026-12-18-2612.29813.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Orchelio: Priority-Aware, Prompt-Blind Routing across Local and Commercial LLMs](2026-12/daily-047-2026-12-18-2612.29874.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes](2026-12/daily-046-2026-12-18-2612.29884.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Reducing KV Cache Restoration Stalls in LLM Serving](2026-12/daily-045-2026-12-18-2612.29939.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Accelerating multiple-precision complex LU decomposition with the 2M method on Ozaki scheme II](2026-12/daily-044-2026-12-18-2612.30057.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Transforming the Cloud into a Planet-Scale Computer Without Regional Boundaries](2026-12/daily-043-2026-12-18-2612.30061.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Atomic Authorization for Liquidity Optimization in Cross-Border Mobile Financial Services](2026-12/daily-042-2026-12-18-2612.30080.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [SOCR: Applying CPU and Cluster Scheduling Strategies to Recursive Self-Improvement Workflow](2026-12/daily-041-2026-12-18-2612.30126.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Turning Compact Finite Differences into Tensor-Core Matrix Products](2026-12/daily-040-2026-12-18-2612.30131.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [FedQuota: Budgeted Private Selective Voting for Heterogeneous Federated Distillation](2026-12/daily-039-2026-12-18-2612.30132.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [CueKernel: Ahead-of-Time Scheduling for Real-Time Action-Conditioned World Models](2026-12/daily-038-2026-12-18-2612.30404.%E5%8E%9F%E6%96%87.md) |

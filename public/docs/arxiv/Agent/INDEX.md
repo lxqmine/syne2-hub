@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Thinking Slow about Ethics: Theory of Mind and the Limits of Neural Moral Reasoning](2026-12/daily-048-2026-12-18-2612.31018.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Designing Digital Journalistic Agents: A Three-Country Experiment on Audience Preferences for AI Interlocutors in the News](2026-12/daily-047-2026-12-18-2612.31028.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Syxplain: A language-model agent system for interpretable equation discovery with symbolic regression](2026-12/daily-046-2026-12-18-2612.31030.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Diagnosing Medical Domain Adaptation in Vision-Language Models via Partial Information Decomposition](2026-12/daily-045-2026-12-18-2612.31046.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback](2026-12/daily-044-2026-12-18-2612.31059.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Think Smarter, Focus Wisely: Adaptive Cognitive Allocation for LLM Reasoning](2026-12/daily-043-2026-12-18-2612.31065.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Frequencies Rank, Probabilities Allocate: Calibrated Draft Trees for Drafter-Free Speculative Decoding](2026-12/daily-042-2026-12-18-2612.31111.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Hardware-Aware Language Model Quantization for a Many-Core AI Inference Accelerator](2026-12/daily-041-2026-12-18-2612.31117.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [CulturalSynth: Bridging the WEIRD Gap for More Equitable Cross-Cultural Opinion Predictions](2026-12/daily-040-2026-12-18-2612.31127.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Designing JEPAs for Control: Spectral Geometry and Controllable Affine Dynamics](2026-12/daily-039-2026-12-18-2612.31136.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Evidence-Guided Scientific Agents for Molecular Photophysics](2026-12/daily-038-2026-12-18-2612.31142.%E5%8E%9F%E6%96%87.md) |
