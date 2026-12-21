@@ -2,9 +2,9 @@
 // syne-hub 静态站点（public/ 挂到 8080）+ 健康记录 API（数据在 HEALTH_DIR，默认 /srv/health）。
 import { createServer } from 'node:http';
 import { readFile, stat, writeFile, mkdir, readdir, rename } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, resolve } from 'node:path';
 
-const ROOT = process.env.HUB_ROOT || '/home/ubuntu/syne-hub/public';
+const ROOT = resolve(process.env.HUB_ROOT || '/home/ubuntu/syne-hub/public');
 const PORT = Number(process.env.HUB_PORT || 8080);
 const HEALTH_DIR = process.env.HEALTH_DIR || '/srv/health';
 const HEALTH_DATA = join(HEALTH_DIR, 'data');
@@ -166,8 +166,8 @@ const server = createServer(async (req, res) => {
       return res.end(JSON.stringify({ ok: true, root: ROOT, ts: new Date().toISOString() }));
     }
 
-    let p = normalize(join(ROOT, pathname));
-    if (!p.startsWith(ROOT)) { res.writeHead(403); res.end('forbidden'); return; }
+    let p = resolve(ROOT, '.' + pathname);
+    if (p !== ROOT && !p.startsWith(ROOT + (ROOT.includes('\\') ? '\\' : '/'))) { res.writeHead(403); res.end('forbidden'); return; }
     const s = await stat(p).catch(() => null);
     if (s?.isDirectory()) p = join(p, 'index.html');
     const buf = await readFile(p);
