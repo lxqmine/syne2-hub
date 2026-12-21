@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归因 · 多源画像（profile）v1</title><style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 96px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#d6d6d6} p{margin:0 0 14px}
+code{background:#1a1f27;padding:1px 5px;border-radius:3px;font-size:14px}
+pre{background:#141920;padding:14px;border-radius:6px;overflow:auto} pre code{background:none;padding:0}
+ul{margin:0 0 14px;padding-left:22px} li{margin:0 0 6px}
+blockquote{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line);color:var(--mut)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 26px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .d{color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{margin-bottom:26px;font-size:14px}
+.card{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px;font-weight:600}
+footer{margin-top:54px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--line);color:var(--fg);border-radius:6px;font-size:15px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="./">← 判据与方法</a>　<a href="../search.html">搜索</a></div>
+<h1>归因 · 多源画像（profile）v1</h1>
+<p class="meta">判据与方法　　736 汉字</p>
+<h1>归因 · 多源画像（profile）v1</h1>
+<blockquote>2026-12-17 用户提出：把抖音博主的看法当成 profile 打进来，作为阶段性的归因手段。</blockquote>
+<blockquote>原来的归因是<strong>确定性</strong>的（数据算出唯一因），现在多了一层<strong>分散</strong>的（多个视角并存，按阶段取用）。</blockquote>
+<h2>1 两种归因，别混</h2>
+<p>| 层 | 来源 | 形态 | 能不能复算 | 例子 | | --- | --- | --- | --- | --- | | 确定性归因 | 盘面数据（资金流、涨停结构、均线、宽度） | 一条链，一个瓶颈环 | 能，可被打掉 | 缩量高切低：旧方向净流出→新方向试探性买入 | | 分散归因 | 人物 profile（博主的阶段视角） | <strong>多个候选</strong>，带权重、失效日、来源 | 不能复算，只能被结算 | 「情绪派说退潮、产业派说订单、宏观派说降息」 |</p>
+<p>规则：<strong>分散归因不许覆盖确定性归因</strong>。数据说成交额在缩，profile 说「钱要回来了」只是候选，进候选池，不进结论。</p>
+<h2>2 profile 是什么</h2>
+<p>不是「一个人」，是<strong>一个人在最近 N 天里的看法切片</strong>：</p>
+<pre><code>
+platform   douyin
+person     擒牛正哥
+entries    22 条（12 月）
+lastDate   2026-12-10
+staleDays  7
+stance     最新一条的一句话主张
+claims     判断清单
+counter    「他会怎么反驳」
+use        「对我们有什么用」
+tag        [华为链, 算力, AI, 情绪周期, 半导体芯片, 风险提示]
+recent     最近 5 条 { date, stance, claims, file }
+</code></pre>
+<ul>
+<li><strong>staleDays</strong> 是硬字段：&gt; 7 天标「过期」，&gt; 14 天不进归因，只留档。</li>
+<li><strong>tag</strong> 是从全文关键词算的，用来和当日盘面板块匹配（华为链→通信设备、算力→数据中心）。</li>
+<li><strong>counter</strong> 必须抽出来，否则归因只有「你觉得对」没有「它怎么死」。</li>
+<li><strong>狂龙十九段</strong>另带 <code>ledger</code>（预言台账 18 行，命中 12、打脸 6，命中率 0.667）；这是 profile 唯一带<strong>样本结算</strong>的字段——别的博主的命中率没登记，不敢编。</li>
+</ul>
+<h2>3 归因的输出形状（建议）</h2>
+<pre><code>
+{
+  "asof": "2026-12-17",
+  "subject": "通信设备",
+  "deterministic": [
+    { "claim": "缩量下的高切低", "bottleneck": "资金存量", "falsify_if": "两市成交额不再缩", "weight": 1.0 }
+  ],
+  "profiles": [
+    { "source": "擒牛正哥", "stance": "…", "tag": "华为链", "staleDays": 7, "weight": 0.35, "expires": "2026-12-18" },
+    { "source": "蛋姐不懂经济", "stance": "…", "tag": "算力", "staleDays": 7, "weight": 0.25, "expires": "2026-12-18" }
+  ],
+  "unused": [
+    { "source": "资管阿宝", "reason": "staleDays=11，超 7 天" }
+  ]
+}
+</code></pre>
+<p>权重不来自「谁权威」，只来自四个可算量：命中率（有账本的才用）、新鲜度、tag 是否匹配当日板块、以及同一 stage 里被引用次数。<strong>不许用点赞/粉丝数</strong>。</p>
+<h2>4 阶段（stage）在哪落</h2>
+<ul>
+<li>stage 仍由确定性数据定义（现有 <code>metric.regime</code> 的 <code>phase</code>），profile 只附着在 stage 上：</li>
+<p>  同一句话在「主升」阶段可引，在「退潮」阶段打折，在「无涨停」时进 unused。</p>
+<li>每天的 <code>profiles.json</code> 是快照，报告里引 profile 时写清 <code>lastDate</code> 与 <code>staleDays</code>，别把 7 天前的方向当今天。</li>
+</ul>
+<h2>5 现在落地的文件</h2>
+<ul>
+<li><code>tools/social/profiles.mjs</code> → <code>data/social/profiles.json</code>（8 人：人机教父/合伙人Mike/擒牛正哥/狂龙十九段/蛋姐不懂经济/资管阿宝/资管阿宝（宏观版）/量化舵）。</li>
+<li>下一步（未做）：迁移 <code>119_social_profile.sql</code> + <code>judge.attribution</code> 表 + <code>/api/v1/social/profiles</code> 端点，把 JSON 进库；报告模板加可选「分散归因」小节；<code>tools/social/digest.mjs</code> 每次跑完顺带刷新 profiles。</li>
+</ul>
+<h2>6 不做</h2>
+<ul>
+<li>不把博主观点当事实写进读数表。</li>
+<li>不用博主观点替代测定性数据。</li>
+<li>不按粉丝/点赞加权。</li>
+<li>不让画像进交易下单链路（现在是只读、只读、只读）。</li>
+</ul>
+<footer>自动生成 · syne2 · 2026-12-21</footer>
+</div></body></html>

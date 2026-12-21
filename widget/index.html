@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日机理报告</title>
+<!-- 政务公开版式（无红头）：参数取自北京市政府政策法规页与政府工作报告全文页，见 zhengwu.css -->
+<link rel="stylesheet" href="zhengwu.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="redhead">
+    <p class="organ">SYNE · 每日机理报告</p>
+    <div class="redline"></div>
+    <p class="docno"><span id="docno-left">SYNE〔2026〕第 1 期</span><span id="docno-right">数据截至 2026-12-02 收盘</span></p>
+  </header>
+
+  <h1 class="doctitle" id="title">报告</h1>
+  <p class="byline" id="byline"></p>
+
+  <section class="abstract" id="abstract">
+    <p class="label">内容提要</p>
+    <p class="abs-body" id="abs-body"></p>
+    <ul class="kpi" id="kpis"></ul>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="视图">
+    <button data-tab="report" class="on">正文</button>
+    <span class="sep">·</span>
+    <button data-tab="timeline">时间轴</button>
+    <span class="sep">·</span>
+    <button data-tab="xhs">小红书热度</button>
+  </nav>
+
+  <main>
+    <article id="pane-report" class="pane on"></article>
+    <article id="pane-timeline" class="pane"></article>
+    <article id="pane-xhs" class="pane"></article>
+  </main>
+
+  <div class="signoff" id="signoff">
+    <p>SYNE 每日机理报告编辑组</p>
+    <p id="sign-date">二〇二六年十二月二日</p>
+  </div>
+
+  <footer class="colophon">
+    <p id="gen"></p>
+    <p class="note">静态页：数据在 <code>data.js</code> / <code>data.json</code>，样式与脚本同目录。时间轴为转写原文，20 秒一格，时间顶格。</p>
+  </footer>
+
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

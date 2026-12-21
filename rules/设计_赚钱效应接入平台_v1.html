@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计：竞价强度与赚钱效应接入交易平台（v1，2026-12-17）</title><style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 96px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#d6d6d6} p{margin:0 0 14px}
+code{background:#1a1f27;padding:1px 5px;border-radius:3px;font-size:14px}
+pre{background:#141920;padding:14px;border-radius:6px;overflow:auto} pre code{background:none;padding:0}
+ul{margin:0 0 14px;padding-left:22px} li{margin:0 0 6px}
+blockquote{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line);color:var(--mut)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 26px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .d{color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{margin-bottom:26px;font-size:14px}
+.card{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px;font-weight:600}
+footer{margin-top:54px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--line);color:var(--fg);border-radius:6px;font-size:15px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="./">← 判据与方法</a>　<a href="../search.html">搜索</a></div>
+<h1>设计：竞价强度与赚钱效应接入交易平台（v1，2026-12-17）</h1>
+<p class="meta">判据与方法　　743 汉字</p>
+<h1>设计：竞价强度与赚钱效应接入交易平台（v1，2026-12-17）</h1>
+<blockquote>口径来源：<code>agent-specs/交易_赚钱效应_概念_v1.md</code>、<code>agent-specs/情绪周期_口径_v1.md</code>。</blockquote>
+<blockquote>平台五层不动：<strong>raw → metric → API → 前端/报告</strong>。口径只在后端一处写死，前端与报告不抄阈值。</blockquote>
+<h2>一、数据层（两张新表）</h2>
+<h3>1. raw.zt_auction（9:25 竞价快照，按日累积）</h3>
+<p>| 列 | 含义 | | --- | --- | | d | 当日日期（交易日） | | pool_date | 样本来源日（上一交易日） | | code / name / lbc / hybk | 昨日涨停池记录 | | prev_close / auc_price / auc_pct / auc_time | 9:25 竞价价、相对昨收涨幅、行情时间 | | src / asof | 来源与写入时间 |</p>
+<p>主键 <code>(d, code)</code>。写入：9:25 的 <code>tools/stock/auction-strength.mjs</code> 产出 JSON，落临时文件，由 <code>python cli.py ingest --auction</code> 写库（保持"唯一写入口"）。东财涨停池不保留历史，<strong>只能从今天起前向攒</strong>，历史日留空不补。</p>
+<h3>2. metric.effect（收盘后派生，日频一行）</h3>
+<p>| 列 | 算法 | | --- | --- | | d / pool_date | 当日 / 昨日 | | sample_n | 昨日涨停池有效报价家数 | | up / flat / down / up_ratio | 竞价高开/平开/低开家数与高开占比 | | median_pct | 竞价涨幅中位数 | | up3 / down3 / limit_up_open | 高开&gt;3%、低开&lt;-3%、竞价涨停家数 | | premium_avg | 昨日涨停今日平均涨幅（情绪溢价的代理） | | promotion_rate | 晋级率 = 昨日涨停今日仍涨停家数 ÷ 昨日涨停家数（读今日 raw.zt 与昨日 raw.zt） | | lianban_n / pool_lianban_up | 昨日连板家数 / 其中今日竞价高开家数 | | max_board / zt_count / breadth_up / breadth_down / turnover | 高度、广度、量能（读当日 raw.zt / raw.quote） | | strength | 强/中性/弱（阈值见下） | | note / asof | 缺口与写入口径 |</p>
+<p>派生脚本：<code>tools/sentiment/effect.py</code>（照 <code>cycle.py</code> 的写法，读库写库，幂等；<code>--show N</code> 看近 N 日）。</p>
+<p><strong>强/中/弱阈值（写死在后端 <code>app/domain/effect.py</code>）</strong>：高开占比 ≥60% 且中位 ≥+2% 为强；高开占比 &lt;40% 或中位 &lt;−1% 为弱；其余中性。</p>
+<h2>二、接口层</h2>
+<p>| 端点 | 返回 | 说明 | | --- | --- | --- | | <code>GET /api/v1/sentiment/auction</code> | 最新一场 9:25 竞价强度（strength + 明细 + asof） | 9:25 前无数据 → <code>DataMissing</code> 提示"9:25 后再看"，不返回 0 | | <code>GET /api/v1/sentiment/effect?days=30</code> | <code>current</code> + <code>rows</code> + <code>gaps</code> | 收盘口径；<code>current</code> 带上 <code>position_cap</code>（对齐 <code>/sentiment/cycle</code>） |</p>
+<p><code>/api/v1/sentiment/cycle</code> 不动。所有缺项走 <code>gaps</code>：炸板池、跌停池、历史分位未接要写明"缺什么、怎么补"。</p>
+<h2>三、前端</h2>
+<ul>
+<li>在现有「情绪面」标签页（<code>web/components/Sentiment.jsx</code>）顶部加两块：</li>
+<p>  1. <strong>竞价强度（9:25）</strong>：强/中/弱、高开占比、中位、连板表现、最强/最弱前三、asof；未出时显示"待出"。   2. <strong>赚钱效应（收盘）</strong>：晋级率、昨日涨停中位涨幅、情绪溢价、涨停/最高板/广度、相位与仓位上限。</p>
+<li>颜色和标签用接口返回的 <code>strength</code>，前端不自己算阈值。</li>
+<li>按 Next 静态导出流程重建 <code>web/out</code>，平台 <code>/</code> 自动挂载。</li>
+</ul>
+<h2>四、推送与报告</h2>
+<ul>
+<li>9:25 推送（<code>.tmp/auction-push.mjs</code>）已经带竞价强度文本；再让它把同一份 JSON 写临时文件给 <code>cli.py ingest --auction</code>，保证推送与平台是同一份数。</li>
+<li>收盘报告第六节加一行「赚钱效应」：晋级率 / 昨日涨停今日中位 / 情绪溢价；数据读 <code>metric.effect</code>，不重算。</li>
+</ul>
+<h2>五、落地顺序与验收</h2>
+<p>1. <strong>P0 数据+接口</strong>：迁移 <code>119_raw_zt_auction.sql</code>、<code>120_metric_effect.sql</code>；<code>app/domain/effect.py</code>（纯函数：强中弱、晋级率、中位）；<code>infra_pg.py</code> 两个读方法；两个端点。测试：domain 单测 + API 集成测试 + fake 模式返回 gaps。 2. <strong>P1 前端+报告</strong>：<code>Sentiment.jsx</code> 加卡片；报告模板/生成器加赚钱效应行。 3. <strong>P2 补缺口</strong>：炸板池（<code>stock_zt_pool_zbgc</code>）、跌停池、竞价强度 250 日分位（攒够历史后，强中弱从阈值升级为分位）。</p>
+<p>验收命令（按平台既有方式）：<code>python server/tests/run.py</code>；<code>PYTHONPATH=server/vendor python tools/sentiment/effect.py --show 5</code>；<code>curl /api/v1/sentiment/effect?days=5</code> 有 <code>current</code> 且 <code>gaps</code> 标明未接项。</p>
+<footer>自动生成 · syne2 · 2026-12-21</footer>
+</div></body></html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情绪周期 · 口径 v1</title><style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 96px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#d6d6d6} p{margin:0 0 14px}
+code{background:#1a1f27;padding:1px 5px;border-radius:3px;font-size:14px}
+pre{background:#141920;padding:14px;border-radius:6px;overflow:auto} pre code{background:none;padding:0}
+ul{margin:0 0 14px;padding-left:22px} li{margin:0 0 6px}
+blockquote{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line);color:var(--mut)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 26px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .d{color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{margin-bottom:26px;font-size:14px}
+.card{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px;font-weight:600}
+footer{margin-top:54px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--line);color:var(--fg);border-radius:6px;font-size:15px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="./">← 判据与方法</a>　<a href="../search.html">搜索</a></div>
+<h1>情绪周期 · 口径 v1</h1>
+<p class="meta">判据与方法　　1,123 汉字</p>
+<h1>情绪周期 · 口径 v1</h1>
+<blockquote>这份东西替代的不是"某个指标"，是<strong>仓位与期限的决策依据</strong>。</blockquote>
+<blockquote>旧的第六节写法是：几个情绪感知器各自打分 → 人看着加减。新写法只有一句：</blockquote>
+<blockquote><strong>相位决定仓位上限，相位持续天数决定期限，量比决定能不能加。</strong></blockquote>
+<h2>一、它算七个量（外加两个合成量）</h2>
+<p>| # | 量 | 定义 | 来源 | 现成度 | |---|---|---|---|---| | 1 | 广度 | up / down（全市场，剔除指数与北交所，剔除 \|涨跌\|≥25% 的假跳空） | <code>raw.quote</code> 现算 | ✅ | | 2 | 涨停家数 | 主板 ≥9.8%、创业/科创 ≥19.8%，上限 25% 防除权假信号 | <code>raw.quote</code> 现算 | ✅ | | 3 | 最高连板 | 连续涨停天数（gaps-and-islands），<strong>日期断档 &gt;7 天强制断开</strong> | <code>raw.quote</code> 现算 | ✅ | | 4 | 2 板及以上 | 同上，streak ≥ 2 的家数 | <code>raw.quote</code> 现算 | ✅ | | 5 | 量能 | 两市成交额 / 20 日均值 | <code>raw.quote</code> 现算 | ✅ | | 6 | 位置 | 沪深300 相对 MA20 的偏离 % | <code>metric.regime</code> | ✅ | | 7 | 强度 | RSI14 | <code>metric.regime</code> | ✅ | | — | <strong>热度 heat</strong> | 上述四项（涨停、涨跌比、量比、最高板）各自在<strong>过去 250 日</strong>的分位，等权平均，0–100 | 合成 | ✅ | | — | <strong>相位 phase</strong> | 由 heat 与相邻日方向判出，六档 | 合成 | ✅ |</p>
+<p><strong>为什么必须用分位而不是绝对值</strong>：涨停 60 家在一次普通反弹里算高，在牛市里算低。分位把"今天的 60 家"放回它自己的历史里，才谈得上"位置"。</p>
+<h2>二、相位判定（六档，按顺序判，先命中先出）</h2>
+<p>| 顺序 | 相位 | 条件 | 失效条件（写死） | |---|---|---|---| | 1 | 退潮 | 昨日 heat ≥60 且 今日 heat &lt;45 且 量比 &lt;1.0 | 若次日 heat 回到 ≥55 且涨停回升，则"退潮"作废，改判"洗盘" | | 2 | 高潮 | heat ≥80 且 最高板 ≥5 | 若三日内 heat 跌破 60，则"高潮"只是"单日脉冲" | | 3 | 发酵 | heat ≥60 | 若量比 &lt;0.9 且涨停腰斩，"发酵"作废，改"缩量整理" | | 4 | 修复 | 40 ≤ heat &lt;60 且 近 5 日出现过 heat &lt;30 | 若 5 日后 heat 仍在 40–60 横着，改"低位钝化" | | 5 | 冰点 | heat &lt;30 | 若涨停 &lt;20 且涨跌比 &lt;0.3 连续 3 日，改"极寒"（不进仓） | | 6 | 中性 | 其余 | — |</p>
+<p>判不出来就写 <code>未知</code>（heat 缺 ≥2 项时），<strong>不猜</strong>。</p>
+<h2>三、替换策略：仓位、期限、加仓三件事全跟着相位走</h2>
+<p>| 相位 | 仓位上限 | 单笔期限 | 能不能加仓 | 依据 | |---|---|---|---|---| | 冰点 | 20% | 3–5 日 | 只能定投式小加（每次 ≤5%） | 冰点里赔率好但胜率未知，靠时间摊 | | 修复 | 40% | 5–10 日 | 量比 ≥1.0 才加 | 修复的特征是"钱回来了但还没扩散" | | 发酵 | 60% | 5–10 日 | 量比 ≥1.1 且涨停不降才加 | 发酵期加仓要"确认不是最后一段" | | 高潮 | 30% | 1–3 日 | <strong>不许加</strong>，只减 | 高潮期赚钱效应集中在少数票，加仓等于接最后一棒 | | 退潮 | 10% | 1–3 日 | 不许加，只清 | 退潮唯一正确动作是降暴露 | | 中性 | 40% | 3–10 日 | 按个股 | — |</p>
+<p><strong>与旧策略的三处差异</strong>（这就是"替换"的具体含义）：</p>
+<p>1. <strong>旧</strong>：情绪面 7 个感知器各自出分，第六节的仓位是"看情况给 40–60%"。<strong>新</strong>：仓位上限由一个相位数字直接查表，不允许越表。 2. <strong>旧</strong>：期限按"政策脉冲 3–10 日"人写。<strong>新</strong>：期限由相位查表，高潮/退潮强制 1–3 日。 3. <strong>旧</strong>：加仓条件看指数与成交额绝对值。<strong>新</strong>：加仓条件 = 量比阈值 + 涨停不降，两项都要满足。</p>
+<h2>四、缺口（写在这里，不写进报告当"没有"）</h2>
+<p>| 缺口 | 影响 | 补法 | |---|---|---| | 跌停家数未采 | 无法算"跌停/涨停"对称性，极寒判定弱化 | <code>raw.quote</code> 补跌停阈值，或用东财跌停池 | | 封单/成交比只有 7 天（<code>raw.zt</code>） | 无法做 250 日分位，只做定性参考 | 前向采样（<code>tools/stock/zt-log.mjs</code>），攒够 60 天再进 heat | | 炸板率未接 | 高位派发的早期信号缺一角 | 东财 <code>stock_zt_pool_zbgc_em</code> | | 两融日更未接 | 杠杆读数缺失，风险偏好判定少一维 | akshare 两融 | | 次日高开分布未接 | 无法验证"谁在接" | 涨停股次日 open/prev_close |</p>
+<p>在这五个缺口补齐前，<strong>heat 是四项合成，不是七项</strong>；相位结论的可信区间要按这个打折。</p>
+<h2>五、验收（三件，全可执行）</h2>
+<pre><code>
+# 1. 重建（唯一写入口）
+PYTHONIOENCODING=utf-8 PYTHONPATH=server/vendor python tools/sentiment/cycle.py --rebuild --show 20
+
+# 2. 接口
+curl -s "http://127.0.0.1:4321/api/v1/sentiment/cycle?days=30" | head -c 600
+
+# 3. 报告第六节必须出现"情绪位置"一行，且仓位不超过表里上限
+grep -n "情绪位置" reports/$(date +%F).md
+</code></pre>
+<p><strong>重建是幂等的</strong>：整表 truncate + 重灌，同一天跑十次结果一样。 <strong>不允许逐日追加</strong>——相位依赖序列，单日插入会让 <code>phase_days</code> 错。</p>
+<h2>六、改这份口径的规矩</h2>
+<ul>
+<li>改阈值（9.8%/19.8%/25%/60/80/45）：必须同时改 <code>tools/sentiment/cycle.py</code>、本文件、报告模板，并重跑 250 日回测看相位分布是否剧变。</li>
+<li>加新量（如封单比）：只能进 heat 的<strong>加权</strong>，不能改相位判定顺序，否则历史相位不可比。</li>
+<li>相位名不许改。名字一改，历史序列就断，等于把过去 332 天的结论作废。</li>
+</ul>
+<p>---</p>
+<p>ver 2026-12-13 · 首版 · 数据覆盖 332 个交易日（2025-08 → 2026-12-11）</p>
+<footer>自动生成 · syne2 · 2026-12-21</footer>
+</div></body></html>

@@ -1,0 +1,302 @@
+/* 公文版式：GB/T 9704-2012《党政机关公文格式》的主要参数搬到网页上。
+   字号用 pt，与打印一致；屏幕上 12pt≈16px，三号字用 16pt 写死，便于打印对齐。 */
+
+:root {
+  --ink: #000;
+  --ink-soft: #1a1a1a;
+  --paper: #fff;
+  --red: #c8102e;          /* 红头：标准公文红 */
+  --rule: #000;
+  --fs-title: 22pt;        /* 二号 */
+  --fs-sub: 16pt;          /* 三号 */
+  --fs-body: 16pt;         /* 三号 仿宋 */
+  --fs-note: 12pt;         /* 小四 */
+  --lh-body: 28pt;         /* 公文正文行距固定 28 磅 */
+  --indent: 2em;           /* 首行缩进两字 */
+}
+
+* { box-sizing: border-box; }
+
+html { background: #e9e9e6; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: FangSong, "FangSong_GB2312", "仿宋", "仿宋_GB2312", STFangsong, serif;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 版心：上37 下35 左28 右26（mm）→ 屏幕上按 96dpi 折成 px */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 37mm 26mm 35mm 28mm;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px #d8d8d4;
+}
+
+/* ---------- 版头 ---------- */
+
+.redhead { text-align: center; margin-bottom: 6mm; }
+
+.redhead .organ {
+  font-family: "Songti SC", SimSun, "小标宋", "方正小标宋简体", serif;
+  font-weight: 700;
+  font-size: 22pt;
+  letter-spacing: .12em;
+  color: var(--red);
+  margin: 0 0 4mm;
+}
+
+.redhead .redline {
+  height: 2.5px;
+  background: var(--red);
+  margin: 0 0 1.5mm;
+}
+
+.redhead .docno {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-note);
+  color: var(--ink-soft);
+  letter-spacing: .04em;
+  margin: 0;
+}
+
+/* ---------- 标题 ---------- */
+
+h1.doctitle {
+  font-family: "Songti SC", SimSun, "小标宋", serif;
+  font-weight: 700;
+  font-size: var(--fs-title);
+  line-height: 1.55;
+  text-align: center;
+  margin: 10mm 0 3mm;
+  letter-spacing: .02em;
+}
+
+.byline {
+  text-align: center;
+  font-size: var(--fs-sub);
+  font-family: KaiTi, "Kaiti SC", "楷体", serif;
+  margin: 0 0 8mm;
+  color: var(--ink-soft);
+}
+
+/* ---------- 题记（相当于"内容提要"） ---------- */
+
+.abstract {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 4mm 0 3mm;
+  margin: 0 0 8mm;
+}
+
+.abstract .label {
+  font-family: Heiti, "Heiti SC", "黑体", SimHei, sans-serif;
+  font-size: var(--fs-sub);
+  margin: 0 0 2mm;
+  text-align: center;
+  letter-spacing: .3em;
+  text-indent: .3em;
+}
+
+.abs-body {
+  margin: 0;
+  text-indent: var(--indent);
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+ul.kpi {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 10mm;
+  justify-content: center;
+  margin: 4mm 0 0;
+  padding: 0;
+  font-size: var(--fs-note);
+}
+
+ul.kpi li { display: flex; gap: 1mm; align-items: baseline; }
+ul.kpi .k { color: #4a4a4a; }
+ul.kpi .v { font-family: "Times New Roman", SimSun, serif; font-weight: 700; }
+
+/* ---------- 目录 / 切换（网页才有，打印不显示） ---------- */
+
+nav.tabs {
+  display: flex;
+  gap: 6mm;
+  align-items: center;
+  border-bottom: 1px solid #000;
+  padding-bottom: 2mm;
+  margin-bottom: 8mm;
+  font-size: var(--fs-note);
+}
+
+nav.tabs button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: #555;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+nav.tabs button.on { color: #000; border-bottom-color: #000; font-weight: 700; }
+nav.tabs .sep { color: #bbb; }
+
+/* ---------- 正文 ---------- */
+
+main { display: block; }
+.pane { display: none; }
+.pane.on { display: block; }
+
+h2 {
+  font-family: Heiti, "Heiti SC", "黑体", SimHei, sans-serif;
+  font-size: var(--fs-sub);
+  font-weight: 400;
+  margin: 8mm 0 3mm;
+  text-indent: 0;
+}
+
+h3 {
+  font-family: KaiTi, "Kaiti SC", "楷体", serif;
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  margin: 6mm 0 2mm;
+}
+
+p {
+  margin: 0 0 0;
+  text-indent: var(--indent);
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+strong { font-family: Heiti, "Heiti SC", "黑体", SimHei, sans-serif; font-weight: 400; }
+
+ul, ol { margin: 2mm 0 2mm; padding-left: 2em; }
+li { text-indent: 0; text-align: justify; }
+
+blockquote {
+  margin: 3mm 0;
+  padding: 0 0 0 6mm;
+  border-left: 3px solid #999;
+  color: #333;
+}
+
+code, pre {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10.5pt;
+  background: #f4f4f2;
+}
+
+pre { padding: 3mm; overflow-x: auto; text-indent: 0; }
+pre code { background: none; }
+
+/* ---------- 表格：全框线 ---------- */
+
+table.md {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3mm 0 4mm;
+  font-size: 10.5pt;           /* 五号 */
+  line-height: 1.55;
+}
+
+table.md th,
+table.md td {
+  border: 1px solid #000;
+  padding: 1.2mm 2mm;
+  text-align: left;
+  vertical-align: top;
+  text-indent: 0;
+}
+
+table.md th {
+  font-family: Heiti, "Heiti SC", "黑体", SimHei, sans-serif;
+  font-weight: 400;
+  background: #f2f2f0;
+  text-align: center;
+}
+
+table.md td.num,
+table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: "Times New Roman", SimSun, serif;
+}
+
+/* ---------- 时间轴 ---------- */
+
+.timeline .meta, .meta { text-indent: 0; font-size: var(--fs-note); color: #444; margin-bottom: 3mm; }
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 3mm;
+  padding: 1.6mm 0;
+  border-bottom: 1px dotted #bbb;
+}
+
+.tl-item time {
+  font-family: "Times New Roman", monospace;
+  font-size: var(--fs-note);
+  color: #333;
+}
+
+.tl-item p { text-indent: 0; margin: 0; }
+
+/* ---------- 小红书热度 ---------- */
+
+.hot-item { margin: 0 0 3mm; padding-bottom: 2mm; border-bottom: 1px dotted #bbb; }
+.hot-item .h { text-indent: 0; margin: 0; font-family: Heiti, "Heiti SC", "黑体", SimHei, sans-serif; font-size: 12pt; }
+.hot-item .m { text-indent: 0; margin: 1mm 0 0; font-size: var(--fs-note); color: #555; }
+
+/* ---------- 页脚 ---------- */
+
+footer.colophon {
+  margin-top: 12mm;
+  border-top: 1px solid var(--rule);
+  padding-top: 3mm;
+  font-size: var(--fs-note);
+  color: #3a3a3a;
+}
+
+footer.colophon p { text-indent: 0; margin: 0 0 1mm; }
+footer.colophon .note { color: #6a6a6a; }
+
+/* 落款：右对齐，日期汉字 */
+.signoff {
+  margin-top: 12mm;
+  text-align: right;
+  font-size: var(--fs-sub);
+}
+
+.signoff p { text-indent: 0; margin: 0; }
+
+/* ---------- 打印：真正的公文版心与页码 ---------- */
+
+@page {
+  size: A4;
+  margin: 37mm 26mm 35mm 28mm;
+}
+
+@media print {
+  html, body { background: #fff; }
+  .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  nav.tabs { display: none; }
+  .pane { display: block !important; }
+  .pane + .pane { page-break-before: always; }
+  h2 { page-break-after: avoid; }
+  table.md { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  footer.colophon { page-break-before: avoid; }
+}

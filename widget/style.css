@@ -1,0 +1,310 @@
+/* 书页式排版：单栏、衬线、两端对齐、书表线（booktabs）。
+   参考学术出版物的正文页，但保留网页的轻与可点。 */
+
+:root {
+  --paper: #fbfaf6;
+  --ink: #1b1a17;
+  --ink-soft: #4a4741;
+  --ink-faint: #8a857c;
+  --rule: #d9d4c8;
+  --rule-strong: #2a2823;
+  --accent: #7a3b2e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+           "Songti SC", "SimSun", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --measure: 36em;
+}
+
+* { box-sizing: border-box; }
+
+html { background: #efece4; }
+
+body {
+  margin: 0;
+  padding: 3.2rem 1.2rem 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+/* ---------- 刊头 ---------- */
+
+.rule-double {
+  border-top: 3px double var(--rule-strong);
+  margin-bottom: 1.1rem;
+}
+
+.rule-thin {
+  border-top: 1px solid var(--rule);
+  margin: 1.1rem 0 0;
+}
+
+.journal {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.doctitle {
+  margin: 0.35rem 0 0.5rem;
+  font-size: 1.85rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.byline {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.runninghead {
+  margin: 0.55rem 0 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ---------- 摘要 ---------- */
+
+.abstract {
+  margin: 2.1rem 0 1.4rem;
+  padding: 1.15rem 1.35rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.abstract .label {
+  margin: 0 0 0.5rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.abs-body {
+  margin: 0;
+  font-size: 0.97rem;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  hyphens: auto;
+}
+
+.kpi {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  font-size: 0.9rem;
+}
+
+.kpi li { display: flex; align-items: baseline; gap: 0.45rem; }
+
+.kpi .k {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
+
+.kpi .v { font-variant-numeric: tabular-nums; }
+
+/* ---------- 视图切换 ---------- */
+
+.tabs {
+  margin: 1.6rem 0 2rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.tabs button {
+  background: none;
+  border: 0;
+  padding: 0.1rem 0;
+  font: inherit;
+  color: var(--ink-faint);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+
+.tabs button.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.tabs .sep { padding: 0 0.5rem; }
+
+/* ---------- 正文 ---------- */
+
+.pane { display: none; }
+.pane.on { display: block; }
+
+.pane h2 {
+  margin: 2.4rem 0 0.9rem;
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.pane h2:first-child { margin-top: 0; }
+
+.pane p {
+  margin: 0 0 0.9rem;
+  text-align: justify;
+  text-justify: inter-ideograph;
+  hyphens: auto;
+}
+
+.pane p.lead { text-indent: 0; }
+
+.pane ul, .pane ol {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.pane li { margin-bottom: 0.35rem; text-align: justify; }
+
+.pane blockquote {
+  margin: 1.2rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+/* ---------- 表格：书表线 ---------- */
+
+table.md {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0 1.6rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+table.md thead th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+
+table.md td {
+  padding: 0.42rem 0.6rem;
+  vertical-align: top;
+  border-bottom: 1px solid #e7e2d6;
+}
+
+table.md tbody tr:last-child td { border-bottom: 0; }
+
+table.md td.num, table.md th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- 时间轴 ---------- */
+
+.timeline { margin-top: 0.4rem; }
+
+.timeline .meta {
+  margin: 0 0 1.1rem;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  gap: 0.2rem 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid #e7e2d6;
+}
+
+.tl-item:first-of-type { border-top: 1px solid var(--rule); }
+
+.tl-item time {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  padding-top: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-item p {
+  margin: 0;
+  font-size: 0.95rem;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+/* ---------- 热度 ---------- */
+
+.hot-item {
+  padding: 0.6rem 0;
+  border-top: 1px solid #e7e2d6;
+}
+
+.hot-item:first-of-type { border-top: 1px solid var(--rule); }
+
+.hot-item .h {
+  margin: 0 0 0.2rem;
+  font-size: 0.95rem;
+}
+
+.hot-item .m {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+.hot-item .m .likes { font-variant-numeric: tabular-nums; color: var(--accent); }
+
+/* ---------- 页脚 ---------- */
+
+.colophon {
+  margin-top: 3.2rem;
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+  line-height: 1.7;
+}
+
+.colophon p { margin: 0.4rem 0 0; }
+
+.colophon code { font-family: var(--mono); font-size: 0.9em; }
+
+/* ---------- 小屏 ---------- */
+
+@media (max-width: 34rem) {
+  body { font-size: 16px; padding: 2rem 1rem 3rem; }
+  .doctitle { font-size: 1.5rem; }
+  .tl-item { grid-template-columns: 1fr; }
+  .tl-item time { padding-top: 0; }
+  .runninghead { flex-direction: column; gap: 0.1rem; }
+}
+
+/* ---------- 打印 ---------- */
+
+@media print {
+  html, body { background: #fff; }
+  body { padding: 0; font-size: 11pt; }
+  .tabs { display: none; }
+  .pane { display: block !important; page-break-before: always; }
+  .pane:first-of-type { page-break-before: avoid; }
+  table.md { page-break-inside: avoid; }
+}

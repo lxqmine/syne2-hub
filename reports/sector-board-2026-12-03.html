@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>板块看板 2026-12-03</title>
+<style>
+:root{--paper:#fbfaf6;--ink:#1b1f24;--body:#3f4752;--mut:#6b7480;--rule:#e3dfd5;--accent:#1d4e89;--up:#c0392b;--dn:#1e7e4a;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 24px 80px}
+.mast{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:10px}
+.mast h1{margin:0;font-size:21px;letter-spacing:.02em}
+.mast .meta{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.kpis{display:flex;gap:0;border-bottom:1px solid var(--rule);padding:14px 0}
+.kpi{flex:1;padding:0 14px;border-right:1px solid var(--rule)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut);font-size:12px}
+h2{font-size:15px;margin:26px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:baseline}
+h2 .sub{font-size:12px;color:var(--mut);font-weight:400}
+h3{font-size:13px;color:var(--body);margin:16px 0 6px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid #ece8de;text-align:right;font-size:12.5px}
+th{background:#f4f1ea;color:var(--body);font-weight:700;border-bottom:1px solid var(--rule)}
+td.l,th.l{text-align:left}
+.code{color:var(--mut);font-size:11px;margin-left:6px}
+.role{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;border:1px solid}
+.role.lead{color:#9a6700;border-color:#dfc88e;background:#fdf6e3}
+.role.up{color:var(--up);border-color:#e7b3ad;background:#fceeec}
+.role.flat{color:var(--accent);border-color:#bdd3ec;background:#ebf2fa}
+.role.dim{color:var(--mut);border-color:var(--rule)}
+.ev{border:1px solid var(--rule);border-radius:4px;padding:0 5px;font-size:11px}
+.ev.ok{color:var(--dn);border-color:#a8dbbe;background:#eaf6ef}
+.ev.warn{color:var(--warn);border-color:#e5d4a6;background:#fdf6e3}
+.ev.dim{color:var(--mut)}
+.flag{font-size:10px;color:var(--warn);border:1px solid #e5d4a6;border-radius:4px;padding:0 4px;margin-left:6px}
+small,.small{font-size:11.5px;color:var(--body)}
+.audit{margin-top:10px;border-left:2px solid var(--warn);padding:6px 12px;background:#fdf9f2}
+.audit b{color:var(--warn)}
+.dim2{color:var(--mut);font-size:12px}
+</style></head><body><div class="wrap">
+<div class="mast"><h1>板块看板 · 2026-12-03</h1><div class="meta">数据：东财涨停池 88 只 ｜ 结构：链 → 段 → 个股 ｜ 分层：角色 / 证据 / 归错类</div></div>
+<div class="kpis">
+  <div class="kpi"><b>88</b><span>涨停</span></div>
+  <div class="kpi"><b>14</b><span>连板（≥2）</span></div>
+  <div class="kpi"><b>6</b><span>最高板</span></div>
+  <div class="kpi"><b>30</b><span>化工涨停</span></div>
+  <div class="kpi"><b>530.3</b><span>涨停股成交额（亿）</span></div>
+</div>
+<h2>华为算力链<span class="sub">判据：与鲲鹏/昇腾/鸿蒙有公开业务关系，取名单不取接口成分</span></h2><h3>IT服务（信创集成）　<span class="sub">6 只</span></h3><table><tr><th class="l">股票</th><th>角色</th><th>涨幅</th><th>连板</th><th>成交额(亿)</th><th>封单/成交</th><th>证据</th><th class="l">出处</th></tr><tr class="r-lead">
+    <td class="l"><b>常山北明</b><span class="code">000158</span></td>
+    <td><span class="role lead">龙头</span></td>
+    <td class="n">9.99%</td>
+    <td class="n">6</td>
+    <td class="n">64.4</td>
+    <td class="n">0.10</td>
+    <td><span class="ev ok">核</span></td>
+    <td class="l small">半年报：参股华鲲振宇</td>
+  </tr><tr class="r-dim">
+    <td class="l"><b>拓维信息</b><span class="code">002261</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">0.59%</td>
+    <td class="n">—</td>
+    <td class="n">106.5</td>
+    <td class="n">—</td>
+    <td><span class="ev ok">核</span></td>
+    <td class="l small">公告：昇腾一体机</td>
+  </tr><tr class="r-dim">
+    <td class="l"><b>华胜天成</b><span class="code">600410</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">-4.51%</td>
+    <td class="n">—</td>
+    <td class="n">106.8</td>
+    <td class="n">—</td>
+    <td><span class="ev ok">核</span></td>
+    <td class="l small">公告：昇腾服务器出货</td>
+  </tr><tr class="r-dim">
+    <td class="l"><b>神州数码</b><span class="code">000034</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">8.25%</td>
+    <td class="n">—</td>
+    <td class="n">65.2</td>
+    <td class="n">—</td>
+    <td><span class="ev warn">传</span></td>
+    <td class="l small">渠道调研，未披露</td>
+  </tr><tr class="r-up">
+    <td class="l"><b>东华软件</b><span class="code">002065</span></td>
+    <td><span class="role up">连板</span></td>
+    <td class="n">9.99%</td>
+    <td class="n">2</td>
+    <td class="n">6.1</td>
+    <td class="n">0.29</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-dim">
+    <td class="l"><b>先进数通</b><span class="code">300541</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">2.47%</td>
+    <td class="n">—</td>
+    <td class="n">10.2</td>
+    <td class="n">—</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr></table><h3>软件（安全/创意）　<span class="sub">2 只</span></h3><table><tr><th class="l">股票</th><th>角色</th><th>涨幅</th><th>连板</th><th>成交额(亿)</th><th>封单/成交</th><th>证据</th><th class="l">出处</th></tr><tr class="r-dim">
+    <td class="l"><b>创意信息</b><span class="code">300366</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">-4.03%</td>
+    <td class="n">—</td>
+    <td class="n">14.5</td>
+    <td class="n">—</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-dim">
+    <td class="l"><b>启明星辰</b><span class="code">002439</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">6.46%</td>
+    <td class="n">—</td>
+    <td class="n">23.7</td>
+    <td class="n">—</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr></table><h3>光互连　<span class="sub">1 只</span></h3><table><tr><th class="l">股票</th><th>角色</th><th>涨幅</th><th>连板</th><th>成交额(亿)</th><th>封单/成交</th><th>证据</th><th class="l">出处</th></tr><tr class="r-dim">
+    <td class="l"><b>光迅科技</b><span class="code">002281</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">6.76%</td>
+    <td class="n">—</td>
+    <td class="n">111.7</td>
+    <td class="n">—</td>
+    <td><span class="ev ok">核</span></td>
+    <td class="l small">年报：光模块营收占比</td>
+  </tr></table><h2>家电/短链<span class="sub">判据：白电与小家电的现金流与股息，不当成长股炒</span></h2><h3>白电　<span class="sub">2 只</span></h3><table><tr><th class="l">股票</th><th>角色</th><th>涨幅</th><th>连板</th><th>成交额(亿)</th><th>封单/成交</th><th>证据</th><th class="l">出处</th></tr><tr class="r-dim">
+    <td class="l"><b>格力电器</b><span class="code">000651</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">0.18%</td>
+    <td class="n">—</td>
+    <td class="n">12.1</td>
+    <td class="n">—</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-dim">
+    <td class="l"><b>海尔智家</b><span class="code">600690</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">0.60%</td>
+    <td class="n">—</td>
+    <td class="n">10.2</td>
+    <td class="n">—</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr></table><h3>小家电　<span class="sub">2 只</span></h3><table><tr><th class="l">股票</th><th>角色</th><th>涨幅</th><th>连板</th><th>成交额(亿)</th><th>封单/成交</th><th>证据</th><th class="l">出处</th></tr><tr class="r-dim">
+    <td class="l"><b>九阳股份</b><span class="code">002242</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">-10.00%</td>
+    <td class="n">—</td>
+    <td class="n">39.5</td>
+    <td class="n">—</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-dim">
+    <td class="l"><b>苏 泊 尔</b><span class="code">002032</span></td>
+    <td><span class="role dim">未涨停</span></td>
+    <td class="n">1.15%</td>
+    <td class="n">—</td>
+    <td class="n">2.0</td>
+    <td class="n">—</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr></table><h2>化工（今日事件驱动）<span class="sub">判据：今日涨停里行业=化学制品/化学原料，全是一板</span></h2><h3>化学制品+原料　<span class="sub">30 只</span></h3><table><tr><th class="l">股票</th><th>角色</th><th>涨幅</th><th>连板</th><th>成交额(亿)</th><th>封单/成交</th><th>证据</th><th class="l">出处</th></tr><tr class="r-flat">
+    <td class="l"><b>保利联合</b><span class="code">002037</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.01%</td>
+    <td class="n">1</td>
+    <td class="n">0.5</td>
+    <td class="n">2.89</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>江南化工</b><span class="code">002226</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.06%</td>
+    <td class="n">1</td>
+    <td class="n">1.1</td>
+    <td class="n">8.16</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>北化股份</b><span class="code">002246</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.00%</td>
+    <td class="n">1</td>
+    <td class="n">0.8</td>
+    <td class="n">7.76</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>昊华科技</b><span class="code">600378</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">9.99%</td>
+    <td class="n">1</td>
+    <td class="n">3.1</td>
+    <td class="n">1.50</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>易普力</b><span class="code">002096</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.06%</td>
+    <td class="n">1</td>
+    <td class="n">0.8</td>
+    <td class="n">0.53</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>中化国际</b><span class="code">600500</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">9.92%</td>
+    <td class="n">1</td>
+    <td class="n">1.7</td>
+    <td class="n">0.64</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>联盛化学</b><span class="code">301212</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">19.98%</td>
+    <td class="n">1</td>
+    <td class="n">0.5</td>
+    <td class="n">0.44</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>正丹股份</b><span class="code">300641</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">20.04%</td>
+    <td class="n">1</td>
+    <td class="n">2.5</td>
+    <td class="n">0.39</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>国泰集团</b><span class="code">603977</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">9.98%</td>
+    <td class="n">1</td>
+    <td class="n">3.9</td>
+    <td class="n">0.03</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>迪尔化工</b><span class="code">920304</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">29.90%</td>
+    <td class="n">1</td>
+    <td class="n">1.2</td>
+    <td class="n">0.16</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>凯龙股份</b><span class="code">002783</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.03%</td>
+    <td class="n">1</td>
+    <td class="n">1.5</td>
+    <td class="n">0.31</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>雪峰科技</b><span class="code">603227</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.03%</td>
+    <td class="n">1</td>
+    <td class="n">1.7</td>
+    <td class="n">0.24</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>中盐化工</b><span class="code">600328</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">9.98%</td>
+    <td class="n">1</td>
+    <td class="n">2.8</td>
+    <td class="n">0.06</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>金牛化工</b><span class="code">600722</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.03%</td>
+    <td class="n">1</td>
+    <td class="n">16.1</td>
+    <td class="n">0.07</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>长华化学</b><span class="code">301518</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">20.00%</td>
+    <td class="n">1</td>
+    <td class="n">1.5</td>
+    <td class="n">0.33</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>滨化股份</b><span class="code">601678</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">9.95%</td>
+    <td class="n">1</td>
+    <td class="n">5.3</td>
+    <td class="n">0.13</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>亚太实业</b><span class="code">000691</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.07%</td>
+    <td class="n">1</td>
+    <td class="n">1.0</td>
+    <td class="n">0.26</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>集泰股份</b><span class="code">002909</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.02%</td>
+    <td class="n">1</td>
+    <td class="n">0.9</td>
+    <td class="n">0.85</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>大洋生物</b><span class="code">003017</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.02%</td>
+    <td class="n">1</td>
+    <td class="n">1.5</td>
+    <td class="n">0.09</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>凯美特气</b><span class="code">002549</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.04%</td>
+    <td class="n">1</td>
+    <td class="n">8.5</td>
+    <td class="n">0.12</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>和远气体</b><span class="code">002971</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.01%</td>
+    <td class="n">1</td>
+    <td class="n">5.9</td>
+    <td class="n">0.06</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>多氟多</b><span class="code">002407</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.01%</td>
+    <td class="n">1</td>
+    <td class="n">27.9</td>
+    <td class="n">0.08</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>中欣氟材</b><span class="code">002915</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.03%</td>
+    <td class="n">1</td>
+    <td class="n">3.5</td>
+    <td class="n">0.07</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>红墙股份</b><span class="code">002809</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">9.95%</td>
+    <td class="n">1</td>
+    <td class="n">1.9</td>
+    <td class="n">0.08</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>壶化股份</b><span class="code">003002</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.03%</td>
+    <td class="n">1</td>
+    <td class="n">2.7</td>
+    <td class="n">0.10</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>百合花</b><span class="code">603823</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.00%</td>
+    <td class="n">1</td>
+    <td class="n">10.2</td>
+    <td class="n">0.02</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>兴欣新材</b><span class="code">001358</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.02%</td>
+    <td class="n">1</td>
+    <td class="n">4.3</td>
+    <td class="n">0.25</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>金浦钛业</b><span class="code">000545</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">9.89%</td>
+    <td class="n">1</td>
+    <td class="n">1.7</td>
+    <td class="n">0.05</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>德美化工</b><span class="code">002054</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">9.95%</td>
+    <td class="n">1</td>
+    <td class="n">2.2</td>
+    <td class="n">0.10</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr><tr class="r-flat">
+    <td class="l"><b>华昌化工</b><span class="code">002274</span></td>
+    <td><span class="role flat">首板</span></td>
+    <td class="n">10.09%</td>
+    <td class="n">1</td>
+    <td class="n">2.3</td>
+    <td class="n">0.03</td>
+    <td><span class="ev dim">未披</span></td>
+    <td class="l small"></td>
+  </tr></table>
+<h2>归错类（audit）<span class="sub">市场当成 A，实际是 B</span></h2>
+<div class="audit"><b>四川长虹 600839</b>　被当成：小家电（九阳系）　实际：主业是电视与 ICT，同时是华鲲振宇股东<br>
+  写法建议：归到华为算力链，不归家电；家电只作现金流参照　（风险标签 +1（身份混淆））</div>
+<h2>这一版改了什么<span class="sub">相对前一版板块日报</span></h2>
+<div class="dim2">
+1. 板块不再手写两段，改成「链 → 段 → 个股」三层：段可以空，链必须写判据。<br>
+2. 每只票加<b>证据状态</b>（核 / 传 / 未披）与出处，空着就写"未披"，不许留白。<br>
+3. 加 <b>audit</b> 字段：记"市场归错类"的票，并给出该归到哪。<br>
+4. 连板天梯不再是主角，降成表里的两列（连板 / 封单比），角色由连板数派生。<br>
+5. 缺的字段照实说：<b>stage（产业阶段）与 eta（时点）这一版没写</b>，因为要给 88 只票各写一句"处于什么阶段"，我没有事实来源，写了就是编。
+</div>
+</div></body></html>

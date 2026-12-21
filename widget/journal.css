@@ -1,0 +1,237 @@
+/* 期刊排版的本地化层。
+ *
+ * 取值不是我自己拍的：字体栈、字号、行高、表格线、链接色全部照抄期刊自己的 HTML 版 CSS
+ * （原文件存在 tools/report/widget-assets/vendor/，未改一字）：
+ *   - Springer: enhanced-darwin-journal-ab85f09f5b.css / print-a49d738494.css
+ *   - Nature:   enhanced-article-nature-branded-9575788216.css / article-print-e6e3a4b2cf.css
+ * 两者是同一套设计系统：正文 Merriweather，标题 Merriweather Sans，
+ * body 1.125rem / line-height 1.8，段落 margin-bottom 2rem，
+ * 表头 #f3f3f3 + 下边框 2px #dadada，链接 #025e8d。
+ * 这一层只做两件事：把那些 token 落到本页的类名上；补中文的衬线回退与两端对齐。
+ */
+
+:root {
+  --ink: #222;
+  --ink-soft: #555;
+  --ink-faint: #777;
+  --paper: #fff;
+  --rule: #dadada;
+  --th-bg: #f3f3f3;
+  --link: #025e8d;
+  --serif: Merriweather, Georgia, "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  --sans: "Merriweather Sans", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --measure: 42rem;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: .08em; text-decoration-thickness: .0625rem; }
+a:hover { color: #01324b; }
+
+/* ---------- 刊头 ---------- */
+.masthead {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem 1.4rem 0;
+  border-top: 3px solid var(--ink);
+}
+.journal {
+  font-family: var(--sans);
+  font-size: .78rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: .9rem 0 0;
+}
+h1 {
+  font-family: var(--sans);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: .4rem 0 .6rem;
+  letter-spacing: -.01em;
+}
+.byline {
+  font-family: var(--sans);
+  font-size: .875rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.1rem;
+}
+.runninghead {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--sans);
+  font-size: .78rem;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: .5rem 0;
+  margin: 0 0 2.2rem;
+}
+.rule-double, .rule-thin { display: none; }
+
+/* ---------- 题记 ---------- */
+.abstract {
+  max-width: var(--measure);
+  margin: 0 auto 2.2rem;
+  padding: 0 1.4rem;
+}
+.abstract .label {
+  font-family: var(--sans);
+  font-size: .78rem;
+  letter-spacing: .12em;
+  color: var(--ink-faint);
+  border-left: 3px solid var(--ink);
+  padding-left: .6rem;
+  margin: 0 0 .8rem;
+}
+.abstract p.abs-body { margin: 0 0 1rem; text-align: justify; text-justify: inter-ideograph; }
+.kpi, .kpis {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  font-family: var(--sans);
+}
+.kpi li, .kpis li { display: flex; flex-direction: column; }
+.kpi .k, .kpis .k { font-size: .72rem; letter-spacing: .1em; color: var(--ink-faint); }
+.kpi .v, .kpis .v { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- 切页 ---------- */
+nav.tabs {
+  max-width: var(--measure);
+  margin: 0 auto 1.6rem;
+  padding: 0 1.4rem;
+  display: flex;
+  align-items: baseline;
+  gap: .9rem;
+  border-bottom: 1px solid var(--rule);
+}
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: .55rem 0 .5rem;
+  font-family: var(--sans);
+  font-size: .875rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+nav.tabs button.on { color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
+nav.tabs .sep { color: var(--rule); }
+
+/* ---------- 正文 ---------- */
+main { max-width: var(--measure); margin: 0 auto; padding: 0 1.4rem 5rem; }
+.pane { display: none; }
+.pane.on { display: block; }
+
+h2 {
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 2.8rem 0 1rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--rule);
+}
+h3 { font-family: var(--sans); font-size: 1.25rem; margin: 1.8rem 0 .6rem; }
+p { margin: 0 0 2rem; text-align: justify; text-justify: inter-ideograph; }
+ul, ol { margin: 0 0 2rem; padding-left: 1.4rem; }
+li { margin-bottom: .5rem; }
+blockquote {
+  margin: 0 0 2rem;
+  padding: .2rem 0 .2rem 1rem;
+  border-left: 3px solid var(--rule);
+  color: var(--ink-soft);
+}
+code { font-family: var(--mono); font-size: .92em; background: #f6f6f6; padding: .1em .3em; }
+strong { font-weight: 700; }
+
+/* 期刊表格：表头底色 + 2px 下边框，无竖线 */
+table.md {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0;
+  font-size: .875rem;
+  line-height: 1.4;
+  margin: 0 0 2rem;
+  font-family: var(--sans);
+}
+table.md th {
+  text-align: left;
+  background: var(--th-bg);
+  border-bottom: 2px solid var(--rule);
+  font-weight: 700;
+  padding: 8px;
+}
+table.md td { padding: 8px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+table.md .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- 时间轴：时间顶格，等宽 ---------- */
+.timeline .meta {
+  font-family: var(--sans);
+  font-size: .8rem;
+  color: var(--ink-faint);
+  margin-bottom: 1.4rem;
+}
+.tl-item {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr;
+  gap: 1rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.tl-item time {
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--ink-faint);
+  padding-top: .35rem;
+  font-variant-numeric: tabular-nums;
+}
+.tl-item p { margin: 0; text-align: justify; text-justify: inter-ideograph; }
+
+/* ---------- 热度 ---------- */
+.hot-item { padding: .8rem 0; border-bottom: 1px solid #f0f0f0; }
+.hot-item .h { margin: 0 0 .2rem; font-weight: 700; text-align: left; }
+.hot-item .m { margin: 0; font-family: var(--sans); font-size: .8rem; color: var(--ink-faint); }
+.hot-item .likes { color: #b3261e; font-variant-numeric: tabular-nums; }
+
+/* ---------- 页脚 ---------- */
+footer.colophon {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1.2rem 1.4rem 4rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: .78rem;
+  color: var(--ink-faint);
+}
+footer.colophon p { margin: 0 0 .4rem; text-align: left; }
+
+/* ---------- 打印：照期刊 print 规则 ---------- */
+@media print {
+  body { font-size: 10.5pt; line-height: 1.6; }
+  .masthead { padding-top: 0; border-top-width: 2px; }
+  nav.tabs, .noprint { display: none; }
+  h1, h2, h3, p, ul { margin-bottom: 12pt; }
+  h2 { page-break-after: avoid; }
+  table.md, .tl-item { page-break-inside: avoid; }
+  a { color: var(--ink); text-decoration: none; }
+  @page { margin: 18mm 16mm; }
+}

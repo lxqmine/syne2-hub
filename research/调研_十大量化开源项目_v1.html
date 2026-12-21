@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十个量化开源项目：抖音视频内容整理 + 星数核对 v1</title><style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 96px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#d6d6d6} p{margin:0 0 14px}
+code{background:#1a1f27;padding:1px 5px;border-radius:3px;font-size:14px}
+pre{background:#141920;padding:14px;border-radius:6px;overflow:auto} pre code{background:none;padding:0}
+ul{margin:0 0 14px;padding-left:22px} li{margin:0 0 6px}
+blockquote{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line);color:var(--mut)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 26px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .d{color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{margin-bottom:26px;font-size:14px}
+.card{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px;font-weight:600}
+footer{margin-top:54px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--line);color:var(--fg);border-radius:6px;font-size:15px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="./">← 研究与分析</a>　<a href="../search.html">搜索</a></div>
+<h1>十个量化开源项目：抖音视频内容整理 + 星数核对 v1</h1>
+<p class="meta">研究与分析　　1,153 汉字</p>
+<h1>十个量化开源项目：抖音视频内容整理 + 星数核对 v1</h1>
+<blockquote>来源：用户给的抖音视频 <code>modal_id=7713834955729587482</code>，作者 <strong>@量化舵</strong>，时长 02:51，发布"1 周前"，互动数 收藏 2671 / 赞 1782（收藏大于赞）。</blockquote>
+<blockquote>抓法：CDP 附着已登录的关卡浏览器（127.0.0.1:9240）打开该 modal，取容器 <code>innerText</code>（含"章节要点"折叠区）；星数用 GitHub REST API <code>/repos/{owner}/{repo}</code> 逐个核，2026-12-07 22:5x 取。</blockquote>
+<blockquote>结论先行：<strong>十个项目全部核到，星数与视频基本吻合；只有排序有一处颠倒。</strong></blockquote>
+<h2>一、视频讲了什么（作者的章节结构）</h2>
+<p>原视频按"星数从高到低"盘点十个仓库，每条约 15 秒，最后一句"只盘点工具，不荐股"。</p>
+<p>| # | 项目（视频名） | 实测仓库 | 视频说 | 实测星数 | 语言 | 一句话 | |---:|---|---|---:|---:|---|---| | 1 | TradingAgents | <code>TauricResearch/TradingAgents</code> | 12 万 | <strong>125,691</strong> | TypeScript | 多个 AI 智能体分工写投研报告 | | 2 | OpenBB | <code>openbq-org/OpenBB</code> | 7.6 万 | <strong>76,130</strong> | Python | 开放数据平台，代码取行情/基本面 | | 3 | DailyStockAnalysis | <code>ZhuLinsen/daily_stock_analysis</code> | 7.5 万 | <strong>76,584</strong> | Python | LLM 驱动的多市场分析：行情、新闻、看板、推送、零成本定时 | | 4 | Qlib | <code>microsoft/qlib</code> | 5 万 | <strong>50,911</strong> | Python | 微软的 AI 量化平台：数据处理/模型训练/回测 | | 5 | VNPY（VeighNa） | <code>vnpy/vnpy</code> | 4.6 万 | <strong>46,655</strong> | Python | 国产交易框架，接很多柜台接口 | | 6 | Vibe-Trading | <code>HKUDS/Vibe-Trading</code> | 3.9 万 | <strong>39,776</strong> | Python | 港大实验室，"说人话"出研报/回测/模拟组合 | | 7 | FinceptTerminal | <code>Fincept-Corporation/FinceptTerminal</code> | 3.4 万 | <strong>34,585</strong> | C++ | 开源版专业金融终端，20 个功能页 | | 8 | NautilusTrader | <code>nautechsystems/nautilus_trader</code> | 3.2 万 | <strong>32,109</strong> | Rust | 生产级交易引擎，回测与实盘同一套代码 | | 9 | AwesomeQuant | <code>wilsonfreitas/awesome-quant</code> | 3.1 万 | <strong>31,128</strong> | Python | 量化资源地图：19 分类、700+ 库 | | 10 | YFinance | <code>ranaroussi/yfinance</code> | 2.6 万 | <strong>26,114</strong> | Python | 用 Python 下海外市场历史行情 |</p>
+<h2>二、与原视频的三处差异（核出来的，不是猜的）</h2>
+<p>1. <strong>排序错了两位</strong>：视频说 OpenBB 7.6 万在 DailyStockAnalysis 7.5 万之前；实测 <code>daily_stock_analysis</code> <strong>76,584</strong> &gt; <code>openbq-org/OpenBB</code> <strong>76,130</strong>，差 454 星。这种量级的差属于"今天谁多几条 star"，但按它自己的排序规则就是反的。 2. <strong>Vibe-Trading 的真身</strong>要带连字符：<code>HKUDS/Vibe-Trading</code>（39,776）。不带连字符的 <code>VibeTradingLabs/vibetrading</code> 只有 <strong>123 星</strong>，<code>Jamailar/VibeTrading</code> 只有 <strong>42 星</strong> —— 搜名字容易搜到小的那个，我核的时候先踩了这个坑。 3. <strong>OpenBB 的组织名不是 <code>OpenBB-finance</code></strong>：那个路径 API 返回空，真身是 <code>openbq-org/OpenBB</code>（7.6 万）。</p>
+<h2>三、和我们这套东西的对照</h2>
+<p>我们已有的（对齐视频里的位置）：</p>
+<p>| 视频里的东西 | 我们对应什么 | 状态 | |---|---|---| | Qlib 的四层框架 + PIT + Recorder | <code>server/sdd/</code>、<code>raw/md/metric/judge/view</code> 五层、<code>asof/valid_from</code> | 读过官方文档、抄了分层；<strong>PIT 还没落进 repos</strong> | | NautilusTrader "回测实盘同源" | <code>sim/engine.py</code>（三条铁律 + 泄露检查） | 有雏形，但 <code>sim/</code> 与 <code>server/</code> 是两套代码 | | DailyStockAnalysis 的"自动抓+分析+推送" | <code>tools/report/</code> 日报 + <code>tools/news/em.mjs</code> | 已跑通，比它多一层"断言/失效条件" | | AwesomeQuant 的资源地图 | 我们自己攒的 <code>agent-specs/调研_量化机构架构_v1.md</code> 名录 | 有，但没成索引 | | FinceptTerminal 的"终端 20 页" | <code>web/</code> 十二个标签 | 我们更窄但更深（断言账本它没有） |</p>
+<p>可以直接拿的三样（按性价比排）：</p>
+<p>1. <strong><code>awesome-quant</code> 当索引</strong>，不抄代码。它是 700+ 库的地图，我们的调研文档缺的就是这种"按分类能查"的索引。动作：拉它的 README 目录结构，映射到我们的 <code>调研_量化机构架构_v1.md</code>，标注"已用/备选/不用"。 2. <strong><code>yfinance</code> 补海外数据</strong>。我们现在只有 A 股（<code>raw.quote</code> 5,225 只、<code>raw.valuation</code>、<code>raw.finance_ind</code>），没有美股/港股，也没法验证"贴水是成本表"这类结论在别的市场成不成立。动作：先用它在 <code>tools/finance/</code> 加一个 <code>overseas.py</code>，只取 3 个指数（SPX/NDX/HSI）做对照。 3. <strong><code>HKUDS/Vibe-Trading</code> 的做法</strong>："一句人话 → 研报/回测/模拟组合"，本质是把自然语言落到已有管线上。我们有管线（percept/rank/blend/claim）但没入口。动作：不是接 LLM，而是先把它那套"意图 → 参数"的字段表抄过来，看我们的 <code>strategy/*.json</code> 缺哪几个字段。</p>
+<p>明确不碰的两样：</p>
+<ul>
+<li><strong><code>TradingAgents</code>（12.5 万星）</strong>：多智能体分工写研报。它的成本在 LLM 调用，我们的原则是"断言必须能被打掉"，一个由 LLM 生成的研报既不可复算也无法归因，接进来会污染 <code>judge.claim</code> 的判据面。可以读它的 prompt 分工思路，不接代码。</li>
+<li><strong><code>FinceptTerminal</code>（3.4 万星，C++）</strong>：开源专业终端，工程量大、语言栈不同，我们的价值不在终端壳子上。</li>
+</ul>
+<h2>四、必须写下来的免责</h2>
+<ul>
+<li><strong>星数不是质量</strong>。这十个里星数最高的 <code>TradingAgents</code> 恰恰是最不该直接用的（理由见上）；星数最低的 <code>yfinance</code> 反而是我建议第一个接的（因为它的边界清楚、可核）。</li>
+<li>视频时长 02:51、每个项目 15 秒，<strong>必然只能说到"是什么"，说到"怎么用"就不够了</strong>。本报告里所有"能用/不能用"的判断是我按我们的约束加的，不是视频里的观点。</li>
+<li>星数是 2026-12-07 22:5x 的快照，视频发布"1 周前"，中间会漂；下次引用前重核一遍 API。</li>
+</ul>
+<h2>五、如果只做一件事</h2>
+<p>把 <code>awesome-quant</code> 的分类目录拉下来，跟我们的调研文档做一次对表，标出"我们已经有的 / 该有但没有的 / 明确不要的"三档。这是十分钟能出结果、且能长期复用的一张表。</p>
+<footer>自动生成 · syne2 · 2026-12-21</footer>
+</div></body></html>

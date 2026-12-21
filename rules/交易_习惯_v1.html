@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交易习惯（本人自述，可 append）</title><style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 96px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#d6d6d6} p{margin:0 0 14px}
+code{background:#1a1f27;padding:1px 5px;border-radius:3px;font-size:14px}
+pre{background:#141920;padding:14px;border-radius:6px;overflow:auto} pre code{background:none;padding:0}
+ul{margin:0 0 14px;padding-left:22px} li{margin:0 0 6px}
+blockquote{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line);color:var(--mut)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 26px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .d{color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{margin-bottom:26px;font-size:14px}
+.card{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px;font-weight:600}
+footer{margin-top:54px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--line);color:var(--fg);border-radius:6px;font-size:15px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="./">← 判据与方法</a>　<a href="../search.html">搜索</a></div>
+<h1>交易习惯（本人自述，可 append）</h1>
+<p class="meta">判据与方法　　807 汉字</p>
+<h1>交易习惯（本人自述，可 append）</h1>
+<p>用途：本人自己定的看盘习惯与工具偏好。放在这里而不是散在对话里，是因为<strong>习惯要能被下一轮的执行直接读</strong>——报告形状、盘中巡检、参数化都要从这里取，不许我临时替他决定。</p>
+<p>写法规矩：一条一行，写清「什么时候看什么、看多久、看到什么算数」。不写"关注""留意"这类没有阈值的词。</p>
+<h2>一、级别与时段</h2>
+<p>| 日期 | 习惯（原话要点） | 落地方式 | | --- | --- | --- | | 2026-12-10 | 15 分钟级别线与 30 分钟级别线，<strong>上午、下午分别看一次</strong> | 上午一次（开盘后第一根 30 分钟线走完，约 10:00）、下午一次（14:00 前后）；两次各看 15 分钟与 30 分钟两个级别，不混看 |</p>
+<p>落地要点：</p>
+<p>1. 「分别看」＝上午一次、下午一次，不是"上下午各盯一路"。两次之间不重复刷新，中间只看是否破位。 2. 两个级别同时看，但要先定谁说话：<strong>30 分钟定方向，15 分钟定进出</strong>（这条是我推的，本人未确认，标待定）。 3. 现有数据只有日频（<code>raw.quote</code> 为日线），分钟线未接——这条习惯目前<strong>无法执行</strong>，属数据缺口，记在这里当待办。</p>
+<h2>二、盘口数据</h2>
+<p>| 日期 | 习惯（原话要点） | 落地方式 | | --- | --- | --- | | 2026-12-10 | L2 数据也有用 | 待定口径：是看十档挂单、还是逐笔成交、还是委托队列。三种口径对策略含义完全不同，本人未指定，标待定 |</p>
+<h2>三、一天三次注意力（2026-12-17）</h2>
+<p>| 时点 | 看什么 | 看到什么算数 | 落地方式 | | --- | --- | --- | --- | | <strong>9:25</strong> | 竞价强度：昨日涨停池今日竞价高开占比、中位涨幅、连板竞价 | 高开占比 ≥60% 且中位 ≥+2% 算强；高开 &lt;40% 或中位 &lt;−1% 算弱；其余中性（只作温度计，不当买卖扳机） | 已接入 9:25 微信推送（<code>tools/stock/auction-strength.mjs</code>） | | <strong>约 10:00</strong>（开盘半小时后） | 资金流入：主线板块净流入是否延续，对比前一日 | 连续两日净流入缩水（腰斩或转负）＝抱团散；只看昨日＋今日两条线；同花顺与东财口径不可混算 | 待接自动推送（现看午间/收盘报告） | | <strong>14:30</strong> | 高度与广度：最高板、连板家数、涨停家数、涨跌家数、两市成交额 | 高度不升而涨停增加＝高切低，不是主升；最高板/连板不升，隔日轮动多一日游 | 待接自动推送（现看收盘报告） |</p>
+<p>落地要点：</p>
+<p>1. 三个时点有先后依赖：竞价定情绪起点，流入定抱团是否续，高度广度定是不是高切低；跳过前一步单看后一步会误判。 2. 其余时间不盯分时，只在预设点位（卖点/止损）被触发时看。 3. 退潮期仓位上限 10%、单笔 1–3 日；加仓需量比 ≥1.1 且涨停不降，两条同时满足（见 <code>情绪周期_口径_v1.md</code>）。 4. 9:25 用推送那几行，不翻手机行情列表；热门榜前 50 不作为样本，样本用昨日涨停池（约 30–60 只）。</p>
+<h2>四、待确认</h2>
+<ul>
+<li>15/30 分钟级别看的是哪个指数（沪深300／创业板／个股）；</li>
+<li>L2 指十档盘口、逐笔委托、还是逐笔成交；</li>
+<li>上午那一次是否固定在 10:00，下午是否固定在 14:00。</li>
+</ul>
+<footer>自动生成 · syne2 · 2026-12-21</footer>
+</div></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>热榜 · 情绪风向 v1</title><style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 96px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#d6d6d6} p{margin:0 0 14px}
+code{background:#1a1f27;padding:1px 5px;border-radius:3px;font-size:14px}
+pre{background:#141920;padding:14px;border-radius:6px;overflow:auto} pre code{background:none;padding:0}
+ul{margin:0 0 14px;padding-left:22px} li{margin:0 0 6px}
+blockquote{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line);color:var(--mut)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 26px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .d{color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{margin-bottom:26px;font-size:14px}
+.card{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px;font-weight:600}
+footer{margin-top:54px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--line);color:var(--fg);border-radius:6px;font-size:15px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="./">← 判据与方法</a>　<a href="../search.html">搜索</a></div>
+<h1>热榜 · 情绪风向 v1</h1>
+<p class="meta">判据与方法　　776 汉字</p>
+<h1>热榜 · 情绪风向 v1</h1>
+<p>来源：<code>tools/social/leaderboard.mjs</code>（16 个源）→ <code>hub/public/social/leaderboard.html</code> / <code>leaderboard.json</code> / <code>hot-diff.json</code>，每日快照落 <code>hub/public/social/hot-archive/YYYY-MM-DD[-HHMM].json</code>。 定时任务：<code>03:50</code> daily「热榜快照（情绪风向）」＋ <code>15:10</code> 交易日「热榜快照（收盘后·情绪风向）」；只记录，不改判据。</p>
+<h2>口径</h2>
+<p>热榜 = 平台自己的排名（热度/人气/播放/推文量），<strong>不是</strong>涨幅，也<strong>不是</strong>资金流。只能当「注意力/情绪风向」参考，不能直接拿来算仓位。</p>
+<p>| 类别 | 源 | key | 口径 | |---|---|---|---| | 股票/题材 | 淘股吧题材热榜 | tgb | 平台题材榜，带涨停数、涨跌家数、热比 | | 股票 | 同花顺热股榜 | ths | 热度值、涨跌幅 | | 股票 | 雪球热股榜 | xueqiu | 热度、现价、涨跌幅 | | 股票 | 东财股吧人气榜 | em_hot | 人气排名 + 上期排名；代码经新浪行情批量补名称（<code>康强电子 SZ002119</code>） | | 综合 | 微博热搜 | weibo | 平台热搜榜；另出 <code>weibo_fin</code> = 标题过财经关键词 | | 综合 | 抖音热榜 | douyin | 平台热榜；另出 <code>douyin_fin</code> = 标题过财经关键词 | | 综合 | B站热门 | bilibili | 综合热门；另出 <code>bilibili_fin</code> = 知识区排行(rid=36) 里 tname=财经商业 | | 综合 | Hacker News Newest | hn | 科技为主 | | 综合 | X 趋势（全球/美国/日本） | x_world/x_us/x_jp | guest token + trends/place（WOEID 1/23424977/23424856），带推文量；财经靠关注账号流 | | 新闻 | 东财 7x24 | em | 快讯时间线，<code>as-of</code> 取首条 showTime | | 新闻 | 财联社电报 | cls | 电报时间线，带阅读量 | | 其他 | X 关注账号 RSS | twitter/user/&lt;handle&gt; | 洪灝 HAOHONG_CFA、付鹏 fupenglondon（follows.yaml x.watch） |</p>
+<h2>快照字段与健康检查</h2>
+<p>每个平台条目带：</p>
+<ul>
+<li><code>fetchedAt</code>：本机抓取时间（CST，东八区）</li>
+<li><code>asOf</code>：平台给出的数据时间（能取到才有；取不到的为 null，显示 <code>—</code>）</li>
+<li><code>rawCount</code>：原始条数；<code>count</code>：过滤/截断后入选条数</li>
+<li><code>ok</code>：抓取成功且有点；<code>error</code>：失败原因；<code>ok:false</code> 且 items 空 = 取不到</li>
+<li><code>thin</code> 判定（人工看 rawCount/count）：入选 &lt; 5 的日常核心榜视为偏薄，需要另查是平台没数据还是过滤过狠</li>
+</ul>
+<h2>跨日 diff</h2>
+<p><code>leaderboard.json</code> 的 <code>diff</code> 字段（以及 <code>hub/public/social/hot-diff.json</code>）对比的是<strong>上一份快照</strong>（按文件 mtime 最新的那份；同一日期 <code>&lt;date&gt;.json</code> 与 <code>&lt;date&gt;-HHMM.json</code> 内容相同，比对时跳过同 <code>updatedAt</code>）：</p>
+<ul>
+<li><code>added</code>：新进榜（当前有、上一份没有）</li>
+<li><code>dropped</code>：掉出榜</li>
+<li><code>up</code> / <code>down</code>：排名变化 ≥5 的条目（记 <code>title from→to</code>）</li>
+</ul>
+<p>独立查看：<code>node tools/social/leaderboard-diff.mjs --top 5</code>。 日线看：当天 15:10 对比上一份（即 03:50 或昨日） → 新进/掉出/跳升；不看绝对值，只看变化。</p>
+<h2>已知边界</h2>
+<p>1. 关键词筛（微博/抖音）会漏：热榜里不带关键词的财经话题筛不出来；也会误纳（泛词）。 2. B站财经商业只从知识区排行取，一天二三十条里只有几条；排行每日更新一次。 3. 平台热榜更新时间和 A 股交易时段不同步，默认取到的是最近一次平台快照。 4. X 趋势是区域综合榜，不是财经榜；财经热点用关注账号流（<code>twitter/user/&lt;handle&gt;</code>）更准。 5. 东财人气榜只给代码，名称靠新浪 <code>hq.sinajs.cn</code> 补；新浪名称缺失时回退为裸代码。 6. 15:10 快照是收盘后，平台榜单可能有延迟；盘中情绪以涨停池/资金流为准，热榜只做注脚。</p>
+<h2>每日用法</h2>
+<ul>
+<li>15:10 快照看跨日变化：新进、掉出、排名跳升 ≥5 的题材/个股。</li>
+<li>做情绪验证：热度榜和涨停池/成交额对不上时，以资金为准。</li>
+<li>周度回填时可把「热榜最热题材」和「板块周报」对照。</li>
+</ul>
+<footer>自动生成 · syne2 · 2026-12-21</footer>
+</div></body></html>

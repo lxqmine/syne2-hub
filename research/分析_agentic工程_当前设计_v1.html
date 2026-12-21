@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agentic 工程三查 · 当前设计</title><style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 96px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#d6d6d6} p{margin:0 0 14px}
+code{background:#1a1f27;padding:1px 5px;border-radius:3px;font-size:14px}
+pre{background:#141920;padding:14px;border-radius:6px;overflow:auto} pre code{background:none;padding:0}
+ul{margin:0 0 14px;padding-left:22px} li{margin:0 0 6px}
+blockquote{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line);color:var(--mut)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 26px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .d{color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{margin-bottom:26px;font-size:14px}
+.card{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px;font-weight:600}
+footer{margin-top:54px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--line);color:var(--fg);border-radius:6px;font-size:15px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="./">← 研究与分析</a>　<a href="../search.html">搜索</a></div>
+<h1>agentic 工程三查 · 当前设计</h1>
+<p class="meta">研究与分析　　1,226 汉字</p>
+<h1>agentic 工程三查 · 当前设计</h1>
+<blockquote>2026-12-07｜用 refactor-guard 的 agentic 三类（孤岛／硬编码／拓扑均衡）只看这三样，不看经典 SE 那六类</blockquote>
+<blockquote>与 <code>评审_当前设计符合度_v1.md</code> 的区别：那份是"检查表过没过"，这份是"结构长什么样"</blockquote>
+<h2>一、孤岛：能力写完了没接上</h2>
+<p>审计只报了 2 个模块入度 0，往下挖一层，孤岛是分层的：</p>
+<p>| 层 | 孤岛 | 证据 | 性质 | |---|---|---|---| | 模块 | <code>percept/blend.py</code>、<code>percept/impl/industry.py</code> | 全仓无 import | 未接线（不是死代码） | | 接口 | <code>/api/v1/scoreboard</code>、<code>/api/v1/strategies</code>、<code>/api/v1/value/distribution</code>、<code>/api/v1/capital/entity/{code}</code> | 23 个端点里，这 4 个<strong>前端组件引用 0 处</strong> | 有接口无入口 | | 数据 | <code>percept.daily</code> 20 个交易日 86 行 | 写入方是 cli 回填，读方 api 直查 SQL，<code>blend()</code> 没被调用 | 数据有了没人用 | | 脚本 | <code>tools/</code> 下一次性脚本与能重跑的混在一起 | 没有"入口清单" | 分不清哪个能删 |</p>
+<p><strong>判据</strong>：孤岛不是"有没有 import"，是"<strong>有没有人在真实路径上消费它</strong>"。模块级能自动查，接口级要拿前端请求表对，数据级要拿"谁读这张表"对。</p>
+<p><strong>为什么这层最危险</strong>：未接线比死代码更贵——死代码删了就没了，未接线会让下一次评审误以为"这功能已经有了"。今天评审前，我自己就以为混合层是活的。</p>
+<h2>二、硬编码：不是"有没有魔数"，是"同一个数有几处"</h2>
+<p>| 类 | 实例 | 分散处 | |---|---|---| | 阈值 | 报告字数下限 6000–12000、缺口 ≥5 行、失效条件 ≥3 | <code>tools/report/verify.mjs</code> 独一份 | | 阈值 | 断言账本 ≥4 条／已判 ≥2 条 | <code>tools/sdd/guard.mjs</code> 独一份 | | 阈值 | 日记 12 节／最短 ≥ 最长 1/5 | <code>tools/diary/verify.mjs</code> 独一份 | | 权重 | 0.30/0.30/0.20/0.10/0.10 | <code>server/app/percept/blend.py</code> 独一份 | | 成本 | 双边 0.05%／0.10% | <code>sim/engine.py</code> 独一份 | | 单位 | <code>1e8</code>（亿） | report/ingest/flow 至少 5 处重复 | | 地址 | <code>127.0.0.1:4321</code> | audit、guard、components、scripts 至少 6 处 |</p>
+<p>好消息：<strong>每个阈值目前只有一处定义</strong>（除了 1e8 与端口），所以还没出现 E001 那种"三份枚举"的事故。 坏消息：它们<strong>各在各的脚本里</strong>，没有一个地方能回答"我们的判定标准一共几条、分别是多少"。这也是为什么 <code>constants.py</code> 只覆盖了枚举，没覆盖阈值。</p>
+<p><strong>判据</strong>：硬编码检查的合格线不是"0 处魔数"（那是空想），是"<strong>改一个标准只改一处，且能列出全部标准</strong>"。现在前半句成立，后半句不成立。</p>
+<h2>三、拓扑均衡：方向对不对，边界在哪</h2>
+<p>真实拓扑（三个方向，无环）：</p>
+<pre><code>
+browser(静态 JS) ──HTTP──&gt; uvicorn:4321 ──asyncpg──&gt; PostgreSQL:5433
+                                ↑                        ↑
+                        audit/guard(进程外)          cron → tools/*.py|mjs
+                                └──HTTP 打 4321──────────┘（这是唯一反向）
+</code></pre>
+<p>三处失衡：</p>
+<p>1. <strong>检查器依赖运行时</strong>。<code>audit C7</code>、<code>guard G10/G11</code> 从进程外打 HTTP。服务不常驻时它们只能 SKIP，而 SKIP 长期被当 PASS（E009）。这是<strong>验证层对被测层的反向依赖</strong>——正确做法是检查器只读库或读产物，HTTP 自检单独列一项"部署自检"。 2. <strong>两套 python 环境</strong>：<code>server/vendor</code>（asyncpg）与 miniconda（akshare）。同一份代码里两种依赖来源，等于<strong>环境层的双栈</strong>，换机器必炸其中一套。 3. <strong>api 里有"现算"</strong>：<code>/api/v1/capital/summary</code> 在请求路径里做聚合，而 <code>blend.py</code> 这个本该做聚合的模块闲着。这就是"拓扑看起来对、职责跑偏了"——<strong>计算该在离线层（pipeline），请求只该读</strong>。</p>
+<h2>四、结论与动作</h2>
+<p>agentic 三查的真实状态：<strong>硬编码尚可（除单位与端口），拓扑方向对但有一处反向依赖，孤岛最严重（一模块、四接口、一表数据）。</strong></p>
+<p>按代价排：</p>
+<p>1. <strong>接上 <code>blend.py</code></strong>（半天）：<code>/api/v1/percept</code> 改调 <code>blend()</code>；<code>industry</code> 作为第四维进 rank。这一步同时消掉"模块孤岛"和"api 现算"两处失衡。 2. <strong>接口入口二选一</strong>（半天）：<code>scoreboard</code>/<code>strategies</code>/<code>value/distribution</code>/<code>capital/entity</code> 要么进前端（一个「更多」页），要么删。<strong>不许留着不接也不删</strong>——那正是孤岛的温床。 3. <strong>端口与单位进 <code>constants.py</code></strong>（一小时）+ G12（地址与 1e8 不许在别处出现）。 4. <strong>检查器去 HTTP 化</strong>（一天，可缓）：G10/G11 改读库；HTTP 自检单独一项，SKIP 时明确写"部署自检未做"。</p>
+<h2>附：依赖图实测（2026-12-07 21:20）</h2>
+<p>用 <code>.tmp/depgraph.mjs</code> 与审计器新增的 <strong>C8</strong> 对 <code>server/app</code>（2,175 行 / 20 py）跑依赖图：</p>
+<ul>
+<li><strong>无环</strong>：依赖方向单向，没有循环 import。</li>
+<li><strong>扇出</strong>：最大 3（<code>api.__init__</code> 3、<code>api.extra</code> 2、<code>container</code> 2、<code>main</code> 2），远低于 5 的阈值——不存在"瑞士军刀"式模块。</li>
+<li><strong>扇入</strong>：<code>core.config</code> <strong>9</strong>、<code>container</code> 3、<code>core.errors</code> 2、<code>core.constants</code> 1、<code>infra_pg</code> 1；<code>domain.__init__</code> / <code>api.__init__</code> / <code>api.extra</code> / <code>infra.__init__</code> 全 <strong>0</strong>。</li>
+<li><strong>跨层</strong>：<code>api</code> 没有直接 import <code>infra</code>（仓储经 <code>container</code> 注入），这一点是对的。</li>
+</ul>
+<h3>结论：不是扇出问题，是重心反了</h3>
+<p>| 节点 | 应该是什么 | 实际 | 判 | |---|---|---|---| | <code>core.config</code> | 叶子（配置源） | 扇入 9，全网最热 | ✗ 数据型节点占了中心 | | <code>domain</code> | 能力型中心（判据与聚合） | 扇入 0 | ✗ 领域层在边缘 | | <code>api.extra</code> | 叶子（薄壳） | 扇入 0、却装 268 行组装逻辑 | ✗ 叶子扛了中间的活 | | <code>infra_pg</code> | 叶子（唯一写 SQL） | 扇入 1、409 行一个类 | ✗ 内部扇出过高 |</p>
+<p>agentic 视角的一句话：<strong>网络的"中心"该是可复用的判断，不该是可读的配置。</strong> 现在正好相反。</p>
+<h3>优化目标（可验，C8 从 WARN 转 PASS）</h3>
+<p>1. <code>core.config</code> 扇入从 9 降到 ≤3：<code>Settings</code> 由 <code>container</code> 构造后注入（<code>Depends(get_settings)</code>），只有 <code>container</code> 与 <code>main</code> 直接 import 它。 2. <code>domain</code> 扇入从 0 抬到 ≥3：把 <code>api/extra.py</code> 里的三个聚合（市场资金、感知器快照、行业横截面）搬进 <code>domain/</code>，api 只调。 3. <code>PgRepo</code>（409 行）按资源拆四个（quote / percept / finance / report），单类 ≤120 行，<code>PgRepo</code> 退成门面。 4. 顺带消两个孤岛：<code>percept/blend.py</code> 接线到 <code>percept</code> 出口、<code>impl/industry.py</code> 注册进 <code>REGISTRY</code>。</p>
+<p>顺序：<strong>先 1、2（搬重心），再 3（拆胖类）</strong>。顺序反过来会把"新家的地址"再搬一次（E001 同类事故）。</p>
+<footer>自动生成 · syne2 · 2026-12-21</footer>
+</div></body></html>

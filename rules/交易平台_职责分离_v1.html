@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交易平台职责分离 v1（纸交易版）</title><style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 96px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#d6d6d6} p{margin:0 0 14px}
+code{background:#1a1f27;padding:1px 5px;border-radius:3px;font-size:14px}
+pre{background:#141920;padding:14px;border-radius:6px;overflow:auto} pre code{background:none;padding:0}
+ul{margin:0 0 14px;padding-left:22px} li{margin:0 0 6px}
+blockquote{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line);color:var(--mut)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 26px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .d{color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{margin-bottom:26px;font-size:14px}
+.card{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px;font-weight:600}
+footer{margin-top:54px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--line);color:var(--fg);border-radius:6px;font-size:15px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="./">← 判据与方法</a>　<a href="../search.html">搜索</a></div>
+<h1>交易平台职责分离 v1（纸交易版）</h1>
+<p class="meta">判据与方法　　492 汉字</p>
+<h1>交易平台职责分离 v1（纸交易版）</h1>
+<p>做纸交易的最小职责分离，不是选股模型。目标：任何一个角色单独出错，都不能直接把钱打出去或把账改错。</p>
+<h2>四类角色，四本账</h2>
+<p>| 角色 | 入口 | 只做什么 | 不许做什么 | | --- | --- | --- | --- | | 决策（策略 / 研究 / agent） | <code>proposeIntent</code> → <code>POST /v1/trade/intents</code> | 写意图：symbol、side、qty、price、reason、invalidation | 不写风控规则、不提交、不碰券商 | | 风控（前置闸门） | <code>evaluateRisk</code> → <code>POST /v1/trade/intents/:id/risk</code> | 读意图 + 规则表 + 当前账本，输出 approve/reject 与逐条检查 | 不产生意图、不改账本 | | 执行（纸交易 broker） | <code>submitOrder</code> → <code>POST /v1/trade/intents/:id/submit</code> | 只接收已批准意图，写 submit + fill，幂等 | 不判方向、不跳过风控、不重复下单 | | 账本 / 对账 | <code>state</code> / <code>reconcile</code> → <code>GET /v1/trade/state</code>、<code>POST /v1/trade/reconcile</code> | 从事件流回放现金/持仓/已实现盈亏，与券商对账单比对 | 不改执行逻辑、不删事件 |</p>
+<p>事件流只追加：<code>data/backend/trade/trade-events.jsonl</code>。类型：<code>intent</code>、<code>risk</code>、<code>submit</code>、<code>fill</code>。回放总能得到同一个状态。</p>
+<h2>风控规则表（独立文件 <code>data/backend/trade/risk.json</code>）</h2>
+<p>默认值：现金 100000、单笔上限 50000、单一标的持仓上限 80000、每日提交上限 20 单、日亏损上限 3000、整手 100、价格偏离最近成交 10%、费率 0.0003。</p>
+<p>检查项（每条都有规则名与理由）：<code>symbol.allowed</code>、<code>lot.size</code>、<code>order.notional</code>、<code>cash.sufficient</code>、<code>position.value</code>、<code>position.sufficient</code>、<code>price.band</code>、<code>orders.per.day</code>、<code>daily.loss</code>。</p>
+<p>规则表由人改，策略/agent 改不了；改规则表本身要留痕（后续接 decision 账本）。</p>
+<h2>状态机</h2>
+<p><code>intent: proposed</code> → <code>risk: approve | reject</code> → <code>submit: submitted</code> → <code>fill: filled</code>。规则：</p>
+<ul>
+<li>未拿到 approve 的意图，<code>submitOrder</code> 直接报 <code>RISK_NOT_APPROVED</code>。</li>
+<li>同一意图只能提交一次，重复提交报 <code>DUPLICATE_SUBMIT</code>。</li>
+<li>意图必须带 <code>reason</code> 和 <code>invalidation</code>，缺任一项直接拒绝（input 层）。</li>
+<li>卖出前检查 <code>可卖持仓 ≥ qty</code>；买入前检查现金和单一标的持仓上限。</li>
+<li>纸交易 <code>fill</code> 立即按委托价成交，费用 = 金额 × 费率。</li>
+<li>对账不一致时返回差额列表，不自动改账。</li>
+</ul>
+<h2>没做的部分（缺口）</h2>
+<ul>
+<li>没有真券商适配器；只有纸交易。</li>
+<li>没有盘前/盘中风控（涨停价、停牌、T+1 可用量、异常波动）。</li>
+<li>没有人工大额审批与 kill switch。</li>
+<li>没有把交易事件写进 <code>tools/backend</code> 的统一 events（目前独立 <code>trade-events.jsonl</code>）。</li>
+<li>风控表变更没有审计链。</li>
+</ul>
+<h2>接入点</h2>
+<ul>
+<li>MCP 工具（<code>tools/backend/mcp.mjs</code>）：<code>trade_intent_propose</code>、<code>trade_risk_check</code>、<code>trade_submit</code>、<code>trade_state</code>、<code>trade_reconcile</code>。</li>
+<li>REST（<code>tools/backend/service.mjs</code>）：<code>POST /v1/trade/intents</code>、<code>POST /v1/trade/intents/:id/risk</code>、<code>POST /v1/trade/intents/:id/submit</code>、<code>GET /v1/trade/state</code>、<code>POST /v1/trade/reconcile</code>。</li>
+<li>测试：<code>node tools/backend/trade-selftest.mjs</code>（21 项）与 <code>node tools/backend/selftest.mjs</code>（14 项）。</li>
+</ul>
+<footer>自动生成 · syne2 · 2026-12-21</footer>
+</div></body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>调研：量化机构的架构编排（数据 / 数据库 / 后端 / 策略 / 前端）</title><style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.85 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 96px}
+a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
+h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:38px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 8px;color:#d6d6d6} p{margin:0 0 14px}
+code{background:#1a1f27;padding:1px 5px;border-radius:3px;font-size:14px}
+pre{background:#141920;padding:14px;border-radius:6px;overflow:auto} pre code{background:none;padding:0}
+ul{margin:0 0 14px;padding-left:22px} li{margin:0 0 6px}
+blockquote{margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line);color:var(--mut)}
+.meta{color:var(--mut);font-size:13px;margin:0 0 26px}
+.item{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.item .d{color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{margin-bottom:26px;font-size:14px}
+.card{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.card b{font-size:17px;font-weight:600}
+footer{margin-top:54px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--line);color:var(--fg);border-radius:6px;font-size:15px}
+</style></head>
+<body><div class="wrap">
+<div class="nav"><a href="./">← 研究与分析</a>　<a href="../search.html">搜索</a></div>
+<h1>调研：量化机构的架构编排（数据 / 数据库 / 后端 / 策略 / 前端）</h1>
+<p class="meta">研究与分析　　2,173 汉字</p>
+<h1>调研：量化机构的架构编排（数据 / 数据库 / 后端 / 策略 / 前端）</h1>
+<p>2026-12-06。方法与边界先写在最前面：<strong>对冲基金与私募的内部架构基本不公开</strong>。本报告只用三类可查来源——① 机构自己对外发的东西（博客、研究所、招聘 JD、开源组件）；② 它们开源出来的代码与论文；③ 离职者的公开复盘与媒体报道。凡属推测的地方都标了"推测"，凡属黑箱（因子库、风控参数、执行拆单）一律不写。</p>
+<p>这份报告的用途：给我们的雏形找一张"该长成什么形状"的参照，不是抄某一家。</p>
+<h2>一、五层是怎么编排的</h2>
+<p>量化机构的系统，无论中外，切法高度一致，差别只在切得粗细。</p>
+<p>| 层 | 机构常见做法 | 我们现在（2026-12-06） | 差距 | 补的代价 | | --- | --- | --- | --- | --- | | 数据层 | point-in-time、退市保留、字段带 vendor/as-of/entitlement；原始层只追加不改写 | <code>raw.*</code> 六张表，<code>asof</code> 有，但财务是"抓取时点"不是"披露时点"；退市股只在 sim 池子里补了 68 只 | 大 | 中（改抓取口径 + 补披露日列） | | 存储 | 时序库（kdb+/ArcticDB/DolphinDB/ClickHouse）+ 关系库放元数据；tick 与日频分库 | PostgreSQL 单库：361 万行日线 + 7.7 万行财务 + 23 张表，1.1 GB | 小（日频够用） | 低 | | 后端（计算与服务） | 研究用 Python/Julia，生产用 C++/Rust/Java；服务化 + 任务编排（Airflow/Dagster/自研） | FastAPI 单进程 + 定时脚本（node/python 混用）+ <code>run.cmd</code> 唯一入口 | 中 | 低（先把编排补上） | | 策略 | 研究→回测→纸上→小资金→加杠杆，五道闸；策略只输出目标权重，风控与优化器在中间 | <code>sim/</code> 有回测（含未来函数检查），<code>server/strategies/*.json</code> 只有 2 条，无纸上、无优化器 | 大 | 大（闸门是组织问题） | | 前端 | 监控看板 + 归因 + 告警；很少做"给人看的行情页" | Next 13 个标签，偏"看数据"，缺"看自己"（持仓、暴露、PnL、告警） | 中 | 低 | | 协同 | 版本化（代码、因子、模型、数据快照四样都带版本）；审批与回滚 | <code>tools/sdd/change.mjs</code> 三层（断言/补丁/重构）+ <code>guard.mjs</code> 七项检查 + 契约快照 | 小 | 低 |</p>
+<p><strong>一句话读这张表</strong>：我们的数据层与协同层离机构不远（甚至有他们没有的东西，比如断言账本），差距集中在两处——<strong>研究到生产的那五道闸</strong>，以及<strong>策略只输出权重这件事</strong>。</p>
+<h2>二、幻方量化：公开面能确认的部分</h2>
+<ul>
+<li>公司：幻方量化（High-Flyer），2015 年成立，杭州，全策略量化，规模曾在 2021 年前后破千亿。公开报道里 2024–2025 有明显回撤与规模缩减，这条要记住：<strong>算力不是 alpha 的保证</strong>。</li>
+<li>算力：自建超算。"萤火一号"（2019）到"萤火二号"（2021），据公开说法是上万张 A100 级集群，自建机房、自研调度与存储。国内量化里最重资产的一家。</li>
+<li>组织：AI Lab 独立运作，2023 年起以 DeepSeek 名义做模型。<strong>一家量化机构长出一个 AI 实验室</strong>，方向不是反过来。</li>
+<li>技术口径（从论文可读）：<a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2</a> 的 MLA（压 KV cache）、<a href="https://arxiv.org/abs/2412.19437">V3</a> 的 FP8 训练与 DualPipe、MoE 路由与通信重叠——全部是"同算力下多跑一点"的工程，没有一条是"更漂亮的模型结构"。这跟它做量化的口径一致：不比模型，比单位算力产出。</li>
+<li>黑箱：因子库、风险模型、组合优化、执行拆单、ML 在信号里的占比，全部不公开。任何写得很细的二手文章都是编的。</li>
+</ul>
+<p><strong>能借鉴的顺序</strong>：先铺基础设施（机房/集群 ↔ 我们的数据与判据），再谈模型；基础设施的改动本身就是研究成果，不是"支持研究的工具"；用海量弱信号 + 严格风控摊平错误，不押单点神预测。</p>
+<h2>三、国内量化机构名录（按类型，据公开报道整理，未逐家核实规模）</h2>
+<p><strong>一、头部量化私募（百亿级或曾达百亿）</strong> 幻方、九坤、明汯、衍复、灵均、诚奇、金锝、鸣石、因诺、宽德、稳博、天演、星阔、世纪前沿、佳期、黑翼、思勰、白鹭、念空、锐天、致诚卓远、无量、平方和、涵德、千象、展弘、洛书、启林、蒙玺、亿信、时代复兴、衍盛、博普、前海国恩。</p>
+<p><strong>二、外资/合资在华展业</strong> 桥水（Bridgewater，中国私募）、元盛（Winton）、英仕曼（Man Group/AHL）、德劭（D.E. Shaw，曾设点）、Two Sigma（曾设点、后收缩）。特点：风控与合规体系最重，策略本地化程度低。</p>
+<p><strong>三、公募量化</strong> 华夏、易方达、富国、汇添富、景顺长城、西部利得、国金、招商、中欧、华泰柏瑞。特点：指数增强与量化对冲为主，受仓位与标的池约束大。</p>
+<p><strong>四、券商金工/自营</strong> 中信、海通、华泰、天风、招商、国泰君安、广发、兴业。特点：卖方金工做研究与因子复现，自营做真钱，两边代码不共享。</p>
+<p><strong>五、平台与基础设施（真正决定"能不能编排"的一层）</strong> 聚宽 JoinQuant、米筐 RiceQuant、优矿、BigQuant（研究/回测平台）；迅投 QMT、恒生、金证、宽睿、盛立、艾克朗科（交易柜台与低延迟）；中泰 XTP、华鑫奇点（极速柜台）；Wind、Choice、聚源（数据源）。</p>
+<p><strong>这张名录的用法</strong>：不是让你去比规模，是让你看清一件事——<strong>国内做量化的，绝大多数是"用别人的平台"，头部是"自己造平台"</strong>。分野不在策略，在基础设施归谁。</p>
+<h2>四、可借鉴的五种编排模式</h2>
+<p>1. <strong>研究/生产同源</strong>（Nautilus、多数头部私募）：回测与实盘同一份代码，两个环境。我们 <code>sim/</code> 与后端是两套，这是最容易补也最该补的一条。 2. <strong>策略只输出目标权重</strong>，风控与优化器在中间（全部机构）：策略不碰下单、不碰资金，只给"应该持有什么比例的什么"。我们现在的 <code>strategies/*.json</code> 已经在往这个形状走，但输出是"动作"不是"权重"。 3. <strong>四样东西都带版本</strong>（代码、因子、模型、数据快照）：缺一样，出问题就无法归因。我们现在只有代码与契约带版本。 4. <strong>五道闸的晋升制</strong>（研究→回测→纸上→小资金→加杠杆），每道闸有量化门槛，过不了就停。所有机构都这么做，只是门槛不同。这是我们完全缺的。 5. <strong>监控是给"自己"看的</strong>：机构前端的主屏是持仓、暴露、PnL、告警，不是行情。我们的前端反过来——看市场很全，看自己几乎没有。</p>
+<h2>五、该抄与不该抄</h2>
+<p><strong>该抄</strong>：研究/生产同源；策略输出权重；四样版本化；五道闸；监控自己。</p>
+<p><strong>不该抄</strong>：自建机房（成本与我们无关）；tick 级存储（日频够用，且我们没有分钟数据）；C++ 低延迟（我们不是做市商）；大规模因子库（先把 10 条判据写成断言，比 1,000 个因子有用）。</p>
+<h2>七、一张典型系统图（中型量化私募的常见形状）</h2>
+<pre><code>
+┌─ 数据接入 ────────────────────────────────────────────┐
+│ vendor(万得/聚源/交易所) → 清洗 → 原始层(只追加)      │
+│ 每日快照 / 财报(PIT) / 公告 / 分钟与tick(另库)        │
+└──────────────┬───────────────────────────────────────┘
+               ↓ 批处理(夜间) + 流(盘中)
+┌─ 特征层 ─────┴───────────────────────────────────────┐
+│ 因子定义(代码即定义，带版本) → 因子值宽表(按日分区)   │
+│ 行业/风格暴露、风险模型(自建或Barra类)                │
+└──────────────┬───────────────────────────────────────┘
+               ↓
+┌─ 研究层 ─────┴──────────┐   ┌─ 生产层 ────────────────┐
+│ notebook / 回测引擎      │   │ 同源代码，冻结参数      │
+│ 样本内外、分层、IC       │→ │ 每日信号→权重           │
+└─────────────────────────┘   └───────┬────────────────┘
+                                      ↓
+┌─ 组合与风控 ─────────────────────────┴───────────────┐
+│ 优化器(暴露上限/单票上限/换手约束) → 目标权重         │
+│ 盘前限额、合规、kill switch                          │
+└──────────────┬───────────────────────────────────────┘
+               ↓
+┌─ 执行 ───────┴───────────────────────────────────────┐
+│ OMS/EMS → 算法单(TWAP/VWAP/POV) → 柜台(迅投/恒生/XTP) │
+│ TCA：成交价 vs 到达价，滑点归因                      │
+└──────────────┬───────────────────────────────────────┘
+               ↓
+┌─ 中后台 ─────┴───────────────────────────────────────┐
+│ PnL归因(alpha/beta/风格/交易) / 信号衰减 / 容量      │
+└──────────────────────────────────────────────────────┘
+</code></pre>
+<p>这张图里，我们<strong>已经有的</strong>是左上（数据接入的粗版）、中间偏左（因子与行业口径）、以及右下的一点点（报告与归因的雏形）。<strong>完全没有的</strong>是：优化器、盘前风控、执行与 TCA、纸上前置。也就是说，我们缺的是图的右半边——"从判断到成交"那一段。</p>
+<h2>八、数据库选型对比（照我们的实际需要）</h2>
+<p>| 选项 | 适合什么 | 我们的日频 + 7.7 万行财务 | 结论 | | --- | --- | --- | --- | | PostgreSQL | 元数据、关系、断言、事务 | 已用，1.1 GB，查询 20–80 ms | 够用，继续 | | TimescaleDB | 时序扩展（PG 插件） | 可加，压缩率高 | 数据量涨到亿级再上 | | ClickHouse | 大宽表聚合、列存 | 日频用不上 | 不必要 | | ArcticDB | 版本化时序、按 as-of 取 | 正中"point-in-time"需求 | 若做 PIT 快照，优先它 | | DolphinDB | 时序 + 流计算一体 | 国内生态好，学习成本中 | 若要上分钟线，优先它 | | kdb+/q | 极低延迟、tick | 与我们无关 | 不碰 |</p>
+<p>一句话：<strong>现在这套 Postgres 是合适的</strong>，唯一值得为它加的是"版本化"——要么 ArcticDB，要么在 <code>raw.*</code> 上加 <code>snapshot_d</code> 列手搓。</p>
+<h2>九、参考链接（逐条验过状态码）</h2>
+<ul>
+<li>Two Sigma Articles：https://www.twosigma.com/articles/</li>
+<li>Jane Street Tech Blog：https://blog.janestreet.com/</li>
+<li>Man Group · Man Institute：https://www.man.com/maninstitute</li>
+<li>Microsoft Qlib：https://github.com/microsoft/qlib ／ 文档 https://qlib.readthedocs.io/en/latest/ ／ 论文 https://arxiv.org/abs/2009.11189</li>
+<li>Nautilus Trader：https://github.com/nautechsystems/nautilus_trader ／ 文档 https://nautilustrader.io/docs/</li>
+<li>QuantConnect LEAN：https://github.com/QuantConnect/Lean</li>
+<li>vn.py：https://github.com/vnpy/vnpy</li>
+<li>ArcticDB（Man Group 开源的版本化时序库）：https://github.com/man-group/arcticdb</li>
+<li>DolphinDB 文档：https://docs.dolphindb.com/en/</li>
+<li>LMAX 架构（Martin Fowler）：https://martinfowler.com/articles/lmax.html</li>
+<li>幻方官网：https://www.high-flyer.cn/ ／ DeepSeek：https://www.deepseek.com/</li>
+<li>DeepSeek-V2：https://arxiv.org/abs/2405.04434 ／ V3：https://arxiv.org/abs/2412.19437</li>
+</ul>
+<footer>自动生成 · syne2 · 2026-12-21</footer>
+</div></body></html>
