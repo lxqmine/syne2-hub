@@ -59,7 +59,7 @@ if (!noPush) {
       run('git', ['add', '-A'], { cwd: HUB });
       run('git', ['-c', 'user.name=syne', '-c', 'user.email=syne@local', 'commit', '-qm', `sync: ${new Date().toISOString().slice(0, 16)} 归档与报告同步`], { cwd: HUB });
     }
-    const push = spawnSync('git', ['push', '-q', 'origin', 'main'], { cwd: HUB, encoding: 'utf8' });
+    const push = spawnSync('git', ['push', '-q', 'origin', 'main:hub'], { cwd: HUB, encoding: 'utf8' });
     gitMsg = push.status === 0 ? (dirty ? '已推 GitHub（有新提交）' : '已推 GitHub（无变更）') : `推送失败：${(push.stderr || '').split('\n')[0]}`;
   } catch (e) {
     gitMsg = `失败：${e.message}`;
