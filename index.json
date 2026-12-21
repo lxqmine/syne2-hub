@@ -1,0 +1,460 @@
+{
+  "repo": "syne2-hub",
+  "title": "syne2 · 交易",
+  "desc": "每日机理报告、周报与专题、判据库、基本视角、研究与分析。只放交易相关。",
+  "updated": "2026-12-21T00:14:27.234Z",
+  "sections": [
+    {
+      "slug": "daily",
+      "title": "每日报告",
+      "count": 23,
+      "han": 142174,
+      "items": [
+        {
+          "date": "2026-12-20",
+          "title": "2026-12-20 每日机理报告（周日收口版）",
+          "path": "reports/2026-12-20.md",
+          "han": 6045
+        },
+        {
+          "date": "2026-12-19",
+          "title": "2026-12-19 每日机理报告（周六收口版）",
+          "path": "reports/2026-12-19.md",
+          "han": 6037
+        },
+        {
+          "date": "2026-12-18",
+          "title": "2026-12-18 每日机理报告",
+          "path": "reports/2026-12-18.md",
+          "han": 6017
+        },
+        {
+          "date": "2026-12-17",
+          "title": "2026-12-17 每日机理报告",
+          "path": "reports/2026-12-17.md",
+          "han": 6126
+        },
+        {
+          "date": "2026-12-16",
+          "title": "2026-12-16 每日机理报告",
+          "path": "reports/2026-12-16.md",
+          "han": 6015
+        },
+        {
+          "date": "2026-12-15",
+          "title": "2026-12-15 每日机理报告",
+          "path": "reports/2026-12-15.md",
+          "han": 6022
+        },
+        {
+          "date": "2026-12-14",
+          "title": "2026-12-14 每日机理报告",
+          "path": "reports/2026-12-14.md",
+          "han": 6120
+        },
+        {
+          "date": "2026-12-13",
+          "title": "2026-12-13 每日机理报告",
+          "path": "reports/2026-12-13.md",
+          "han": 6064
+        },
+        {
+          "date": "2026-12-12",
+          "title": "2026-12-12 每日机理报告（周六收口版）",
+          "path": "reports/2026-12-12.md",
+          "han": 6303
+        },
+        {
+          "date": "2026-12-11",
+          "title": "2026-12-11 每日机理报告",
+          "path": "reports/2026-12-11.md",
+          "han": 6065
+        },
+        {
+          "date": "2026-12-10",
+          "title": "2026-12-10 每日机理报告",
+          "path": "reports/2026-12-10.md",
+          "han": 6064
+        },
+        {
+          "date": "2026-12-09",
+          "title": "2026-12-09 每日机理报告",
+          "path": "reports/2026-12-09.md",
+          "han": 6420
+        },
+        {
+          "date": "2026-12-08",
+          "title": "2026-12-08 每日机理报告",
+          "path": "reports/2026-12-08.md",
+          "han": 7208
+        },
+        {
+          "date": "2026-12-07",
+          "title": "2026-12-07 每日机理报告",
+          "path": "reports/2026-12-07.md",
+          "han": 6304
+        },
+        {
+          "date": "2026-12-06",
+          "title": "2026-12-06 每日机理报告",
+          "path": "reports/2026-12-06.md",
+          "han": 6033
+        },
+        {
+          "date": "2026-12-05",
+          "title": "2026-12-05 每日机理报告",
+          "path": "reports/2026-12-05.md",
+          "han": 6100
+        },
+        {
+          "date": "2026-12-04",
+          "title": "2026-12-04 每日机理报告",
+          "path": "reports/2026-12-04.md",
+          "han": 6588
+        },
+        {
+          "date": "2026-12-03",
+          "title": "2026-12-03 每日机理报告",
+          "path": "reports/2026-12-03.md",
+          "han": 6112
+        },
+        {
+          "date": "2026-12-02",
+          "title": "2026-12-02 每日机理报告",
+          "path": "reports/2026-12-02.md",
+          "han": 6331
+        },
+        {
+          "date": "2026-12-01",
+          "title": "2026-12-01 机理与硬约束",
+          "path": "reports/2026-12-01.md",
+          "han": 6040
+        },
+        {
+          "date": "2026-11-30",
+          "title": "每日机理报告 · 2026-11-30（周一）",
+          "path": "reports/2026-11-30.md",
+          "han": 6039
+        },
+        {
+          "date": "2026-11-29",
+          "title": "每日机理报告 · 2026-11-29（周日，休市）",
+          "path": "reports/2026-11-29.md",
+          "han": 6083
+        },
+        {
+          "date": "2026-11-28",
+          "title": "2026-11-28 机理报告",
+          "path": "reports/2026-11-28.md",
+          "han": 6038
+        }
+      ]
+    },
+    {
+      "slug": "weekly",
+      "title": "周报与专题",
+      "count": 8,
+      "han": 11291,
+      "items": [
+        {
+          "date": "2026-12-07",
+          "title": "两周复盘：2026-12-07 → 2026-12-18",
+          "path": "reports/复盘_2026-12-07_18_判断与盈利.md",
+          "han": 835
+        },
+        {
+          "date": "2026-12-17",
+          "title": "资本市场趋势分析表（周更）· 2026-12-17 期",
+          "path": "reports/wxdoc-weekly-2026-12-17.md",
+          "han": 5061
+        },
+        {
+          "date": "2026-12-18",
+          "title": "板块周报 · 数据日 2026-12-18",
+          "path": "reports/sector-weekly-2026-12-18.md",
+          "han": 504
+        },
+        {
+          "date": "2026-12-11",
+          "title": "板块周报 · 数据日 2026-12-11",
+          "path": "reports/sector-weekly-2026-12-11.md",
+          "han": 537
+        },
+        {
+          "date": "2026-12-04",
+          "title": "板块周报 · 数据日 2026-12-04",
+          "path": "reports/sector-weekly-2026-12-04.md",
+          "han": 369
+        },
+        {
+          "date": "2026-12-02",
+          "title": "2026-12-02 板块与主线日报",
+          "path": "reports/sector-2026-12-02.md",
+          "han": 1429
+        },
+        {
+          "date": "2026-12-07",
+          "title": "5000 家基本面横向打分（东财行业口径）· 2026-12-07",
+          "path": "reports/screen-2026-12-07.md",
+          "han": 745
+        },
+        {
+          "date": "2026-12-09",
+          "title": "FOMC 前预案（2026-12-09）",
+          "path": "reports/fomc-2026-12-09.md",
+          "han": 1811
+        }
+      ]
+    },
+    {
+      "slug": "rules",
+      "title": "判据与方法",
+      "count": 17,
+      "han": 26661,
+      "items": [
+        {
+          "date": "",
+          "title": "A 股特点 · 探测 v1",
+          "path": "agent-specs/交易_A股特点_探测_v1.md",
+          "han": 1320
+        },
+        {
+          "date": "",
+          "title": "交易习惯（本人自述，可 append）",
+          "path": "agent-specs/交易_习惯_v1.md",
+          "han": 807
+        },
+        {
+          "date": "",
+          "title": "交易判据库 · 累积版",
+          "path": "agent-specs/交易_判据库.md",
+          "han": 7116
+        },
+        {
+          "date": "",
+          "title": "交易：基本面清单 v1",
+          "path": "agent-specs/交易_基本面清单_v1.md",
+          "han": 3577
+        },
+        {
+          "date": "",
+          "title": "标准技术清单 · v1",
+          "path": "agent-specs/交易_标准技术清单_v1.md",
+          "han": 1969
+        },
+        {
+          "date": "",
+          "title": "交易流派与信仰检验 · v1",
+          "path": "agent-specs/交易_流派与信仰检验_v1.md",
+          "han": 1537
+        },
+        {
+          "date": "",
+          "title": "交易股票池 v1（骨架，2026-12-03 起）",
+          "path": "agent-specs/交易_股票池_v1.md",
+          "han": 630
+        },
+        {
+          "date": "",
+          "title": "交易：证据链（v1）",
+          "path": "agent-specs/交易_证据链_v1.md",
+          "han": 1214
+        },
+        {
+          "date": "",
+          "title": "交易 · 赚钱效应与情绪溢价（概念整合 v1，2026-12-17）",
+          "path": "agent-specs/交易_赚钱效应_概念_v1.md",
+          "han": 1332
+        },
+        {
+          "date": "",
+          "title": "交易平台职责分离 v1（纸交易版）",
+          "path": "agent-specs/交易平台_职责分离_v1.md",
+          "han": 492
+        },
+        {
+          "date": "",
+          "title": "基本视角 v1（2026-12-19）",
+          "path": "agent-specs/基本视角_v1.md",
+          "han": 796
+        },
+        {
+          "date": "",
+          "title": "归因 · 多源画像（profile）v1",
+          "path": "agent-specs/归因_多源画像_v1.md",
+          "han": 736
+        },
+        {
+          "date": "",
+          "title": "情绪周期 · 口径 v1",
+          "path": "agent-specs/情绪周期_口径_v1.md",
+          "han": 1123
+        },
+        {
+          "date": "",
+          "title": "每日机理报告 · 模板 v1",
+          "path": "agent-specs/每日报告_模板_v1.md",
+          "han": 1413
+        },
+        {
+          "date": "",
+          "title": "热榜 · 情绪风向 v1",
+          "path": "agent-specs/热榜_情绪风向_v1.md",
+          "han": 776
+        },
+        {
+          "date": "",
+          "title": "设计：竞价强度与赚钱效应接入交易平台（v1，2026-12-17）",
+          "path": "agent-specs/设计_赚钱效应接入平台_v1.md",
+          "han": 743
+        },
+        {
+          "date": "",
+          "title": "量化框架重构 v1（2026-12-17）",
+          "path": "agent-specs/量化框架_重构_v1.md",
+          "han": 1080
+        }
+      ]
+    },
+    {
+      "slug": "research",
+      "title": "研究与分析",
+      "count": 22,
+      "han": 127316,
+      "items": [
+        {
+          "date": "2026-11-27",
+          "title": "政治世界、金融世界、普通人的世界：三套时间，三个答案",
+          "path": "agent-specs/分析_2026-11-27_三个世界.md",
+          "han": 20108
+        },
+        {
+          "date": "2026-11-27",
+          "title": "2026-11-27 国家队明牌：一份可复算的盘面报告",
+          "path": "agent-specs/分析_2026-11-27_国家队明牌.md",
+          "han": 10072
+        },
+        {
+          "date": "2026-11-27",
+          "title": "机理、硬约束、可行性：2026-11-27 这盘钱是怎么走的",
+          "path": "agent-specs/分析_2026-11-27_机理与硬约束.md",
+          "han": 10196
+        },
+        {
+          "date": "2026-11-28",
+          "title": "判据定级：按\"失败类数\"定级这个假设被数据打掉了",
+          "path": "agent-specs/分析_2026-11-28_判据定级_v1.md",
+          "han": 897
+        },
+        {
+          "date": "",
+          "title": "agentic 工程三查 · 当前设计",
+          "path": "agent-specs/分析_agentic工程_当前设计_v1.md",
+          "han": 1226
+        },
+        {
+          "date": "",
+          "title": "DisCoPy 研究笔记 v1",
+          "path": "agent-specs/研究_DisCoPy_v1.md",
+          "han": 4443
+        },
+        {
+          "date": "",
+          "title": "研究：Kimi 的 IH 三件套（translator / fiction / ledger）",
+          "path": "agent-specs/研究_Kimi的IH三件套_v1.md",
+          "han": 1709
+        },
+        {
+          "date": "",
+          "title": "一脉：安全边际的七代锚点",
+          "path": "agent-specs/研究_一脉_安全边际七代_v1.md",
+          "han": 3772
+        },
+        {
+          "date": "",
+          "title": "二十个视角：同一个问题，二十种答法",
+          "path": "agent-specs/研究_二十个视角_v1.md",
+          "han": 4397
+        },
+        {
+          "date": "",
+          "title": "四十年叙事的转向：用可核数据看主流思想被牵引到哪",
+          "path": "agent-specs/研究_四十年叙事的转向_v1.md",
+          "han": 1668
+        },
+        {
+          "date": "",
+          "title": "这些年的歌、影视、综艺、消费、娱乐：普通人怎么看",
+          "path": "agent-specs/研究_大众娱乐五十年_v1.md",
+          "han": 31906
+        },
+        {
+          "date": "",
+          "title": "审美这三十年：一张脸是怎么变便宜的",
+          "path": "agent-specs/研究_审美变迁_v1.md",
+          "han": 1874
+        },
+        {
+          "date": "",
+          "title": "我们在判什么：娱乐与消费的规模事实",
+          "path": "agent-specs/研究_我们在判什么_v1.md",
+          "han": 20145
+        },
+        {
+          "date": "",
+          "title": "研究：我的审美是什么（2026-11-29）",
+          "path": "agent-specs/研究_我的审美_v1.md",
+          "han": 1481
+        },
+        {
+          "date": "",
+          "title": "组织闭合谱系学：研究笔记 v1",
+          "path": "agent-specs/研究_组织闭合_v1.md",
+          "han": 2130
+        },
+        {
+          "date": "",
+          "title": "股与金：四个风险源、一个仓位数",
+          "path": "agent-specs/研究_股金_四源与仓位_v1.md",
+          "han": 1323
+        },
+        {
+          "date": "",
+          "title": "股与金：打架的是方向，不打架的是结构",
+          "path": "agent-specs/研究_股金_局部笃定_v1.md",
+          "han": 969
+        },
+        {
+          "date": "",
+          "title": "范畴论怎么用：从 Coecke 那条线到动力学",
+          "path": "agent-specs/研究_范畴论怎么用_v1.md",
+          "han": 1741
+        },
+        {
+          "date": "",
+          "title": "调研：A 股实操统计与各派的出发点 v1",
+          "path": "agent-specs/调研_A股实操统计_v1.md",
+          "han": 3007
+        },
+        {
+          "date": "",
+          "title": "十个量化开源项目：抖音视频内容整理 + 星数核对 v1",
+          "path": "agent-specs/调研_十大量化开源项目_v1.md",
+          "han": 1153
+        },
+        {
+          "date": "",
+          "title": "抖音 Web 版式调研与落地决策 v1",
+          "path": "agent-specs/调研_抖音Web版式_v1.md",
+          "han": 926
+        },
+        {
+          "date": "",
+          "title": "调研：量化机构的架构编排（数据 / 数据库 / 后端 / 策略 / 前端）",
+          "path": "agent-specs/调研_量化机构架构_v1.md",
+          "han": 2173
+        }
+      ]
+    }
+  ]
+}
