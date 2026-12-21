@@ -2,6 +2,22 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [CulturalSynth: Bridging the WEIRD Gap for More Equitable Cross-Cultural Opinion Predictions](2026-12/daily-040-2026-12-18-2612.31127.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Designing JEPAs for Control: Spectral Geometry and Controllable Affine Dynamics](2026-12/daily-039-2026-12-18-2612.31136.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Evidence-Guided Scientific Agents for Molecular Photophysics](2026-12/daily-038-2026-12-18-2612.31142.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Certified Taps: Private White-Box Monitoring for Agentic Supply Chains](2026-12/daily-037-2026-12-18-2612.31144.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Villanova-2B: European Open Multilingual and Multimodal Language Models](2026-12/daily-036-2026-12-18-2612.31152.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [AI Negotiators on eBay: Market Data versus General Intelligence](2026-12/daily-035-2026-12-18-2612.31168.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Thaw: A Continuous-Time World for Cooperative AI Research](2026-12/daily-034-2026-12-18-2612.31169.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Decision Certificates Without a Shared Snapshot: Budgeted Evidence Planning for Tool-Using Agents](2026-12/daily-033-2026-12-18-2612.31172.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Paper2ALE: Synthesizing Verifiable Long-Horizon Agents' Last Exam-Style Tasks from Research Papers](2026-12/daily-032-2026-12-18-2612.31191.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [LLM as a Privacy Agent: Investigating Interdependent Privacy Decisions](2026-12/daily-031-2026-12-18-2612.31206.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?](2026-12/daily-030-2026-12-18-2612.31262.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?](2026-12/daily-029-2026-12-18-2612.31265.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Can Misalignment Spiral out of Control in AI Agent Teams?](2026-12/daily-028-2026-12-18-2612.31309.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [DispatchEvolve: Autonomous Policy Evolution for Industrial Ride-Hailing Dispatch Engines with Multi-Objective Constraints](2026-12/daily-027-2026-12-18-2612.31313.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions](2026-12/daily-026-2026-12-18-2612.31328.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning](2026-12/daily-025-2026-12-18-2612.31345.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [TriLoupe: A Self-Evolving Multimodal Reasoning Agent for Hierarchical Taxonomic Identification and Discovery](2026-12/daily-024-2026-12-17-2612.29210.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Distribution-Based Synthetic Responses Support Psychometric Item Pretesting](2026-12/daily-023-2026-12-17-2612.29211.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [MisLocus: A single-cell imaging benchmark for protein mislocalization](2026-12/daily-022-2026-12-17-2612.29218.%E5%8E%9F%E6%96%87.md) |

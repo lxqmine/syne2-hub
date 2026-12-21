@@ -2,6 +2,22 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Turning Compact Finite Differences into Tensor-Core Matrix Products](2026-12/daily-040-2026-12-18-2612.30131.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [FedQuota: Budgeted Private Selective Voting for Heterogeneous Federated Distillation](2026-12/daily-039-2026-12-18-2612.30132.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [CueKernel: Ahead-of-Time Scheduling for Real-Time Action-Conditioned World Models](2026-12/daily-038-2026-12-18-2612.30404.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Spec-MK: Fusing the Draft and Target Models of Speculative Decoding in One Persistent MegaKernel](2026-12/daily-037-2026-12-18-2612.30452.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [FlashAttention Backward Pass on a NoC-Connected Core Grid](2026-12/daily-036-2026-12-18-2612.30497.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [DYNAMO: An Elastic Architecture for Acceleration of Emerging AI Workloads](2026-12/daily-035-2026-12-18-2612.30573.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Teaching Concurrent Algorithms with Lincheck and IntelliJ IDEA](2026-12/daily-034-2026-12-18-2612.30648.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Obligo: Serving Hybrid LLM Agents via Recovery Obligations](2026-12/daily-033-2026-12-18-2612.30793.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [AIEHalide: Compiling Halide to Spatial NPU Dataflow with Constrained Autoscheduling](2026-12/daily-032-2026-12-18-2612.30896.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Universally Optimal CONGEST Broadcast](2026-12/daily-031-2026-12-18-2612.30928.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Performance- and Memory-Aware GPU Acceleration of HEALPix Spherical Convolution](2026-12/daily-030-2026-12-18-2612.31001.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Silent Self-Stabilizing Low Treedepth Coloring](2026-12/daily-029-2026-12-18-2612.31074.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Joint Runtime Optimization of Expert Count and Precision for Efficient On-Device MoE Inference](2026-12/daily-028-2026-12-18-2612.31103.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving](2026-12/daily-027-2026-12-18-2612.31105.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [State Lower Bounds for Population Protocols](2026-12/daily-026-2026-12-18-2612.31162.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [A near-linear $(1+ε)$-approximation for MVC in Congest](2026-12/daily-025-2026-12-18-2612.31242.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Scheduler-Aware Evaluation of Job Duration Prediction in HPC Scheduling](2026-12/daily-024-2026-12-16-2612.27045.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Arma: a high-performance BFT ordering service for Chaguar](2026-12/daily-023-2026-12-16-2612.27544.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Leveraging Collective Communication to Relieve Straggler Situation in Hybrid Parallel LLM Training](2026-12/daily-022-2026-12-16-2612.27662.%E5%8E%9F%E6%96%87.md) |

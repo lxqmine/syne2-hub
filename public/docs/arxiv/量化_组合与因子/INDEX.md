@@ -2,6 +2,8 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Building AI Agents for Nonstationary Environments in Finance and Beyond](2026-12/daily-006-2026-12-18-2612.30728.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Beyond regulatory VaR: The impact of internal ES on portfolio selection](2026-12/daily-005-2026-12-18-2612.30892.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Multi-Period Portfolio Optimization via Spatio-Temporal Graph Attention Networks for Tactical Wealth Accumulation](2026-12/daily-004-2026-12-12-2612.19974.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Can a Fund Deliver a Forecast?](2026-12/daily-003-2026-12-14-2612.23261.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [LEXICON: Making Factors Talk with Language-Grounded Anchors in Stock Return Prediction](2026-12/daily-002-2026-12-14-2612.23417.%E5%8E%9F%E6%96%87.md) |

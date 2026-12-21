@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12-21 · 不寻常的央经济工作会议，美股反弹的原因及后续，27年美国利率政策，消费税改革的影响（原文）</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 26pt;
+  --track: 0;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 13pt;
+  --body-lh: 23pt;
+  --title-size: 20pt;
+  --track: 0.01em;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 16pt;
+  line-height: 24pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14.5pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 11.5pt;
+  line-height: 18pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 13pt;
+  line-height: 23pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+/* 归档文档（博主原文/总结）的阅读样式
+   套在 work 档的 report.css 之上：只放大、调匀，不动报告本身 */
+
+:root {
+  --doc-body: 14pt;
+  --doc-lh: 2.0;
+  --doc-track: 0.015em;
+  --doc-measure: 44rem;
+}
+
+body.work article.doc {
+  max-width: var(--doc-measure);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.work article.doc h1 {
+  font-size: 21pt;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35em;
+}
+
+body.work article.doc h2 {
+  font-size: 15.5pt;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 1.9em 0 0.55em;
+}
+
+body.work article.doc h3 {
+  font-size: var(--doc-body);
+  line-height: 1.75;
+  font-weight: 700;
+  margin: 1.4em 0 0.4em;
+}
+
+body.work article.doc p,
+body.work article.doc li {
+  font-size: var(--doc-body);
+  line-height: var(--doc-lh);
+  letter-spacing: var(--doc-track);
+  color: #1c1c1c;
+}
+
+body.work article.doc p {
+  margin: 0 0 0.95em;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.work article.doc li {
+  margin: 0 0 0.45em;
+}
+
+body.work article.doc ul,
+body.work article.doc ol {
+  margin: 0 0 1em;
+  padding-left: 1.6em;
+}
+
+body.work article.doc blockquote {
+  margin: 1.1em 0;
+  padding: 0 0 0 1em;
+  border-left: 2px solid #d8d3c6;
+  color: #3a3a3a;
+}
+
+body.work article.doc table.md {
+  width: 100%;
+  font-size: 11.5pt;
+  line-height: 1.7;
+  margin: 1.1em 0 1.4em;
+}
+
+body.work article.doc table.md th {
+  font-weight: 700;
+}
+
+body.work article.doc hr {
+  border: 0;
+  border-top: 1px solid #ddd8cb;
+  margin: 2em 0;
+}
+
+body.work article.doc .meta {
+  font-size: 9.5pt;
+  letter-spacing: 0.02em;
+  color: #7a7468;
+  margin: 0 0 2.2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #e4dfd2;
+}
+
+@media print {
+  body.work article.doc {
+    max-width: none;
+    padding: 0;
+    font-size: 12pt;
+  }
+  body.work article.doc p,
+  body.work article.doc li {
+    font-size: 12pt;
+    line-height: 1.85;
+  }
+}
+
+body { background:#fff; margin:0; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>平台：bilibili</li>
+<li>人物：姜汁汽水</li>
+<li>类型：视频（时长 39 分 18 秒，无 ai-zh 字幕，走本地 ASR 转写）</li>
+<li>发布：2026-12-21 12:13</li>
+<li>原链：https://www.bilibili.com/video/BV1MUUoz2E6D</li>
+<li>动态 id：1284143716276109313</li>
+<li>取法：tools/media/v2t.py --force-asr --model medium（faster-whisper medium 本地转写，非人工校对；同音字与数字可能有误，引用以原视频为准）</li>
+<li>归档时间：2026-12-22 03:25</li>
+<li>互动：赞 0 / 评 97 / 转 2（接口口径）</li>
+</ul>
+<p>---</p>
+<p>00:00:00 大家好,本期视频重点分为两个方向,一个是微观方向,我们着重探讨一下未来一段时间美股黄金和A股的走势,另外一个方向是宏观方向,我们着重探讨一下中央经济工作会议以及回顾一下美元霸权的历史,还有美元霸权现在所处的状态。这一次的中央经济工作会议非常的重要,因为通过它的措辞我们可以对二七年有一个宏观的判断。00:00:20 而且这一次的中央经济工作会议有一些特殊因为它是2019年以来首次单独使用逆周期调节从2019年到现在分为几种情况首先第一种情况同时提及跨周期和逆周期00:00:40 第二种情况就是同时不提跨周期和逆周期今年的情况比较特殊只强调了逆周期调节而且它的措辞是立足近期做好宏观政策逆周期调节他强调了一个立足近期12月份的政治局会议一般比较关注经济的情况以前的政治局会议00:01:00 都会提跨周期和逆周期条件比方说23年的措辞是强化逆周期和跨周期的条件24年的措辞是加强超常规逆周期条件25年的措辞是加大逆周期和跨周期条件力度但是26年彻底就没有提这两个词00:01:20 所以这一次的政治局会议以及中央工作会议比较特殊那么在分析的过程中我们会把美国经济中国经济还有中央经济工作会议这三个话题融合到一起进行一个分析在此之前我们先看一眼美股我录制视频的时候是在周五两天之前是在周三00:01:40 我在周三的时候提示了做空的人要考虑置赢这个位置是在7000以下那么我们就在视频的开头简单的说一下为什么最近一周美股出现了剧烈的反弹首先我在12月1号的动态和后续的视频里面重点强调过12月18号是期权到7日越临近12月18号它的波动也就越大00:02:00 由于标普处于关键的位置所以它有潜在的反弹动能我们可以看一下从新冠疫情到现在基本上从来没有跌破过前面的这个高点比方说这一次回调它没有跌破前面的这个高点这一次回调也没有跌破前面的这个高点这一次回调也没有跌破前面的这个高点00:02:20 但是这一次已经非常的接近了或者说已经潜在的跌破了因此在这个位置再次回踩的时候多头肯定会进行反抗所以这也是为什么我们在动态里面提示大家短期做空的要注意指引在这个位置要注意指引而且每一次反转的过程中都留了一些缺口00:02:40 没有进行回补这一次的反转我们可以看到在这个地方有一个缺口关税战当时的一个返转在这个地方也留了大量的缺口没有进行恢补23年的返转也是留了大量的缺口没有补包括新冠疫情就更加的明显了00:03:00 这个返转的结构也是有大量的缺口没有回补也就是说如果前段时间美股继续下跌的话那么它就是从新冠疫情以来第一次把返转结构的缺口回补的多头在这个地方它肯定会进行抵抗在跌加上12月18号的期权到7日它可能会出一波比较大幅度的反弹00:03:20 所以这也是为什么我们在周三的时候提示大家短线做空的要注意指引我们从具体的技术原因来分析一下为什么在这个地方出现了反弹首先第一点最近一段时间市场一直处于负伽马的状态负伽马它就会放大市场的上涨和下跌具体来说在前段时间每股下跌的过程中00:03:40 有大量的机构它买入了看跌期权的保护保护它的正股对冲风险机构大量买入看跌期权那么做事商为了撮合交易做事商就要配合卖出看跌期权做事商他本身不会和客户进行对赌比方说你买入看跌期权的时候你是担心市场下跌00:04:00 那么做事商卖给你看跌期权并不是说他要跟你对赌他要做你的对手方做事商他不会被动的去承担这个风险做事商赚的是差价也就是说他为了撮合交易他会低价吃掉单子然后在高价卖出你可以这么理解,就像倒爷一样,低价吃货,然后高价卖出那么他赚的是撮合交易的利润00:04:20 我们可以用房地产来举个例子很多时候当一个金融概念讲不清楚的时候用房地产来举例,一说大家就全都明白了比方说在房地产市场如果你想卖房没人买的话那么做时商为了撮合交易他就会先把房子低价买下来然后再高价卖出去因为你在市场上卖00:04:40 一直没有人买的话它流动性就会比较差做实商为了补充流动性他就会先把房子吃下来然后等机会在高价卖出去只不过金融市场和房地产市场是肯定不一样的金融市场它买卖的速度比较快房地产市场没有这种做实商我只是拿房地产给大家举个例子做实商它是不会去和客户进行对赌的00:05:00 如果客户为了对冲风险买入看见期权的话那么做实商也会跟着买入期货的空单进行对冲所以他不会承担对手方的风险这种行为的直接后果就会导致单边走势的放大涨的时候就会扩大涨幅跌的时候就会扩大跌幅00:05:20 这个原理我们在讲年初金银大幅波动的时候曾经说过做时商他会放大波动的幅度涨的时候会涨更多跌的时候也会跌更多做时商放大了波动的幅度之后会触发一些空头回补因为有一些做空的人看着要反弹了他可能回补空单00:05:40 这是一方面的因素另外一方面杠杆的ETF他要锁定倍数比方说今天上涨了1%那么杠杆ETF为了匹配2%的上涨或者3%的上涨或者更高倍数的上涨他要买入更多因为他要匹配日内的涨幅或者跌幅所以杠杆ETF本身也会放大市场的涨跌00:06:00 另外他也会触发cta的追涨杀跌cta本来就是一个策略他就是涨了追涨跌了追跌尤其是赶上期权到期日还有标普处于关键的位置所以这些都会放大波动速度还有一个比较恶心的因素就是AnthropecAnthropec准备要加入纳斯达克100明年1月份Anthropec有6.5亿股要解禁00:06:20 加入了纳斯达克100之后追踪纳斯达克100的各种ETF比方说QQQ这种就会被动买入养老金也会被动买入那么相当于就是说让养老金在这个位置去接盘由于最近的Anthropec拉升也会带动各种各样的AI板块拉升不过我们要重视背后的潜在风险00:06:40 首先散户的投资情绪又回到了一个比较高的位置过去几年美股有几个比较重要的时间节点一个是22年的10月份左右25年4月还有26年3月我们再来看这张图22年的9月份10月份是在这个位置00:07:00 在这个地点那么25年的4月是在这个地点26年的3月是在这个地点也就是说市场真正的底部往往是散户情绪比较低迷的时候但是最近一段时间散户情绪又回到了一个相对较高的位置还有一个因素大家要注意马上就要进入财报季了00:07:20 那么为了规避法律风险上市公司通常会在财报公布前暂停回购股票也就是说未来一段时间回购的力量会逐渐的消退我们再来看这张图这张图是全球基金经理现在的平均仓位我们绘制了一下过去3年的这个图我们发现现在基金经理的现金仓位00:07:40 实际上是处于一个较低的位置这个点是25年的1月份25年1月份之后美国股市涨得动吗很显然是涨不动了我们来看一下25年1月份标普无白的走势25年1月份左右基金经理手里的现金不多了那么股市也来到了高点后续就是暴跌我们再来看这个地点这个地点是26年的1月份00:08:00 26年的1月份美国股市也涨不动了随后出现了一波下跌当基金经理手里的现金仓位暴增的时候反而是一个抄底的机会如果基金经理手里的现金仓位比较多那么后续基金经理可能就会去加仓就会去抄底这个时候才是一个相对比较好的抄底位置00:08:20 比方说25年的4月份是一个抄底位置26年的4月份是一个抄底位置我们看一下对应的月份这是25年的4月份这是26年的4月份非常的巧时间节点都差不多这个是25年的1月份见顶4月份见底这是26年的1月份见顶4月份见底00:08:40 现在的基金经理平均现金仓位是3.5%左右你说基金经理还有没有现金去抄底呢很显然他们的现金是不够的你觉得这波反弹它的持续性怎么样呢你自己可以考虑一下另外从新闻的角度来讲一方面就是快圣诞节了圣诞节有个反弹很正常就跟中国这个快过年的时候出个反弹00:09:00 很正常啊就是一种节假日行情这是第一点第二点呢就是最近一段时间J20的时候川普说美国会继续出口芯片给中国但是你要考虑一下川普在J20上面的发言是否具备法律效力毕竟2027年1月份赢得中期选举的民主党参议员和众议员00:09:20 就要走马上任了现在只是开幕式还没有正式进入到表演阶段27年两党斗争才会正式拉开序幕正式进入舞台的中心现在只是刚刚开始大家还是要提高警惕的好吧而且这种期权到期日负伽马坐实伤00:09:40 加上更RETF还有CTA这些因素造成的大幅反弹它的底子一般都比较薄换言之未来一段时间这些因素逐渐消退的话那么美股反弹的动能可能会有所减弱可能会出现一种横盘制掌的状态如果再次出现下跌的话它的支撑力度是比较弱的00:10:00 除了上述的这些因素以外还有一些消息面的因素推动了这次美股的反弹刚才我们已经提到了在J20上面川普表示会继续向中国出售芯片但是这件事情大家听听就得了最后还是要看国会两党斗争的结果还有一个新闻就是美国现在正在讨论政府入股应为达00:10:20 就是搞所谓的代引号的混合所有制经济为什么给它代引号呢因为中国版本的混合所有资经济和美国版本的代引号的混合所有资经济是有本质区别的中国的目的是控制关键领域防止私人资本在某些关键敏感领域超过国家资本但是美国政府入股科技企业00:10:40 它的目的并不是为了控制它的目的主要是为了增加财政收入两者的目的是完全不同的其实我们在2025年4月份的时候就提到过川普可能要模仿中国版本的改革开放也就是搞所谓的带引号的混合所有制经济稍后我们会去分析一下k线我们先来讲一些宏观的因素00:11:00 我们先来看一下中央经济工作会议首先从关键词来看这一次的关键词强调了消费就业投资地产资本市场这几个关键字而且有一点值得我们注意如果我们统计一下全年政治局会议提到资本市场的次数我们就会发现00:11:20 2026年是过去15年全年政治局会议提到资本市场次数最多的一年如果我们把政治局会议加上中央经济工作会议放到一起进行统计的话2026年也是过去15年出现资本市场这四个字次数最多的一次如果我们单单考虑12月份的政治局会议00:11:40 还有中央经济工作会议的话它是过去15年来首次两场会议同时提到资本市场这四个字高层已经把资本市场放到了一个比较重要的位置我们先来看一下官方的措辞针对消费它的措辞是扩容体制具体来说扩容这两个字指的是扩充养老00:12:00 还有育儿方面的补贴包括延续国补对于投资的措辞是止跌回稳强调的是止跌对于房地产的措辞是稳住从这些措辞上面我们可以明显看到2027年国家可能认为JDP里面的出口增速可能要下降了00:12:20 所以这也是为什么中央经济工作会议里面优先强调了消费以及投资消费和投资其实就是JDP公式里面的C加I重点就是这两项如果出口的增速下降有可能就会拖累JDP的增速为什么27年的出口会下降有一个重要的因素00:12:40 就是外部的需求可能会出现下降也就是说高层认为27年全球经济可能会有一些外部风险这些外部风险可能会影响到中国除此之外中国的贸易顺差已经非常的大了想要进一步推高GDP难度很大因为他强调的是增速而且现在很多国家和地区已经开始布满了00:13:00 尤其是欧洲这个地方欧洲为了减少对华的贸易逆差现在已经开始搞各种各样的幺蛾子了包括罚款也过来了制裁也过来了贸易的出口限额也出来了欧洲现在已经很不爽了所以在2027年进一步推高出口难度是非常大的00:13:20 所以高层非常的重视27年的消费和投资另外在过去几年中国出口了大量的资本财例如机械设备资本财的出口它不具备可持续性比方说越南进口了大量的机械设备这些设备是用来建设厂房的它不可能年年进口因为一个厂房00:13:40 它只能布置有限的设备但不可能每年都换要么是折旧期限到了要么是报废或者更新换代它才会进口新的资本财所以资本财这项出口它不具备可持续性资本财占中国出口的将近20%一旦这些资本财的出口开始降速00:14:00 那么中国的出口也会开始降速此外过去几年中国半导体和电子设备的出口占比是非常高的如果27年AI泡沫出现任何问题的话那么这些半导体的价格也会回落如果金额下降了比方说单价下降了即便是维持同等的出口规模它的总额也是会下降的00:14:20 说到这个半导体我们引申一句题外话美国最近一段时间一直在疯狂的进口资本财这些资本财绝大多数都是和AI相关的产品比方说计算机计算机配件半导体通信设备等等具体来说就是各种各样的服务器还有服务器的配件包括一些与之相关的电器设备00:14:40 比方说变压器发电机如果2027年AF泡沫出现问题的话那么美国进口资本财的速度就会下滑就会影响整个亚洲的出口也会影响到中国通过上述的内容大家应该能够明显感觉到高层对于27年的经济判断是相对来讲比较悲观的所以高层重点强调的是消费和投资00:15:00 也就是C加I前面这两项今年的中央经济工作会议是2019年以来首次单独使用逆周期调节逆周期调节以前都是逆周期加上跨周期相结合所谓的跨周期它肯定涉及到两个周期也就是现在的周期和未来的周期00:15:20 现在我们不提跨周期重点提逆周期有两个可能性第一个可能性是高层比较关注近期的风险或者说2027年马上要到来的风险所以这一次高层重点强调的是逆周期而不是逆周期和跨周期相结合第二种可能性我要重点强调一下之所以高层只提到了逆周期00:15:40 而不是逆周期和跨周期相结合可能是因为高层判断中美之间的这种逆周期现象要进入到尾声了也就是说可能2027年中美的经济节奏要共振了在过去的几年时间里面全世界很多重要的经济体都在加息相反中国搞的是逆周期宽松00:16:00 但是到了今年的12月政治局会议没有提到跨周期和逆周期中央经济工作会议它对于逆周期的定调比之前要温和一些以前是加大加强或者超常规的逆周期调节但是到了2026年它对于明年的经济判断是做好就可以了00:16:20 给人的感觉是逆周期已经进入到了尾声在2027年的年中或者是2027年的下半年我们可能会看到中美同步降息这是高层对于27年的经济判断那么我们再结合一下27年美国经济的节奏我们来看一下2027年美国股市与美国债市之间00:16:40 存在的联动关系首先在2027年2月份左右美国就会触及债务上限了最终这个41.2万亿的债务上限会提高到多少呢要去看两党是如何谈判的如果两党互相妥协的话那么债务上限就会提高的比较高一些00:17:00 它可能就会来到45或者是46万亿如果谈的不顺利比方说共和党不愿意做出妥协或者民主党不愿意做出妥协的话那么这个数字就会比较低它可能会低于45到46万亿我们就按照基准值来进行测算如果未来提高到45到46万亿00:17:20 意味着未来的两到三年时间市场要抽4到5万亿的水这些水是从银行准备金体系里面抽出来的因为现在绝大多数的美债它其实是美国国内的这些金融机构在承接的就相当于是财政体系在抽银行体系的水00:17:40 但是时间节奏我们一定要把握好在2027年2月份左右刚刚触及债务上限的时候就比方说到了41.2万亿你不能再举新债了在这种情况下美国的钱是肯定不够花的所以它就需要消耗TG账户这是抽财政部的钱往银行里面注水00:18:00 请注意时间节点在刚刚触及债务上限的时候也就是大概二七年二月份左右的时候那段时间美国没有办法新增国债所以它只能消耗TJ消耗TJ就会增加银行准备金所以2027年的年初可能会迎来流动性的小阳春或者你可以把它称之为回光返照00:18:20 那么股市有可能会有所反弹虽然美联储在搞RNP但是名义上美联储并没有扩表总体上来说流动性还是比较紧张的但是由于美国消耗TJ所以流动性可能会有一个回光返照但是一旦债务上限通过了情况立刻反转美国财政部就可以发行新增的国债了00:18:40 这个时候财政部首先要做的是回补TJA因为你前段时间消耗TJA了所以你后面就要回补其次你要发行新债因为你的债务上限通过了而且4月份美国还要缴税缴税的时候是抽银行准备金的水所以这三大要素都会导致银行准备金的恶化00:19:00 年中的风险就会上升了请注意这个时间节奏你不要搞反了刚刚触及债务上限的时候两党肯定不会立马妥协肯定会围绕着债务上限吵来吵去可能还有政府关门的风险所以刚刚触及债务上限的时候可能有一个流动性的回光返照00:19:20 但是一旦债务上限通过了美国开始新增国债的时候那么流动性会再度开始恶化所以从流动性的角度来考虑2027年的年中或者2027年的下半年美联储必须要释放降息的信号或者说释放鸽派的信号这样才能够给美债的发行提供一个缓冲垫00:19:40 这个时候如果你再放阴的话流动性就会惨不忍睹在9月份之前的时候我们重点聊过美债美股和企业债三方抢钱的原理我不知道大家还记不记得这种现象目前仍然存在也就是说美债会给美股设置一个设置一个隐性的天花板这张图</p></article></body></html>
