@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健康记录 · syne</title>
+<style>
+:root{--bg:#0f1115;--fg:#e6e6e6;--mut:#8b93a1;--line:#242a33;--acc:#c8a06a;--card:#151922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 80px}
+h1{font-size:23px;margin:0 0 12px}
+h2{font-size:16px;margin:0 0 10px;color:#d6d6d6}
+a{color:var(--acc)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+input,select,textarea,button{font:inherit;color:var(--fg);background:#141920;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+button{cursor:pointer;background:#1c2330}
+button:hover{border-color:var(--acc)}
+.msg{color:var(--mut);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+.card label{display:block;color:var(--mut);font-size:12px;margin-bottom:4px}
+.card .row{display:flex;gap:6px;align-items:center}
+.card input{width:100px}
+.hint{color:var(--mut);font-size:12px;margin-top:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px}
+.item{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.item .t{color:var(--mut);width:52px;flex:none;font-size:13px}
+.item .k{color:var(--acc);font-size:13px;width:44px;flex:none}
+.item .w{flex:1}
+.item .x{color:var(--mut);font-size:13px}
+.item button{padding:0 6px;font-size:12px;color:var(--mut)}
+form{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+form input[type=text],form input:not([type]){flex:1;min-width:120px}
+#trend svg{width:100%;height:130px;display:block}
+#note{width:100%;margin-bottom:6px}
+.days{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}
+.days a{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>健康记录</h1>
+<div class="bar">
+  <input type="date" id="date">
+  <button id="prev">‹ 前一天</button>
+  <button id="next">后一天 ›</button>
+  <button id="today">今天</button>
+  <span class="msg" id="msg"></span>
+</div>
+
+<div class="cards">
+  <div class="card"><label>体重 kg</label><div class="row"><input id="m-weight" type="number" step="0.1"><button data-set="weight_kg">存</button></div><div class="hint" id="weights-last"></div></div>
+  <div class="card"><label>睡眠 h</label><div class="row"><input id="m-sleep" type="number" step="0.1"><button data-set="sleep_h">存</button></div></div>
+  <div class="card"><label>饮水 ml</label><div class="row"><input id="m-water" type="number" step="50"><button data-set="water_ml">存</button></div></div>
+  <div class="card"><label>步数</label><div class="row"><input id="m-steps" type="number" step="100"><button data-set="steps">存</button></div></div>
+  <div class="card"><label>精力 1-5</label><div class="row"><input id="m-energy" type="number" min="1" max="5"><button data-set="energy">存</button></div></div>
+  <div class="card"><label>心情 1-5</label><div class="row"><input id="m-mood" type="number" min="1" max="5"><button data-set="mood">存</button></div></div>
+</div>
+
+<div class="cols">
+  <div class="panel">
+    <h2>吃了什么</h2>
+    <div id="meals"></div>
+    <form id="f-meal">
+      <select id="meal-slot"><option>早餐</option><option>午餐</option><option>晚餐</option><option>加餐</option><option>饮料</option></select>
+      <input id="meal-what" placeholder="吃了什么" required>
+      <input id="meal-kcal" type="number" placeholder="kcal" style="width:72px">
+      <input id="meal-time" placeholder="HH:MM" style="width:62px">
+      <button>加</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>干了什么</h2>
+    <div id="events"></div>
+    <form id="f-event">
+      <select id="event-kind"><option>工作</option><option>运动</option><option>生活</option><option>其他</option></select>
+      <input id="event-what" placeholder="做了什么" required>
+      <input id="event-min" type="number" placeholder="分钟" style="width:64px">
+      <input id="event-kcal" type="number" placeholder="kcal" style="width:64px">
+      <input id="event-time" placeholder="HH:MM" style="width:62px">
+      <button>加</button>
+    </form>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>备注</h2>
+  <textarea id="note" rows="3" placeholder="今天状态、吃药、体重情况等"></textarea>
+  <button id="save-note">存备注</button>
+</div>
+
+<div class="panel">
+  <h2>体重趋势（最近 30 个有记录的日子）</h2>
+  <div id="trend"></div>
+</div>
+
+<div class="panel">
+  <h2>最近记录</h2>
+  <div class="days" id="days"></div>
+</div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api = async (path, body) => {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+  return j;
+};
+const nowHM = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const say = (s) => { $('msg').textContent = s; setTimeout(() => { if ($('msg').textContent === s) $('msg').textContent = ''; }, 2500); };
+
+let cur = todayStr();
+let rec = null;
+
+function fill(rec) {
+  $('m-weight').value = rec.metrics?.weight_kg ?? '';
+  $('m-sleep').value = rec.metrics?.sleep_h ?? '';
+  $('m-water').value = rec.metrics?.water_ml ?? '';
+  $('m-steps').value = rec.metrics?.steps ?? '';
+  $('m-energy').value = rec.metrics?.energy ?? '';
+  $('m-mood').value = rec.metrics?.mood ?? '';
+  $('note').value = rec.note || '';
+  const ws = (rec.weights || []).map((w) => `${esc(w.time || '')} ${esc(w.kg)}kg`).join(' · ');
+  $('weights-last').textContent = ws ? '今日：' + ws : '';
+  $('meals').innerHTML = (rec.meals || []).map((m, i) => `<div class="item"><span class="t">${esc(m.time || '')}</span><span class="k">${esc(m.slot || '')}</span><span class="w">${esc(m.what || '')}</span><span class="x">${m.kcal ? esc(m.kcal) + ' kcal' : ''}</span><button data-del="meals" data-i="${i}">×</button></div>`).join('') || '<div class="hint">还没有记录</div>';
+  $('events').innerHTML = (rec.events || []).map((e, i) => `<div class="item"><span class="t">${esc(e.time || '')}</span><span class="k">${esc(e.kind || '')}</span><span class="w">${esc(e.what || '')}</span><span class="x">${e.min ? esc(e.min) + ' 分' : ''}${e.kcal ? ' · ' + esc(e.kcal) + ' kcal' : ''}</span><button data-del="events" data-i="${i}">×</button></div>`).join('') || '<div class="hint">还没有记录</div>';
+  document.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => {
+    if (!confirm('删掉这条？')) return;
+    rec = await api('/health/api/delete', { date: cur, section: b.dataset.del, index: Number(b.dataset.i) });
+    fill(rec); loadIndex();
+  });
+}
+
+async function loadDay() {
+  $('date').value = cur;
+  rec = await api('/health/api/day?date=' + cur);
+  fill(rec);
+}
+
+async function loadIndex() {
+  const { days } = await api('/health/api/index');
+  // 趋势
+  const pts = days.filter((d) => d.weight_kg != null).slice(0, 30).reverse();
+  if (pts.length < 2) { $('trend').innerHTML = '<div class="hint">至少两天的体重才有线</div>'; }
+  else {
+    const vals = pts.map((p) => Number(p.weight_kg));
+    const mn = Math.min(...vals), mx = Math.max(...vals);
+    const W = 600, H = 110, pad = 18;
+    const X = (i) => pad + (i * (W - pad * 2)) / (pts.length - 1);
+    const Y = (v) => pad + ((mx - v) / (mx - mn || 1)) * (H - pad * 2);
+    const dline = pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(Number(p.weight_kg)).toFixed(1)}`).join(' ');
+    const dots = pts.map((p, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(Number(p.weight_kg)).toFixed(1)}" r="2.5" fill="#c8a06a"/>`).join('');
+    $('trend').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><text x="${pad}" y="12" fill="#8b93a1" font-size="10">${mx}</text><text x="${pad}" y="${H - 2}" fill="#8b93a1" font-size="10">${mn}</text><path d="${dline}" fill="none" stroke="#c8a06a" stroke-width="2"/>${dots}</svg>`;
+  }
+  $('days').innerHTML = days.slice(0, 16).map((d) => `<a href="#" data-day="${d.date}">${d.date}${d.weight_kg ? ' · ' + d.weight_kg + 'kg' : ''}${d.meals ? ' · 吃 ' + d.meals : ''}${d.events ? ' · 事 ' + d.events : ''}</a>`).join('');
+  document.querySelectorAll('[data-day]').forEach((a) => a.onclick = (ev) => { ev.preventDefault(); cur = a.dataset.day; loadDay(); });
+}
+
+// 顶部输入
+document.querySelectorAll('[data-set]').forEach((b) => b.onclick = async () => {
+  const key = b.dataset.set; const idmap = { weight_kg: 'm-weight', sleep_h: 'm-sleep', water_ml: 'm-water', steps: 'm-steps', energy: 'm-energy', mood: 'm-mood' };
+  const v = $(idmap[key]).value;
+  try { rec = await api('/health/api/set', { date: cur, key, value: v, time: nowHM() }); fill(rec); say('已存'); loadIndex(); } catch (e) { say('失败：' + e.message); }
+});
+
+$('f-meal').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const what = $('meal-what').value.trim(); if (!what) return;
+  const item = { time: $('meal-time').value.trim() || nowHM(), slot: $('meal-slot').value, what };
+  const kcal = $('meal-kcal').value.trim(); if (kcal) item.kcal = Number(kcal);
+  rec = await api('/health/api/append', { date: cur, section: 'meals', item });
+  $('meal-what').value = ''; $('meal-kcal').value = ''; fill(rec); loadIndex();
+};
+$('f-event').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const what = $('event-what').value.trim(); if (!what) return;
+  const item = { time: $('event-time').value.trim() || nowHM(), kind: $('event-kind').value, what };
+  const mn = $('event-min').value.trim(); if (mn) item.min = Number(mn);
+  const kcal = $('event-kcal').value.trim(); if (kcal) item.kcal = Number(kcal);
+  rec = await api('/health/api/append', { date: cur, section: 'events', item });
+  $('event-what').value = ''; $('event-min').value = ''; $('event-kcal').value = ''; fill(rec); loadIndex();
+};
+$('save-note').onclick = async () => { rec = await api('/health/api/set', { date: cur, key: 'note', value: $('note').value }); say('备注已存'); };
+$('date').onchange = () => { cur = $('date').value; loadDay(); };
+$('prev').onclick = () => { const d = new Date(cur + 'T12:00:00'); d.setDate(d.getDate() - 1); cur = d.toISOString().slice(0, 10); loadDay(); };
+$('next').onclick = () => { const d = new Date(cur + 'T12:00:00'); d.setDate(d.getDate() + 1); cur = d.toISOString().slice(0, 10); loadDay(); };
+$('today').onclick = () => { cur = todayStr(); loadDay(); };
+
+loadDay();
+loadIndex();
+</script>
+</body>
+</html>
