@@ -25,7 +25,7 @@ input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--lin
 <body><div class="wrap">
 <div class="nav"><a href="./">← 判据与方法</a>　<a href="../search.html">搜索</a></div>
 <h1>交易判据库 · 累积版</h1>
-<p class="meta">判据与方法　　7,116 汉字</p>
+<p class="meta">判据与方法　　7,307 汉字</p>
 <h1>交易判据库 · 累积版</h1>
 <p>规矩：一天一条。每条四行，不许写成长文。</p>
 <blockquote>基本面原料另立一册：<code>agent-specs/交易_基本面清单_v1.md</code>（2026-12-05 立，四步顺序 / 三表逐项 / 六组指标含公式 / ROE 杜邦拆解 / 四条可判真假的断言 / <code>raw.finance</code> 表设计）。本库现有 016 条全是技术面，基本面一条都没有，等 <code>raw.finance</code> 灌进来再开第一批。</blockquote>
@@ -265,5 +265,12 @@ node tools/stock/westock.mjs quote sh000300                        # 快捷行�
 <li><strong>反例</strong>：分段 ADX&lt;20 组 5 日超额：2002–2013 n=30 +0.82pp、2014–2018 n=14 +0.18、2019–2022 n=16 −0.01、2023–2026 n=19 −0.03——早年正、近四年归零；ADX≥20 组 2023–2026 n=16 反而 +0.27pp。"低 ADX 该过滤"在数据上反了：ADX&lt;20 组 5/10 日不差于 ADX≥20 组，20 日两组都跑输基准；方向不稳的根子是金叉本身没超额（同 027）。</li>
 <li><strong>状态</strong>：<strong>破（过滤破）</strong>。清单"加 ADX 低于 20 不做均线信号"不成立；保留作对照，凡"加 ADX 过滤均线信号"先看这一行。</li>
 </ul>
-<footer>自动生成 · syne2 · 2026-12-21</footer>
+<h3>032 葛兰碧买 2：回踩 MA20 不破再转强（2026-12-22 验）</h3>
+<ul>
+<li><strong>定义</strong>：沪深300 日线；MA20 向上（当日 MA20 &gt; 5 日前 MA20）、前一日收盘在 MA20 上方、当日最低价 ≤ MA20 且收盘 &gt; MA20（回踩不破）；当日收盘买入，持有 5/10/20 日。</li>
+<li><strong>证据</strong>（akshare 新浪源 sh000300；2002-01-04→2026-12-21，6,056 日）：信号 <strong>173 次（2.86%）</strong>；5 日 +0.089%（胜率 45.7%）vs 基准 +0.156%，超额 <strong>−0.067pp</strong>；10 日 +0.529%（57.8%）vs +0.321%，<strong>+0.208pp</strong>；20 日 +0.406%（53.2%）vs +0.679%，<strong>−0.273pp</strong>。</li>
+<li><strong>反例</strong>：分段 5/20 日超额——2002–2013 n=66 +0.464/+0.366pp、2014–2018 n=53 −0.622/−1.576pp、2019–2022 n=27 −0.544/+1.322pp、2023–2026 n=27 +0.195/−0.883pp；四段里三段 5 日为负或 20 日为负，只有 2002–2013 两档都正。三档里只有 10 日略超，5 日与 20 日均低于基准，且 5 日胜率 45.7%，方向不稳。</li>
+<li><strong>状态</strong>：<strong>破（收益破）</strong>。回踩 MA20 不破不能单独当买点；保留作对照，凡"葛兰碧买 2 / 回踩均线不破"先看这一行。口径备注：本条只测日线收盘，不涉及盘中分时；westock 授权缺失，数据用 akshare 新浪源（未用东财）。</li>
+</ul>
+<footer>自动生成 · syne2 · 2026-12-22</footer>
 </div></body></html>
