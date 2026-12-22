@@ -2,6 +2,11 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Structure-Preserving Network Anonymization Against Re-Identification Attacks](2026-12/daily-015-2026-12-18-2612.31766.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Beat It, Then Like It: What Online Ratings Tell Users Who Might Fail](2026-12/daily-014-2026-12-21-2612.33965.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Beyond Corrective Content: Social Hypergraphs for Misinformation Intervention](2026-12/daily-013-2026-12-21-2612.34220.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [BiblioVALOR: Bibliometric Data Cleaning, Analysis, and Interpretation with Built-In Validation in the Web Browser](2026-12/daily-012-2026-12-21-2612.34500.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [A sociotechnical analysis of the influence of the Santos Dumont supercomputer on Brazilian scientific production and collaboration](2026-12/daily-011-2026-12-21-2612.35005.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Functionality-driven edge centrality in social networks](2026-12/daily-010-2026-12-18-2612.30640.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [How Do Stories Influence Online Conversations?](2026-12/daily-009-2026-12-18-2612.31017.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Algorithmic Platforms as Adaptive Agents in Social Systems: An LLM-Assisted Structured Review to Inform Agent-Based Simulation of Social Media Recommendation](2026-12/daily-008-2026-12-13-2612.20599.%E5%8E%9F%E6%96%87.md) |

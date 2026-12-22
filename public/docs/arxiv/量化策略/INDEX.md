@@ -2,6 +2,8 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals](2026-12/daily-007-2026-12-18-2612.34649.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [How Much Do You Earn as a Stock Trader? Investment Performance, Trading Costs, and the Implicit Wage of Individual Investors](2026-12/daily-006-2026-12-19-2612.31948.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [The Verified Limit Order Book: Formal Proofs, New-Zero Extraction Tax, and Asynchronous Shells for Market Simulation](2026-12/daily-005-2026-12-17-2612.29770.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [A Kyle-Back mean-field model with a large population of insiders](2026-12/daily-004-2026-12-18-2612.30973.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Beyond DeepLOB: Novel Deep Learning Architectures for Mid-Price Prediction of Limit Order Book](2026-12/daily-003-2026-12-18-2612.31148.%E5%8E%9F%E6%96%87.md) |

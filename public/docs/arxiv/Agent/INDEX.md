@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Ordinal Axes in the Geometry of Ordered Categorical Knowledge in LLMs](2026-12/daily-056-2026-12-21-2612.35440.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [You Only Dream Once: Checking Where Imagination Errors Differ in World-Model Planning](2026-12/daily-055-2026-12-21-2612.35444.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation](2026-12/daily-054-2026-12-21-2612.35449.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [$R^3$ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver](2026-12/daily-053-2026-12-21-2612.35479.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [LLM Agents Can Beat Commercial EDA Tool from Scratch](2026-12/daily-052-2026-12-21-2612.35488.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [OmegaLoop: Towards Scalable Deep Looping in Language Models](2026-12/daily-051-2026-12-21-2612.35519.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache](2026-12/daily-050-2026-12-21-2612.35527.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Atlas: Persistent Spatial Memory for Map-Grounded World Generation](2026-12/daily-049-2026-12-21-2612.35528.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Thinking Slow about Ethics: Theory of Mind and the Limits of Neural Moral Reasoning](2026-12/daily-048-2026-12-18-2612.31018.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Designing Digital Journalistic Agents: A Three-Country Experiment on Audience Preferences for AI Interlocutors in the News](2026-12/daily-047-2026-12-18-2612.31028.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Syxplain: A language-model agent system for interpretable equation discovery with symbolic regression](2026-12/daily-046-2026-12-18-2612.31030.%E5%8E%9F%E6%96%87.md) |

@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back](2026-12/daily-056-2026-12-21-2612.34404.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [FolioKV: State-Complete Prefix Reuse for Disaggregated Sparse-Attention Serving](2026-12/daily-055-2026-12-21-2612.34721.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Multi-Stage Approximate Top-k Selection with Hardware-Aware Optimizer on Vector Processors](2026-12/daily-054-2026-12-21-2612.34744.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [A sociotechnical analysis of the influence of the Santos Dumont supercomputer on Brazilian scientific production and collaboration](2026-12/daily-053-2026-12-21-2612.35005.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Mixture of Components (MoC): Composable Models and Efficient Serving for Long-Horizon Physical AI Inference](2026-12/daily-052-2026-12-21-2612.35034.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [AgentENV: Scaling Execution Environments for AI Agents](2026-12/daily-051-2026-12-21-2612.35218.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains](2026-12/daily-050-2026-12-21-2612.35240.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Federated QoS Forecasting for QoS-Critical Offline RAN Slice Scheduling](2026-12/daily-049-2026-12-21-2612.35280.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [QHub : A Cost-Efficient Model Hub for Quantized Models](2026-12/daily-048-2026-12-18-2612.29813.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Orchelio: Priority-Aware, Prompt-Blind Routing across Local and Commercial LLMs](2026-12/daily-047-2026-12-18-2612.29874.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes](2026-12/daily-046-2026-12-18-2612.29884.%E5%8E%9F%E6%96%87.md) |
