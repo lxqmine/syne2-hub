@@ -85,5 +85,5 @@ python tools/report/daily/bond.py 20261218
 python -c "import sys; sys.path.insert(0,'.tmp/pylibs'); import akshare as ak; print(ak.stock_market_activity_legu().to_string()); print(ak.stock_fund_flow_industry('即时').sort_values('净额',ascending=False).head())"
 </code></pre>
 <p>以上命令都能在 2026-12-20 当晚复跑；如果周一开盘后跑 fetch.mjs，请把 --date 改成 2026-12-21，否则拿到的仍是周五的收盘数据。报告里出现的缺口与口径差异，都可以用上述命令逐条复核。</p>
-<footer>自动生成 · syne2 · 2026-12-22</footer>
+<footer>自动生成 · syne2 · 2026-12-23</footer>
 </div></body></html>

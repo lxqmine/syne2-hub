@@ -66,5 +66,5 @@ browser(静态 JS) ──HTTP──&gt; uvicorn:4321 ──asyncpg──&gt; Pos
 <h3>优化目标（可验，C8 从 WARN 转 PASS）</h3>
 <p>1. <code>core.config</code> 扇入从 9 降到 ≤3：<code>Settings</code> 由 <code>container</code> 构造后注入（<code>Depends(get_settings)</code>），只有 <code>container</code> 与 <code>main</code> 直接 import 它。 2. <code>domain</code> 扇入从 0 抬到 ≥3：把 <code>api/extra.py</code> 里的三个聚合（市场资金、感知器快照、行业横截面）搬进 <code>domain/</code>，api 只调。 3. <code>PgRepo</code>（409 行）按资源拆四个（quote / percept / finance / report），单类 ≤120 行，<code>PgRepo</code> 退成门面。 4. 顺带消两个孤岛：<code>percept/blend.py</code> 接线到 <code>percept</code> 出口、<code>impl/industry.py</code> 注册进 <code>REGISTRY</code>。</p>
 <p>顺序：<strong>先 1、2（搬重心），再 3（拆胖类）</strong>。顺序反过来会把"新家的地址"再搬一次（E001 同类事故）。</p>
-<footer>自动生成 · syne2 · 2026-12-22</footer>
+<footer>自动生成 · syne2 · 2026-12-23</footer>
 </div></body></html>

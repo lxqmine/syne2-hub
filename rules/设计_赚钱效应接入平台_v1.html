@@ -55,5 +55,5 @@ input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--lin
 <h2>五、落地顺序与验收</h2>
 <p>1. <strong>P0 数据+接口</strong>：迁移 <code>119_raw_zt_auction.sql</code>、<code>120_metric_effect.sql</code>；<code>app/domain/effect.py</code>（纯函数：强中弱、晋级率、中位）；<code>infra_pg.py</code> 两个读方法；两个端点。测试：domain 单测 + API 集成测试 + fake 模式返回 gaps。 2. <strong>P1 前端+报告</strong>：<code>Sentiment.jsx</code> 加卡片；报告模板/生成器加赚钱效应行。 3. <strong>P2 补缺口</strong>：炸板池（<code>stock_zt_pool_zbgc</code>）、跌停池、竞价强度 250 日分位（攒够历史后，强中弱从阈值升级为分位）。</p>
 <p>验收命令（按平台既有方式）：<code>python server/tests/run.py</code>；<code>PYTHONPATH=server/vendor python tools/sentiment/effect.py --show 5</code>；<code>curl /api/v1/sentiment/effect?days=5</code> 有 <code>current</code> 且 <code>gaps</code> 标明未接项。</p>
-<footer>自动生成 · syne2 · 2026-12-22</footer>
+<footer>自动生成 · syne2 · 2026-12-23</footer>
 </div></body></html>

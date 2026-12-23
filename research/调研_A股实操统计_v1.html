@@ -96,5 +96,5 @@ cd F:/workspace/syne2
 </code></pre>
 <p>隔夜/日内复合那段用了 log 收益累加再 exp，脚本见本节命令的第二段说明（<code>.tmp/ashare-stats.py</code> 里 <code>overnight.cum</code> 是简单收益累加，<strong>不是复合</strong>；复合值由单独一段脚本算，已在文中标注）。</p>
 <p><strong>修正记录</strong>：初版把 <code>overnight.cum</code> 当复合值写进正文（−357%），核对后改为复合口径（−97.7%）。这类"简单累加当复合"的错，在 60 日以上的长窗口上会放大 3–4 倍，以后一律用 <code>exp(Σlog)</code>。</p>
-<footer>自动生成 · syne2 · 2026-12-22</footer>
+<footer>自动生成 · syne2 · 2026-12-23</footer>
 </div></body></html>
