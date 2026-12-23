@@ -2,6 +2,8 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [It's Not Just Bullying, It's Who Does What: Context-aware Cyberbullying Role Detection](2026-12/daily-017-2026-12-21-2612.35741.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Network System Forecasting Despite Topology Perturbation](2026-12/daily-016-2026-12-22-2612.36648.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Structure-Preserving Network Anonymization Against Re-Identification Attacks](2026-12/daily-015-2026-12-18-2612.31766.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Beat It, Then Like It: What Online Ratings Tell Users Who Might Fail](2026-12/daily-014-2026-12-21-2612.33965.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Beyond Corrective Content: Social Hypergraphs for Misinformation Intervention](2026-12/daily-013-2026-12-21-2612.34220.%E5%8E%9F%E6%96%87.md) |

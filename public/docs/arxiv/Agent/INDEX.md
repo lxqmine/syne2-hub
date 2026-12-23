@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Simulating Democratic Deliberation: Representing Pluralistic Preferences through Electoral Systems in Multi-Agent LLMs](2026-12/daily-064-2026-12-22-2612.37618.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [RAP: Resolution-Aware World-Model Planning via Error-Guided Early Stopping](2026-12/daily-063-2026-12-22-2612.37619.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [ReSyst: Model-Agnostic Systematic Coded Inference with Generalized Reed-Solomon Decoding](2026-12/daily-062-2026-12-22-2612.37644.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [About Them, Without Them: Understanding Third-Party Privacy in LLM-Based Conversational Agents](2026-12/daily-061-2026-12-22-2612.37647.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Arguing about Responsibility: Defeasible Responsibility Attribution in Probabilistic Multiagent Systems with Imperfect Information](2026-12/daily-060-2026-12-22-2612.37674.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [VoxWM: A Self-Evolving Voxel World Model](2026-12/daily-059-2026-12-22-2612.37697.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Is Holm Correction the New "Delve"? Tracing AI Influence on Research Design in ICLR Submissions](2026-12/daily-058-2026-12-22-2612.37726.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation](2026-12/daily-057-2026-12-22-2612.37731.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Ordinal Axes in the Geometry of Ordered Categorical Knowledge in LLMs](2026-12/daily-056-2026-12-21-2612.35440.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [You Only Dream Once: Checking Where Imagination Errors Differ in World-Model Planning](2026-12/daily-055-2026-12-21-2612.35444.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation](2026-12/daily-054-2026-12-21-2612.35449.%E5%8E%9F%E6%96%87.md) |

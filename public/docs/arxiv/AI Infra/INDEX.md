@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Duet-SpMM: Co-Designing Sparse Formats and Hierarchical Workload Partitioning for NPUs](2026-12/daily-064-2026-12-22-2612.37080.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Dedicated Results Without Dedicated GPUs: Whole-GPU Sharing with Dresha](2026-12/daily-063-2026-12-22-2612.37091.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [FP32 In, 1e-10 Out: Conjugate Gradients on a Wafer](2026-12/daily-062-2026-12-22-2612.37149.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Fast Distributed $(Δ+1)$-Coloring with Near-Linear Total Communication](2026-12/daily-061-2026-12-22-2612.37184.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [A Stackelberg Incentive Mechanism for Sustaining Participation in Federated Learning Across Heterogeneous Edge Nodes in Smart Cities](2026-12/daily-060-2026-12-22-2612.37269.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Computing Each Sequence Context Once: Content-Addressed Convolution for Cohort-Scale Genomic Sequence Models](2026-12/daily-059-2026-12-22-2612.37554.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [ReSyst: Model-Agnostic Systematic Coded Inference with Generalized Reed-Solomon Decoding](2026-12/daily-058-2026-12-22-2612.37644.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Supernova: Scaling Vector Search Evaluation to 10 Billion Vectors](2026-12/daily-057-2026-12-22-2612.37646.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back](2026-12/daily-056-2026-12-21-2612.34404.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [FolioKV: State-Complete Prefix Reuse for Disaggregated Sparse-Attention Serving](2026-12/daily-055-2026-12-21-2612.34721.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Multi-Stage Approximate Top-k Selection with Hardware-Aware Optimizer on Vector Processors](2026-12/daily-054-2026-12-21-2612.34744.%E5%8E%9F%E6%96%87.md) |
