@@ -2,6 +2,7 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Periodic Performance Evaluation, Rebalancing Costs, and Fund Risk Taking](2026-12/daily-008-2026-12-23-2612.39081.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Rank-dependent utility maximization under a variance constraint](2026-12/daily-007-2026-12-19-2612.31908.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Building AI Agents for Nonstationary Environments in Finance and Beyond](2026-12/daily-006-2026-12-18-2612.30728.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Beyond regulatory VaR: The impact of internal ES on portfolio selection](2026-12/daily-005-2026-12-18-2612.30892.%E5%8E%9F%E6%96%87.md) |

@@ -6,8 +6,8 @@
 
 | 平台 | 人物 | 条数 | 周记 |
 |---|---|---|---|
-| bilibili | [靳卫萍](bilibili/靳卫萍/INDEX.md) | 11 | 4 |
-| bilibili | [姜汁汽水](bilibili/姜汁汽水/INDEX.md) | 3 | 1 |
+| bilibili | [靳卫萍](bilibili/靳卫萍/INDEX.md) | 57 | 4 |
+| bilibili | [姜汁汽水](bilibili/姜汁汽水/INDEX.md) | 30 | 1 |
 | weibo | [炒股养家上海陆家嘴](weibo/炒股养家上海陆家嘴/2026-12/INDEX.md) | 10 | 0 |
 | wechat | [沧海一土狗](wechat/沧海一土狗/INDEX.md) | 1 | 0 |
 | wechat | [一瑜中的](wechat/一瑜中的/INDEX.md) | 1 | 0 |

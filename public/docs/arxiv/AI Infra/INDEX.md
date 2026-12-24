@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving](2026-12/daily-072-2026-12-23-2612.38927.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [GPU-friendly aggressive coarsening for classical algebraic multigrid](2026-12/daily-071-2026-12-23-2612.39017.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems](2026-12/daily-070-2026-12-23-2612.39325.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Evaluating Energy and Performance on a MareNostrum Partition Based on NVIDIA Grace](2026-12/daily-069-2026-12-23-2612.39342.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [TensorBridge: Bridging Microscaled FP4 Weights to FP8 Tensor Cores for LLM Serving](2026-12/daily-068-2026-12-23-2612.39491.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [SluiceKV: Coordinating KV Cache I/O and GPU Admission in LLM Serving](2026-12/daily-067-2026-12-23-2612.39579.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness](2026-12/daily-066-2026-12-23-2612.39594.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Characterizing and Optimizing LLM Serving on Chiplet GPUs](2026-12/daily-065-2026-12-23-2612.39729.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Duet-SpMM: Co-Designing Sparse Formats and Hierarchical Workload Partitioning for NPUs](2026-12/daily-064-2026-12-22-2612.37080.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Dedicated Results Without Dedicated GPUs: Whole-GPU Sharing with Dresha](2026-12/daily-063-2026-12-22-2612.37091.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [FP32 In, 1e-10 Out: Conjugate Gradients on a Wafer](2026-12/daily-062-2026-12-22-2612.37149.%E5%8E%9F%E6%96%87.md) |

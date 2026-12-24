@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback](2026-12/daily-072-2026-12-23-2612.39703.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [The Harness: One Agent Harness for Anything that Acts](2026-12/daily-071-2026-12-23-2612.39739.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts](2026-12/daily-070-2026-12-23-2612.39741.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses](2026-12/daily-069-2026-12-23-2612.39744.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis](2026-12/daily-068-2026-12-23-2612.39749.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict](2026-12/daily-067-2026-12-23-2612.39754.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula](2026-12/daily-066-2026-12-23-2612.39768.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work](2026-12/daily-065-2026-12-23-2612.39769.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Simulating Democratic Deliberation: Representing Pluralistic Preferences through Electoral Systems in Multi-Agent LLMs](2026-12/daily-064-2026-12-22-2612.37618.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [RAP: Resolution-Aware World-Model Planning via Error-Guided Early Stopping](2026-12/daily-063-2026-12-22-2612.37619.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [ReSyst: Model-Agnostic Systematic Coded Inference with Generalized Reed-Solomon Decoding](2026-12/daily-062-2026-12-22-2612.37644.%E5%8E%9F%E6%96%87.md) |

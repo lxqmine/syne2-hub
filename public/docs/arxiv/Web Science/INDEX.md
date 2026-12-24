@@ -2,6 +2,11 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Exact Recovery in the Geometric Block Model via Graph Repair](2026-12/daily-022-2026-12-23-2612.38401.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Who Hears from the Same Responder Again? Continued Participation in Small and Large Online Forums](2026-12/daily-021-2026-12-23-2612.38701.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [How Many Speak for the Tool? Community Evaluations of AI Coding Tools on r/vibecoding](2026-12/daily-020-2026-12-23-2612.38758.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Endogenous amplification on TikTok during a crisis event](2026-12/daily-019-2026-12-23-2612.39556.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [WSDM Cup: Writing Agents for Community Notes](2026-12/daily-018-2026-12-23-2612.39668.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [It's Not Just Bullying, It's Who Does What: Context-aware Cyberbullying Role Detection](2026-12/daily-017-2026-12-21-2612.35741.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Network System Forecasting Despite Topology Perturbation](2026-12/daily-016-2026-12-22-2612.36648.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Structure-Preserving Network Anonymization Against Re-Identification Attacks](2026-12/daily-015-2026-12-18-2612.31766.%E5%8E%9F%E6%96%87.md) |
