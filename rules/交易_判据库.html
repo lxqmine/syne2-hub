@@ -25,7 +25,7 @@ input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--lin
 <body><div class="wrap">
 <div class="nav"><a href="./">← 判据与方法</a>　<a href="../search.html">搜索</a></div>
 <h1>交易判据库 · 累积版</h1>
-<p class="meta">判据与方法　　7,772 汉字</p>
+<p class="meta">判据与方法　　7,981 汉字</p>
 <h1>交易判据库 · 累积版</h1>
 <p>规矩：一天一条。每条四行，不许写成长文。</p>
 <blockquote>基本面原料另立一册：<code>agent-specs/交易_基本面清单_v1.md</code>（2026-12-05 立，四步顺序 / 三表逐项 / 六组指标含公式 / ROE 杜邦拆解 / 四条可判真假的断言 / <code>raw.finance</code> 表设计）。本库现有 016 条全是技术面，基本面一条都没有，等 <code>raw.finance</code> 灌进来再开第一批。</blockquote>
@@ -286,5 +286,12 @@ node tools/stock/westock.mjs quote sh000300                        # 快捷行�
 <li><strong>反例</strong>：分段 20 日超额——2002–2013 n=185 +0.772pp、2014–2018 n=108 +1.279pp、2019–2022 n=90 <strong>−1.199pp</strong>、2023–2026 n=91 <strong>−1.642pp</strong>；近两段全负，全部正超额来自 2018 年前；放量变体近段也是负。口径备注：westock 授权缺失（"找不到 westock-mcp 的授权记录"），数据用 akshare 新浪源（未用东财）；只测日线收盘。</li>
 <li><strong>状态</strong>：<strong>破（收益破）</strong>。跌破 MA20 后迅速收回不能单独当买点；保留作对照，凡「葛兰碧买 3 / 破均线收回」先看这一行。</li>
 </ul>
-<footer>自动生成 · syne2 · 2026-12-24</footer>
+<h3>035 锤子线（下影≥2×实体、上影≤0.5×实体、收盘在区间上40%）买 5/10/20 日（2026-12-25 验）</h3>
+<ul>
+<li><strong>定义</strong>：沪深300 日线；实体＝|收盘−开盘|，下影＝min(开,收)−最低，上影＝最高−max(开,收)；实体&gt;0、下影≥2×实体、上影≤0.5×实体、收盘位于当日区间上 40%（(收−低)/(高−低)≥0.6）；当日收盘买入，持有 5/10/20 日。</li>
+<li><strong>证据</strong>（akshare 新浪源 sh000300；2002-01-04→2026-12-24，6,059 日）：信号 <strong>155 次（2.6%）</strong>；5 日 −0.569%（胜率 41.3%）vs 基准 +0.155%，超额 <strong>−0.724pp</strong>；10 日 −0.114%（49.7%）vs +0.320%，<strong>−0.434pp</strong>；20 日 −0.229%（50.3%）vs +0.679%，<strong>−0.908pp</strong>。放量变体（量比≥1.5）只有 3 次，无法判。</li>
+<li><strong>反例</strong>：分段 20 日超额——2002–2013 n=66 −1.403pp、2014–2018 n=31 −0.506pp、2019–2022 n=35 −0.485pp、2023–2026 n=23 −0.670pp；四段全负。锤子线在沪深300 上不是买点，反而略偏弱。口径备注：westock 授权缺失（“找不到 westock-mcp 的授权记录”），数据用 akshare 新浪源（未用东财）；只测日线收盘，未考虑位置/支撑条件。</li>
+<li><strong>状态</strong>：<strong>破（收益破）</strong>。锤子线不能单独当买点；保留作对照，凡「锤子线/下影线承接」先看这一行。</li>
+</ul>
+<footer>自动生成 · syne2 · 2026-12-25</footer>
 </div></body></html>

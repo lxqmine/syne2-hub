@@ -107,5 +107,5 @@ input{width:100%;padding:10px 12px;background:#141920;border:1px solid var(--lin
 <h2>十、复算命令</h2>
 <p>node tools/stock/westock.mjs quote sh000300 node tools/stock/westock.mjs call data_fund_flow '{"code":"sh000300"}' node tools/news/em.mjs fast --limit 20 python -c "import sys; sys.path.insert(0,'.tmp/pylibs'); import akshare as ak; print(ak.stock_zh_index_daily(symbol='sh000300').tail(3))" node -e "const fs=require('fs');const l=fs.readFileSync('.tmp/hs300_r.csv','utf8').trim().split(/\r?\n/).slice(1).map(r=&gt;Number(r.split(',')[4]));l.push(4082.27);const n=l.length;const ma=k=&gt;l.slice(-k).reduce((a,b)=&gt;a+b,0)/k;console.log('MA20',ma(20).toFixed(2),'MA60',ma(60).toFixed(2))"</p>
 <p>以上所有读数均在 2026-12-01 收盘后取得；取不到的进缺口表，没有一个数字是估的。失效条件写在每一条链与每一个形状后面，明天只要有一条被推翻，就按推翻处理，不改口原来那条。这份报告里最薄的地方已经自己标出来了：ETF 通道没有证据、行业榜被限流、两融与北向缺失；三处缺口都在同一侧，都指向"钱从哪来"这个未证的问题。</p>
-<footer>自动生成 · syne2 · 2026-12-24</footer>
+<footer>自动生成 · syne2 · 2026-12-25</footer>
 </div></body></html>
