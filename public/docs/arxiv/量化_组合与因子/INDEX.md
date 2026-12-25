@@ -2,6 +2,9 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Which Covariance Errors Matter for Interest Rate Hedging? Evidence from Yield Curve Reconstruction](2026-12/daily-011-2026-12-24-2612.40368.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Thermodynamics of Asset Allocation](2026-12/daily-010-2026-12-24-2612.41262.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Similar Returns, Similar Holdings? A Partial Membership Approach to Comparing Mutual Funds](2026-12/daily-009-2026-12-24-2612.41277.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Periodic Performance Evaluation, Rebalancing Costs, and Fund Risk Taking](2026-12/daily-008-2026-12-23-2612.39081.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Rank-dependent utility maximization under a variance constraint](2026-12/daily-007-2026-12-19-2612.31908.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Building AI Agents for Nonstationary Environments in Finance and Beyond](2026-12/daily-006-2026-12-18-2612.30728.%E5%8E%9F%E6%96%87.md) |

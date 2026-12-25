@@ -2,6 +2,9 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Mining Community Profiles in LLM-Contaminated Social Data](2026-12/daily-025-2026-12-24-2612.40361.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Invoking the rules: how editors cite policies across Wikipedia language editions](2026-12/daily-024-2026-12-24-2612.40774.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [SocietyFold: Adaptive Multi-Scale Simulation with a Social World Model](2026-12/daily-023-2026-12-24-2612.41259.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Exact Recovery in the Geometric Block Model via Graph Repair](2026-12/daily-022-2026-12-23-2612.38401.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Who Hears from the Same Responder Again? Continued Participation in Small and Large Online Forums](2026-12/daily-021-2026-12-23-2612.38701.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [How Many Speak for the Tool? Community Evaluations of AI Coding Tools on r/vibecoding](2026-12/daily-020-2026-12-23-2612.38758.%E5%8E%9F%E6%96%87.md) |

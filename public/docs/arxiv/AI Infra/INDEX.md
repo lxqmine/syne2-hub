@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [From One Bit to Logarithmic Messages: Efficient Computation in Anonymous Dynamic Networks](2026-12/daily-080-2026-12-24-2612.40541.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [TorchSpec: A Framework for Disaggregated Speculative Decode Training](2026-12/daily-079-2026-12-24-2612.40677.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [PanPipe: Generalized Sequence Pipeline Parallelism across Attention Mechanisms for Long-Context LLM Training](2026-12/daily-078-2026-12-24-2612.40826.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [TEMPO: Bridging Signal Temporal Logic and Stream Processing for Scalable Monitoring](2026-12/daily-077-2026-12-24-2612.40870.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [A Queue-Theoretic Framework for High-Throughput Computed Tomography](2026-12/daily-076-2026-12-24-2612.40873.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Optimal Distributed Exact Sampling of Colorings of Trees](2026-12/daily-075-2026-12-24-2612.40918.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [FlowStencil: Accelerating Stencil Computation on Arm SME](2026-12/daily-074-2026-12-24-2612.41088.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Compressed Planning for In-Place Interval Relocation: Unit Write Amplification and Bounded-Scratch Parallelism](2026-12/daily-073-2026-12-24-2612.41375.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving](2026-12/daily-072-2026-12-23-2612.38927.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [GPU-friendly aggressive coarsening for classical algebraic multigrid](2026-12/daily-071-2026-12-23-2612.39017.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems](2026-12/daily-070-2026-12-23-2612.39325.%E5%8E%9F%E6%96%87.md) |

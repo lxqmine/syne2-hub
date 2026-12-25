@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Finite Groups have no Nontrivial Periodic Automorphism Towers](2026-12/daily-080-2026-12-24-2612.41408.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases](2026-12/daily-079-2026-12-24-2612.41423.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution](2026-12/daily-078-2026-12-24-2612.41428.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning](2026-12/daily-077-2026-12-24-2612.41432.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure](2026-12/daily-076-2026-12-24-2612.41435.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents](2026-12/daily-075-2026-12-24-2612.41437.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Strongly Language-Centric Causal World Models](2026-12/daily-074-2026-12-24-2612.41447.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [WorldShop: Training-Free Scene Editing for Interactive World Models](2026-12/daily-073-2026-12-24-2612.41455.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback](2026-12/daily-072-2026-12-23-2612.39703.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [The Harness: One Agent Harness for Anything that Acts](2026-12/daily-071-2026-12-23-2612.39739.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [DESA: Delivered-Energy Spectral Allocation for Merging Reinforced Experts](2026-12/daily-070-2026-12-23-2612.39741.%E5%8E%9F%E6%96%87.md) |

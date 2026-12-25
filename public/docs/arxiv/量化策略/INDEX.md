@@ -2,6 +2,7 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency](2026-12/daily-009-2026-12-24-2612.40434.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision](2026-12/daily-008-2026-12-22-2612.36065.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals](2026-12/daily-007-2026-12-18-2612.34649.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [How Much Do You Earn as a Stock Trader? Investment Performance, Trading Costs, and the Implicit Wage of Individual Investors](2026-12/daily-006-2026-12-19-2612.31948.%E5%8E%9F%E6%96%87.md) |
