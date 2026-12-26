@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations](2026-12/daily-088-2026-12-23-2612.40066.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Everett: Exact and Efficient State Restoration for Autoregressive World Models](2026-12/daily-087-2026-12-24-2612.40198.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Faster Inference and Training of Large Language Models using Strassen-like Matrix Multiplication Algorithms](2026-12/daily-086-2026-12-24-2612.40290.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed](2026-12/daily-085-2026-12-24-2612.40458.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache](2026-12/daily-084-2026-12-24-2612.40502.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs](2026-12/daily-083-2026-12-24-2612.40521.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [RSI-Scale: Evolving Agentic Data Synthesis Systems at Scale in Minutes](2026-12/daily-082-2026-12-24-2612.40527.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [TokenBox: Reusing Vision Tokens for Fast and Efficient VLM Serving](2026-12/daily-081-2026-12-24-2612.40534.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [From One Bit to Logarithmic Messages: Efficient Computation in Anonymous Dynamic Networks](2026-12/daily-080-2026-12-24-2612.40541.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [TorchSpec: A Framework for Disaggregated Speculative Decode Training](2026-12/daily-079-2026-12-24-2612.40677.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [PanPipe: Generalized Sequence Pipeline Parallelism across Attention Mechanisms for Long-Context LLM Training](2026-12/daily-078-2026-12-24-2612.40826.%E5%8E%9F%E6%96%87.md) |

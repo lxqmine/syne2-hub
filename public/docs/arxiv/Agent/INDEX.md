@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows](2026-12/daily-088-2026-12-24-2612.41332.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale](2026-12/daily-087-2026-12-24-2612.41334.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps](2026-12/daily-086-2026-12-24-2612.41338.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support](2026-12/daily-085-2026-12-24-2612.41344.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents](2026-12/daily-084-2026-12-24-2612.41368.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Waterproof River: An AI Tutor for Waterproof](2026-12/daily-083-2026-12-24-2612.41392.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses](2026-12/daily-082-2026-12-24-2612.41397.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss](2026-12/daily-081-2026-12-24-2612.41406.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Finite Groups have no Nontrivial Periodic Automorphism Towers](2026-12/daily-080-2026-12-24-2612.41408.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases](2026-12/daily-079-2026-12-24-2612.41423.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution](2026-12/daily-078-2026-12-24-2612.41428.%E5%8E%9F%E6%96%87.md) |
