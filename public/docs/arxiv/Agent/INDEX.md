@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models](2026-12/daily-096-2026-12-24-2612.41283.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](2026-12/daily-095-2026-12-24-2612.41291.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents](2026-12/daily-094-2026-12-24-2612.41292.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [A Polynomial-Time Proportional and Committee-Monotone Rule for Ranked Ballots with Ties and General Constraints](2026-12/daily-093-2026-12-24-2612.41297.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Leveraging Generative Uncertainty Modeling for Distributionally Robust Offline Reinforcement Learning](2026-12/daily-092-2026-12-24-2612.41298.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions](2026-12/daily-091-2026-12-24-2612.41301.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers](2026-12/daily-090-2026-12-24-2612.41316.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State](2026-12/daily-089-2026-12-24-2612.41317.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows](2026-12/daily-088-2026-12-24-2612.41332.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale](2026-12/daily-087-2026-12-24-2612.41334.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps](2026-12/daily-086-2026-12-24-2612.41338.%E5%8E%9F%E6%96%87.md) |
