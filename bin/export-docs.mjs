@@ -7,13 +7,13 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const HERE = dirname(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, '$1');
-const ROOT = resolve(HERE, '../..');
-const SRC = join(ROOT, 'knowledge/社交平台输入');
-const OUT = join(ROOT, 'hub/public/docs');
+const ROOT = resolve(HERE, '../../..');
+const SRC = join(ROOT, 'agent/knowledge/社交平台输入');
+const OUT = join(ROOT, 'agent/hub/public/docs');
 
-const { mdToHtml } = await import(pathToFileURL(join(ROOT, 'tools/report/gongwen/md.mjs')).href);
-const CSS = readFileSync(join(ROOT, 'tools/report/gongwen/report.css'), 'utf8');
-const DOC_CSS = readFileSync(join(ROOT, 'hub/style/doc-archive.css'), 'utf8');
+const { mdToHtml } = await import(pathToFileURL(join(ROOT, 'trading/dev/tools/report/gongwen/md.mjs')).href);
+const CSS = readFileSync(join(ROOT, 'trading/dev/tools/report/gongwen/report.css'), 'utf8');
+const DOC_CSS = readFileSync(join(ROOT, 'agent/hub/style/doc-archive.css'), 'utf8');
 
 const only = (process.argv.find((a) => a.startsWith('--only=')) || '').split('=')[1] || '';
 

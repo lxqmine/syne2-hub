@@ -6,7 +6,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = 'F:/workspace/syne2';
-const HUB = join(ROOT, 'hub');
+const HUB = join(ROOT, 'agent/hub');
 const noPush = process.argv.includes('--no-push');
 
 const run = (cmd, args, opts = {}) => {
@@ -20,7 +20,7 @@ const exp = run(process.execPath, [join(HUB, 'bin/export-docs.mjs')]);
 console.log(exp || '导出完成');
 
 // 2) 报告产物：reports/*.html|pdf|md 里最新的，同步进 hub/public/reports
-const repDir = join(ROOT, 'reports');
+const repDir = join(ROOT, 'trading/reports');
 mkdirSync(join(HUB, 'public/reports'), { recursive: true });
 let copied = 0;
 for (const f of readdirSync(repDir)) {
@@ -44,7 +44,7 @@ console.log(`服务器：${sshMsg}`);
 
 // 3.5) 社交中间件代码也跟着同步；有变化才传并重启 syne-social
 try {
-  const soc = run(process.execPath, [join(ROOT, 'tools/social/sync-server.mjs')]);
+  const soc = run(process.execPath, [join(ROOT, 'agent/tools/social/sync-server.mjs')]);
   console.log(`社交中间件：${(soc || '').split('\n').pop()}`);
 } catch (e) {
   console.log(`社交中间件同步失败：${e.message}`);

@@ -5,24 +5,24 @@ import { execFileSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 
 const ROOT = 'F:/workspace/syne2';
-const HUB = join(ROOT, 'hub');
+const HUB = join(ROOT, 'agent/hub');
 
 const cp = (from, to) => { const src = resolve(ROOT, from); const dest = join(HUB, to); if (resolve(dest) === src) return; mkdirSync(dirname(dest), { recursive: true }); cpSync(src, dest, { recursive: true }); };
 
 // src/ 转接口（不含 dist 里的 docs 与 vendor 之外的杂项）
-cp('plugins/dsh-social/lib', 'src/interface/lib');
-cp('plugins/dsh-social/clients', 'src/interface/clients');
-cp('tools/social/cover.mjs', 'src/interface/cover.mjs');
-cp('tools/social/probe.mjs', 'src/interface/probe.mjs');
-cp('tools/secrets/lib.mjs', 'src/interface/secrets.mjs');
+cp('agent/plugins/dsh-social/lib', 'src/interface/lib');
+cp('agent/plugins/dsh-social/clients', 'src/interface/clients');
+cp('agent/tools/social/cover.mjs', 'src/interface/cover.mjs');
+cp('agent/tools/social/probe.mjs', 'src/interface/probe.mjs');
+cp('agent/tools/secrets/lib.mjs', 'src/interface/secrets.mjs');
 
 // src/ 样式与渲染
-cp('tools/report/gongwen/report.css', 'src/style/report.css');
-cp('tools/report/gongwen/md.mjs', 'src/style/md.mjs');
-cp('tools/report/gongwen/build.mjs', 'src/style/build.mjs');
-cp('tools/report/sector.mjs', 'src/report/sector.mjs');
-cp('hub/bin/export-docs.mjs', 'bin/export-docs.mjs');
-cp('hub/bin/serve.mjs', 'bin/serve.mjs');
+cp('trading/dev/tools/report/gongwen/report.css', 'src/style/report.css');
+cp('trading/dev/tools/report/gongwen/md.mjs', 'src/style/md.mjs');
+cp('trading/dev/tools/report/gongwen/build.mjs', 'src/style/build.mjs');
+cp('trading/dev/tools/report/sector.mjs', 'src/report/sector.mjs');
+cp('agent/hub/bin/export-docs.mjs', 'bin/export-docs.mjs');
+cp('agent/hub/bin/serve.mjs', 'bin/serve.mjs');
 
 writeFileSync(join(HUB, '.gitignore'), ['node_modules/', '.tmp/', '*.log', '.secrets/', '.edge-*'].join('\n') + '\n');
 
@@ -38,7 +38,7 @@ writeFileSync(join(HUB, 'README.md'), `# syne2-hub
 | \`src/style/\` | 公文与工作档样式（\`report.css\`）、Markdown 渲染（\`md.mjs\`）、构建（\`build.mjs\`） |
 | \`src/report/\` | \`sector.mjs\`：每日板块与主线日报生成器 |
 | \`bin/\` | \`export-docs.mjs\`（归档 → md+html）、\`serve.mjs\`（静态站） |
-| \`public/\` | 产物：\`docs/\`（各博主归档 html）、\`reports/\`（日报 html/pdf） |
+| \`public/\` | 产物：\`docs/\`（各博主归档 html）、\`trading/reports/\`（日报 html/pdf） |
 
 ## 用法
 

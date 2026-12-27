@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { findRoot } from '../../plugins/dsh-social/lib/root.mjs';
 
 export async function cover(root) {
-  const candidates = [join(root, 'plugins/dsh-social/clients'), join(root, 'src/plugins/dsh-social/clients')];
+  const candidates = [join(root, 'agent/plugins/dsh-social/clients'), join(root, 'src/plugins/dsh-social/clients')];
   const dir = candidates.find((d) => existsSync(d)) || candidates[0];
   const platforms = [];
   let keys = [];

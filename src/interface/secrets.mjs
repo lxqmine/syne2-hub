@@ -7,7 +7,7 @@ export const DEFAULT_ROOT = process.env.SYNE_ROOT || 'F:/workspace/syne2';
 
 // 金库跟着"那个包"走：包在哪，凭据就在哪，看得见就不会忘。
 // 只有一处：包里没有就退回工作区根，绝不两边各存一份（两份=改了 A 忘了 B）。
-export const PACK_DIR = 'dist/social-middleware-2026-11-30';
+export const PACK_DIR = 'agent/dist/social-middleware-2026-11-30';
 export function vaultHome(root = DEFAULT_ROOT) {
   const inPack = join(root, PACK_DIR, '.secrets');
   const atRoot = join(root, '.secrets');

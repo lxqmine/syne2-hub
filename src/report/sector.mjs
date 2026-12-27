@@ -29,7 +29,7 @@ const LINES = [
 const wj = (args, tries = 3) => {
   let last = '';
   for (let k = 0; k < tries; k += 1) {
-    const out = execFileSync('node', [join(ROOT, 'tools/stock/westock.mjs'), ...args], {
+    const out = execFileSync('node', [join(ROOT, 'trading/dev/tools/stock/westock.mjs'), ...args], {
       encoding: 'utf8', timeout: 120000, maxBuffer: 1 << 26, cwd: ROOT,
     });
     const i = out.indexOf('{');
@@ -250,8 +250,8 @@ P('node tools/stock/westock.mjs quote sh000300');
 P('```');
 P('');
 
-mkdirSync(join(ROOT, 'reports'), { recursive: true });
-const mdPath = join(ROOT, 'reports', `sector-${DATE}.md`);
+mkdirSync(join(ROOT, 'trading/reports'), { recursive: true });
+const mdPath = join(ROOT, 'trading/reports', `sector-${DATE}.md`);
 const text = out.join('\n');
 writeFileSync(mdPath, text, 'utf8');
 console.log(`写好 ${mdPath}（${text.length} 字符 / 涨停 ${pool.length} / 连板 ${lianban}）`);
