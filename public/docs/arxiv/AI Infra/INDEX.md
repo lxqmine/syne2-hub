@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [DynAI: Coupled Dynamic Behavior Synthesis for Frontier LLM System Simulation](2026-12/daily-104-2026-12-23-2612.38243.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Atrium: Toward Oracle-Level KV Cache Management](2026-12/daily-103-2026-12-23-2612.38356.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Agentic Performance Analysis of Heterogeneous and Large-Scale Parallel Applications](2026-12/daily-102-2026-12-23-2612.38436.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [FedSALTO: Two-Sided Filtering for Label-Skewed Federated Learning Under Byzantine Attacks](2026-12/daily-101-2026-12-23-2612.38512.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [A low-precision method for chemical kinetics of combustion simulations on GPUs](2026-12/daily-100-2026-12-23-2612.38612.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Orchestration Is Not Enough: Rethinking Energy-Efficient Compute for RAN](2026-12/daily-099-2026-12-23-2612.38697.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Locating the Errors That Matter in a Quantized KV Cache](2026-12/daily-098-2026-12-23-2612.38796.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Runtime and Power Prediction for OpenFOAM on New AMD EPYC Processors with Gaussian Process Surrogates](2026-12/daily-097-2026-12-23-2612.38911.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Profiling Batch-1 Serving for a Frozen 552B Sparse MoE: Bandwidth Walls, Routed-Expert Orthogonality, and Geometry-Aware Approximations](2026-12/daily-096-2026-12-23-2612.38926.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Scalable Decentralized Training on Heterogeneous GPU Clusters](2026-12/daily-095-2026-12-23-2612.39911.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators](2026-12/daily-094-2026-12-23-2612.39925.%E5%8E%9F%E6%96%87.md) |

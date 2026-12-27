@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Parrot: Pareto-Guided Search for Compositional Perturbation Testing of Deep Learning Systems](2026-12/daily-104-2026-12-24-2612.41227.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites](2026-12/daily-103-2026-12-24-2612.41229.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [DuetQ: Jointly Optimizing Codebooks and Assignments for Low-Bit Post-Training Quantization](2026-12/daily-102-2026-12-24-2612.41241.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Dual-Contrastive Sparse Autoencoders Reveal Features of Musical Interpretation](2026-12/daily-101-2026-12-24-2612.41246.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [SocietyFold: Adaptive Multi-Scale Simulation with a Social World Model](2026-12/daily-100-2026-12-24-2612.41259.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Self-Evolving Agentic Verification of Driving VLAs via Action-Level Prior Corrections](2026-12/daily-099-2026-12-24-2612.41273.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It](2026-12/daily-098-2026-12-24-2612.41276.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [RL4BEM: a Reinforcement Learning Framework for Building Energy Management](2026-12/daily-097-2026-12-24-2612.41278.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models](2026-12/daily-096-2026-12-24-2612.41283.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](2026-12/daily-095-2026-12-24-2612.41291.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents](2026-12/daily-094-2026-12-24-2612.41292.%E5%8E%9F%E6%96%87.md) |
