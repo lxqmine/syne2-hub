@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12-28 · 回顾美元霸权的历史，凭借SWIFT判断霸权的谬误，货币角度审视美伊战争，80年代美元霸权的顶层设计，自上而下或自下而上的AI革命（原文）</title>
+<style>/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 26pt;
+  --track: 0;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 13pt;
+  --body-lh: 23pt;
+  --title-size: 20pt;
+  --track: 0.01em;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 16pt;
+  line-height: 24pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14.5pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 11.5pt;
+  line-height: 18pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 13pt;
+  line-height: 23pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+/* 归档文档（博主原文/总结）的阅读样式
+   套在 work 档的 report.css 之上：只放大、调匀，不动报告本身 */
+
+:root {
+  --doc-body: 14pt;
+  --doc-lh: 2.0;
+  --doc-track: 0.015em;
+  --doc-measure: 44rem;
+}
+
+body.work article.doc {
+  max-width: var(--doc-measure);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.work article.doc h1 {
+  font-size: 21pt;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.35em;
+}
+
+body.work article.doc h2 {
+  font-size: 15.5pt;
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 1.9em 0 0.55em;
+}
+
+body.work article.doc h3 {
+  font-size: var(--doc-body);
+  line-height: 1.75;
+  font-weight: 700;
+  margin: 1.4em 0 0.4em;
+}
+
+body.work article.doc p,
+body.work article.doc li {
+  font-size: var(--doc-body);
+  line-height: var(--doc-lh);
+  letter-spacing: var(--doc-track);
+  color: #1c1c1c;
+}
+
+body.work article.doc p {
+  margin: 0 0 0.95em;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.work article.doc li {
+  margin: 0 0 0.45em;
+}
+
+body.work article.doc ul,
+body.work article.doc ol {
+  margin: 0 0 1em;
+  padding-left: 1.6em;
+}
+
+body.work article.doc blockquote {
+  margin: 1.1em 0;
+  padding: 0 0 0 1em;
+  border-left: 2px solid #d8d3c6;
+  color: #3a3a3a;
+}
+
+body.work article.doc table.md {
+  width: 100%;
+  font-size: 11.5pt;
+  line-height: 1.7;
+  margin: 1.1em 0 1.4em;
+}
+
+body.work article.doc table.md th {
+  font-weight: 700;
+}
+
+body.work article.doc hr {
+  border: 0;
+  border-top: 1px solid #ddd8cb;
+  margin: 2em 0;
+}
+
+body.work article.doc .meta {
+  font-size: 9.5pt;
+  letter-spacing: 0.02em;
+  color: #7a7468;
+  margin: 0 0 2.2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #e4dfd2;
+}
+
+@media print {
+  body.work article.doc {
+    max-width: none;
+    padding: 0;
+    font-size: 12pt;
+  }
+  body.work article.doc p,
+  body.work article.doc li {
+    font-size: 12pt;
+    line-height: 1.85;
+  }
+}
+
+body { background:#fff; margin:0; }
+</style></head>
+<body class="work"><article class="doc"><ul>
+<li>平台：bilibili</li>
+<li>人物：姜汁汽水</li>
+<li>类型：视频（时长 54 分 15 秒，平台字幕 ai-en，英文自动翻译；非人工校对）</li>
+<li>发布：2026-12-28 13:36</li>
+<li>原链：https://www.bilibili.com/video/BV1tb2pzyEo6</li>
+<li>动态 id：1286762722922332167</li>
+<li>归档时间：2026-12-29 03:08:59</li>
+</ul>
+<p>---</p>
+<p>00:00:00 This video covers four main topics.00:00:02 First up, topic one:00:00:03 a look back at the history of dollar hegemony; and topic two,00:00:07 re examining the war between the United States and Iran00:00:09 from a monetary angle;00:00:11 and for topic three:00:00:12 if the U S wishes to bolster its dollar hegemony,00:00:14 what kind of top level design does it need?00:00:17 Topic four: does AI need a top down revolution,00:00:20 or a bottom up one?00:00:22 So, let’s start with topic one.00:00:24 First, let’s stress one thing: the dollar’s scarcity00:00:27 does not equate to its hegemony.00:00:29 Scott Bessent, in his june twenty twenty six speech,00:00:32 stated that the core of dollar hegemony00:00:34 lies in the breadth of the dollar’s00:00:36 use within the global monetary system,00:00:39 not the dollar’s exchange rate level.00:00:41 This phrase is vital,00:00:42 as it reflects the core view of top US officials.00:00:45 What they care more about is how many people use the dollar,00:00:48 and how many nations use it,00:00:50 not its exchange rate value.00:00:52 In other words,00:00:53 the dollar’s scarcity doesn’t equate to its hegemony;00:00:57 the breadth of its use DOES equate to its hegemony—00:01:00 do not confuse these two things!00:01:02 In fact, if the dollar grows ever scarcer,00:01:05 and other nations worldwide can no longer access it readily,00:01:08 they will seek out alternative solutions.00:01:11 rather, it hurts dollar hegemony.00:01:13 Here, I want to stress one key thing.00:01:15 Lately, I’ve seen some media outlets00:01:17 claiming that the dollar’s hegemony is steadily solidifying.00:01:20 The data they cite is: within the SWIFT system,00:01:23 the dollar’s share—00:01:24 well, they say that share has been climbing ever higher.00:01:27 from over thirty seven percent00:01:29 up to more than fifty percent—00:01:30 thus, the dollar’s hegemony has been bolstered.00:01:33 This clearly shows they didn’t look at the reasons00:01:35 and substance behind the data.00:01:36 First off, let’s break down00:01:38 these global payment shares from SWIFT.00:01:40 We can see that aside from the dollar and the euro,00:01:43 other changes weren’t especially large,00:01:45 and overall, they trended upwards.00:01:47 For instance, the British Pound climbed from six point nine00:01:51 two to over seven;00:01:52 uh, the Japanese yen rose some, too,00:01:54 as did the Chinese Yuan, the CAD, and other currencies.00:01:58 So, the major shift here is the euro’s dip—00:02:01 but the question is,00:02:02 why did the euro drop by nearly ten percent00:02:05 within just one year?00:02:07 Because in twenty twenty three,00:02:09 Europe’s payment system saw a major shift—system00:02:12 upgrades and message standard switches00:02:14 that weren’t factored into the data.00:02:17 So, the euro’s share seems to have plunged sharply.00:02:20 But in reality, if you factor in the real world situation,00:02:23 a ten percent drop in the euro’s share within one year00:02:27 clearly doesn’t ring true.00:02:28 Next, another year00:02:29 that saw a hefty drop was twenty twenty six,00:02:32 and a key factor then was the euro’s depreciation.00:02:35 The euro’s devaluation also impacts SWIFT’s stats.00:02:39 Of course, we can't rule out the impacts of the Middle East00:02:41 and Russo Ukrainian wars.00:02:42 But the exchange rate wields a far greater impact on it,00:02:45 since SWIFT’s stats are tallied by amount,00:02:48 meaning exchange rate shifts00:02:49 wield a quite significant effect.00:02:51 Let’s look at twenty twenty three—00:02:53 this report is the European Central Bank’s official one,00:02:56 which we’ve translated into Chinese.00:02:57 In fact, the European Central Bank has flagged this already:00:03:01 the euro’s share in SWIFT has dipped.00:03:03 This coincided with a major shift in Europe’s infrastructure00:03:07 toward new standards.00:03:09 In twenty twenty three,00:03:11 Europe rolled out platforms like T two and T two S;00:03:15 these changes impacted the euro’s share within SWIFT.00:03:19 If interested, you can check out this article yourselves—00:03:22 I won’t read it out bit by bit.00:03:23 In sum, post twenty twenty three,00:03:25 the euro’s share in SWIFT shrank00:03:27 not due to a drop in its market share,00:03:30 but owing to system upgrades.00:03:31 These system upgrades chiefly comprise T two,00:03:34 T two S, and TIPS—00:03:35 oh! China rolled out CIPS,00:03:37 while Europe launched T two, T two S, and TIPS.00:03:40 From a purely tech standpoint,00:03:42 T two, T two S, and TIPS can totally sidestep the SWIFT system.00:03:46 They can sidestep U S banks,00:03:48 bypass the dollar’s settlement system,00:03:49 and forego the dollar as the intermediary settlement00:03:52 currency.00:03:52 If SWIFT were to cease service,00:03:54 Europe could still carry out normal payments00:03:56 via these platforms;00:03:58 thus, the SWIFT system doesn’t count these transactions.00:04:01 Plus, since Europe upgraded its settlement system,00:04:04 its internal settlement efficiency has spiked.00:04:06 So, let’s say we view SWIFT as a pie00:04:09 and slice it into a few pieces.00:04:11 Say, this slice is China, and this one, Europe.00:04:14 Say all of China’s trade could sidestep SWIFT—00:04:17 mind you, this is a hypothetical—00:04:19 say ALL trade bypassed SWIFT,00:04:20 and that path actually panned out.00:04:23 then our share in SWIFT could dip close to zero.00:04:27 If you look solely at SWIFT data,00:04:29 you’d see China’s share drop to zero—00:04:31 and you might proclaim, “00:04:32 Ah! renminbi internationalization has failed!”00:04:35 You might draw such a conclusion.00:04:37 but in reality,00:04:38 we might be trading via other settlement systems.00:04:41 If Europe’s settlements all use T two, T two S, and TIPS—00:04:45 if Europe uses those entirely—00:04:48 then Europe’s share in SWIFT would dip, too.00:04:51 You can’t claim the euro’s global standing has waned00:04:56 based solely on SWIFT data.00:04:58 Per the European Central Bank ,00:05:00 T two handles large value settlements,00:05:02 TIPS deals with instant payments,00:05:04 and T two S is for securities settlement.00:05:07 Right now, there’s no single, super reliable data source00:05:11 that can tally up SWIFT,00:05:13 CHIPS, TIPS, and other such payment systems,00:05:15 and then see whose currency standing has risen00:05:18 and whose has fallen.00:05:19 As yet, no such statistical standard exists,00:05:23 plus, data from different platforms might overlap.00:05:26 For instance, Europe’s settlement systems00:05:29 can interface with SWIFT’s channels,00:05:30 so when tallying things up,00:05:32 there’s overlap and crossover between them.00:05:35 So, as of now,00:05:35 no single database can fully tally all these trading systems.00:05:39 If you must find a more reliable data source,00:05:42 you can check out00:05:43 the Bank for International Settlements’00:05:45 stats on global forex trades.00:05:47 This data might be somewhat more reliable.00:05:50 BIS’s latest data, up to twenty twenty five,00:05:52 shows the Chinese Yuan saw the biggest rise,00:05:55 while the British Pound saw the biggest drop.00:05:57 From twenty twenty two to twenty twenty five,00:05:59 the swings over those three years00:06:01 weren’t vast—changes stayed within three percent.00:06:04 So, when you read data,00:06:05 be sure to check its statistical caliber.00:06:08 check if its statistical caliber has shifted markedly—00:06:11 else, your conclusions could be the complete opposite.00:06:14 So, let’s now lay out the timeline and the logic here:00:06:17 first off, for a currency to become a world currency,00:06:21 its issuance must surpass domestic demand.00:06:24 Because a world currency must meet not just domestic needs,00:06:28 but the needs of the entire globe,00:06:30 since other nations need the dollar for trade, too.00:06:33 So, it’s inherently in a state of over issuance,00:06:36 since it must meet not just domestic needs,00:06:38 but global ones, too.00:06:39 This over issuance00:06:40 state will impact the dollar’s purchasing power.00:06:42 So, to maintain that currency’s— or rather, the dollar’s—00:06:46 purchasing power,00:06:47 it must find an overseas reservoir.00:06:50 Simply put: stockpiling the dollar on other nations’00:06:53 balance sheet.00:06:54 This way, those extra printed dollars00:06:57 won’t unduly impact the dollar’s purchasing power.00:07:00 For instance, China hoards the dollar,00:07:02 Japan hoards the dollar,00:07:04 South Korea hoards the dollar, and Europe hoards the dollar.00:07:07 So long as these nations start hoarding the dollar,00:07:09 Then, this excess currency can be stockpiled00:07:12 onto those nations’ balance sheet,00:07:14 and so won’t unduly impact the dollar’s purchasing power.00:07:18 So, the key question is00:07:20 how to get the dollar onto other nations’ balance sheet.00:07:24 Back in the day when the United States reigned supreme,00:07:27 it could coerce other nations to use the dollar.00:07:29 For instance, when Gaddafi00:07:31 sought to settle oil deals in euros,00:07:33 the United States dealt with that via military force.00:07:36 but now, the United States’s military hegemony has wavered—00:07:39 it can’t wipe out Russia via military means,00:07:42 nor can it do away with North Korea that way.00:07:45 nor can it wipe out Iran via military means.00:07:48 Nowadays, the United States can only pick on soft targets—00:07:50 say, Venezuela—00:07:51 and come twenty twenty seven, Cuba might be in peril, too.00:07:54 Back in May, I said that Donald Trump’s next target is Cuba—00:07:57 once he’s done with Iran, he’ll start messing with Cuba.00:08:01 And lately, the U S military has started gathering near Cuba.00:08:05 Actually, looking closely at U S geopolitics,00:08:07 you'll find similarities with China.00:08:10 For instance, the energy rich nation to its north, Canada,00:08:12 is akin to Russia;00:08:13 and to its south, Mexico boasts low labor costs.00:08:16 Plus, it has a large population00:08:18 and acts as a potential consumer market,00:08:20 much like Southeast Asia south of China.00:08:22 The Gulf of Mexico is like China’s Bohai Sea;00:08:25 the Caribbean mirrors China’s South China Sea,00:08:28 ringed by island nations,00:08:29 with the Panama Strait much like the Malacca Strait.00:08:33 These southern nations produce all sorts of minerals,00:08:36 much like Australia;00:08:37 in fact, the geopolitical conditions00:08:39 between China and the United States00:08:41 share many similarities.00:08:42 Over the past two years,00:08:43 the US has poured immense political,00:08:45 economic, and military might into this region.00:08:48 In kind, China should bolster its geopolitical clout00:08:50 in Northeast and Southeast Asia.00:08:52 Of course, China’s approach won’t be as forceful00:08:54 as the United States’;00:08:56 right now, the U S can only get the dollar00:08:58 flowing into other nations00:08:59 by picking on easy targets and via trade.00:09:01 For instance, China exports goods to the U S;00:09:04 the U S pays in dollars,00:09:05 and China’s central bank builds up foreign reserves.00:09:08 Many nations worldwide ship goods to the United States,00:09:11 thus letting those excess printed dollars00:09:13 pile up onto balance sheets across the globe.00:09:16 Many nations run trade surpluses with the United States,00:09:19 thus letting them amass foreign exchange reserves.00:09:22 These nations amass surplus dollars00:09:24 with nowhere to spend them,00:09:26 so they turn to buying U S assets—say, U S Treasuries.00:09:30 At root, the reason00:09:31 the U S runs a trade deficit with many nations worldwide00:09:34 it’s because the U S,00:09:35 with just three hundred forty million folks,00:09:37 has printed massive amounts of money,00:09:39 with just three hundred forty million folks,00:09:41 the US can't make all the world's goods.00:09:42 plus, America has plenty of people in agriculture00:09:45 and services.00:09:46 For instance, the sports sector—like the NBA and football—00:09:50 and the film industry, say, Hollywood.00:09:52 plus the various music industries and so on—00:09:55 all those count as service sectors.00:09:57 Plus, with some in agriculture,00:09:58 a mere three hundred forty million people00:10:00 means the U S can’t replace China.00:10:02 It can’t produce enough goods;00:10:04 the United States must focus on00:10:05 making high value added products.00:10:08 For instance, the United States can sell high margin iPhones.00:10:11 Producing low value added goods00:10:13 simply can’t meet U S wage demands,00:10:15 since the U S has a minimum wage floor.00:10:18 For instance, if the United States were to make shirts,00:10:21 it would have to sell them for quite a lot—00:10:23 otherwise, it couldn’t afford to pay its staff.00:10:26 Thus, the U S aims to fiercely guard high tech.00:10:29 Whoever threatens U S tech stature, America sanctions them.00:10:32 Now, since China threatens the United States’ tech standing,00:10:35 it sanctions China;00:10:36 before that, since Japan posed that same threat,00:10:38 it sanctioned Japan.00:10:40 So, combining these two,00:10:41 you see two ways for U S dollars to flow back:00:10:43 one via the stock market, and one via the bond market.00:10:47 Other nations amass vast sums of USD00:10:49 with nowhere to spend them,00:10:50 so they turn to buying U S bonds or stocks.00:10:53 Since U S firms sport high gross margins—00:10:55 for instance, Apple Inc.,00:10:56 which we just mentioned—owing to their high gross margins,00:10:59 thus, their income statements can draw in tons of investors,00:11:02 and the market is willing to grant them higher valuations.00:11:05 The above points, from one to seven,00:11:07 comprise the more traditional dollar recycling.00:11:10 the United States exports its currency;00:11:12 other nations then take those dollars to buy U S assets—00:11:14 say, US stocks and U S Treasuries—00:11:16 thus sparking the dollar’s reflux.00:11:18 But the thing is,00:11:19 the United States is pushing deglobalization00:11:21 now—it doesn’t want to buy goods from China, nor from Europe,00:11:24 nor from Japan and South Korea.00:11:26 But right now, the United States00:11:27 still has to import vast amounts of capital goods.00:11:30 Because the United States seeks to develop AI,00:11:32 it has imported vast quantities00:11:33 of semiconductor gear and parts.00:11:35 But overall, the United States wishes to buy00:11:37 neither Chinese goods,00:11:38 nor European goods,00:11:39 nor those from Japan and South Korea.00:11:41 If other nations can’t sell their goods to the United States,00:11:44 they’ll lack dollar reserves,00:11:45 since there are no proper avenues left for them00:11:48 to earn dollars.00:11:49 Strictly speaking, if the United States00:11:51 wishes to send the dollar abroad,00:11:53 it has other avenues besides the trade deficit—00:11:56 it can invest directly overseas.00:11:58 American investors can also buy overseas stocks and bonds.00:12:00 But given the current situation,00:12:02 do you think the United States is willing to invest abroad?00:12:05 Clearly, it is not.00:12:06 Right now, the United States is coercing other nations00:12:09 to invest in it,00:12:09 not the other way around.00:12:11 There are other ways, too,00:12:12 but those often require overseas nations to repay the dollar.00:12:16 For instance, the United States could offer dollar loans00:12:19 abroad, or overseas00:12:20 banks could create dollar deposits via credit.00:12:23 Plus, the Fed can offer currency swaps to other central banks.00:12:27 But all these require overseas nations to repay the dollar.00:12:30 If other nations can’t earn the dollar via trade,00:12:33 then when it comes time to repay those funds,00:12:35 they’ll still be short on dollars.00:12:37 So, are there other ways00:12:38 that don’t require repaying the dollar?00:12:40 Such cases are quite rare—00:12:42 say, if the United States provides aid directly,00:12:44 just handing out cash,00:12:46 then you wouldn’t have to repay it.00:12:47 But look at the current Republican Party—00:12:50 are they willing to offer foreign aid? Clearly, not!00:12:52 The Democratic Party in power00:12:54 might still be willing to aid Ukraine,00:12:56 but the Donald Trump administration00:12:58 clearly won’t aid any nation.00:12:59 In sum, if this current situation persists00:13:02 and overseas nations can’t get their hands on the dollar,00:13:05 they’ll need to seek out alternatives.00:13:08 Unless you endlessly borrow from the United States—00:13:10 borrowing anew to pay off the old,00:13:12 over and over—to sustain that overseas liquidity.00:13:14 But the catch is,00:13:15 those nations borrowing from the United States00:13:17 have to pay interest.00:13:19 For instance, the Fed and BOJ might do a currency swap,00:13:22 where the BOJ borrows USD00:13:23 to keep Japan’s dollar liquidity afloat.00:13:26 But the thing is, down the line,00:13:27 the Bank of Japan still has to figure out00:13:28 how to pay back that dollar.00:13:30 So, this doesn’t solve the root issue.00:13:32 Let’s draw two boxes:00:13:33 the one on the left is the overseas reservoir,00:13:36 and the one on the right00:13:37 is the domestic one in the United States.00:13:40 In the era of globalization,00:13:41 these two pools could flow between each other.00:13:44 For instance, say00:13:45 the United States imports goods from overseas nations;00:13:48 those nations earn the dollar00:13:50 and then go on to buy U S assets—00:13:52 thus forming a positive cycle.00:13:53 But now, that overseas circle is shrinking,00:13:55 since the United States00:13:57 is reluctant to buy goods from other nations.00:13:59 Within the U S, this circle grows larger,00:14:01 in part because the U S is pushing deglobalization.00:14:03 thus, vast sums of the dollar00:14:05 can’t flow into other nations via normal channels.00:14:07 Second, the U S stock market is quite robust.00:14:11 Plus, another key reason is that00:14:13 the United States has been steadily raising interest rates,00:14:16 which has drawn vast sums of overseas capital00:14:19 back into the country.00:14:21 But this loop will run into trouble.00:14:22 So, what does that trouble entail?00:14:24 This means a potential mismatch00:14:26 between currency and goods might arise;00:14:29 back then,00:14:29 foreign lands boasted higher production efficiencies,00:14:32 so overseas nations could churn out tons of goods.00:14:36 the United States has lower efficiency—00:14:38 it can pump out lots of currency,00:14:40 but it can’t mass produce cheap goods.00:14:42 So, in the erstwhile era of globalization,00:14:45 since overseas “reservoirs” could offer greater efficiency,00:14:49 So, exporting the dollar to these nations00:14:52 helps to curb U S inflation.00:14:54 since these overseas nations can churn out00:14:56 tons of cheap goods00:14:57 to sell to the States,00:14:58 thus keeping U S inflation steadily low.00:15:01 So, in the era of globalization,00:15:02 even though the U S printed tons of money,00:15:04 it seemed like there was little to no inflation.00:15:07 Overseas nations helped the United States00:15:09 absorb this excess currency—00:15:11 there were plenty of overseas goods00:15:13 and high overseas efficiency,00:15:15 which offset one another.00:15:17 making the dollar seem not overly issued.00:15:20 Now, we’ve entered an era of deglobalization;00:15:22 while that circle within the United States has grown,00:15:24 its production efficiency is rather low,00:15:26 which leads to more money being printed.00:15:29 but with fewer goods around than before,00:15:32 this creates a mismatch00:15:33 that then impacts the dollar’s purchasing power,00:15:37 which thereby weakens.00:15:38 Why?00:15:39 Fundamentally, it’s because the efficiency of making goods00:15:42 can’t match that of printing money.00:15:44 Within the U S, there’s excessive money supply,00:15:47 which, paired with low efficiency goods production,00:15:50 leads to a drop in the dollar’s buying power.00:15:53 So, the dollar’s current state is strong externally,00:15:55 since vast sums of it have flowed back to the United States00:15:59 via various routes;00:16:00 it looks quite robust abroad, yet is weak domestically.00:16:03 Right now, the United States is like a pump,00:16:05 siphoning up all the dollars circulating abroad00:16:07 and drawing them back home.00:16:09 Plus, over the past dozen or so years,00:16:10 the United States has rolled out many rounds of QE,00:16:12 so there are tons of dollars overseas00:16:14 since they printed so much money.00:16:16 Now, due to America’s deglobalization,00:16:18 its robust US stock market,00:16:19 and it raising interest rates,00:16:21 all that excess currency has flowed right back home.00:16:24 Before, you stockpiled tons of cash overseas;00:16:26 now, with tightening measures,00:16:28 all that money has flowed back to the States,00:16:30 causing U S asset prices to balloon.00:16:32 But at what cost?00:16:33 That’s like drinking poison to quench thirst—00:16:35 it’s not a sustainable way forward.00:16:38 If other nations can’t get their hands on the dollar00:16:41 for long,00:16:42 they will seek out alternatives.00:16:45 In the long run, this will, in fact, weaken dollar hegemony;00:16:48 dollar hegemony hinges on how many folks use the dollar,00:16:51 not on how valuable that currency itself is.00:16:54 For instance, in terms of exchange rate,00:16:56 the euro is still pricier than the dollar right now.00:16:59 Even though the euro has depreciated a lot lately,00:17:02 if you look solely at the exchange rate,00:17:03 you might think, “Oh, the euro seems stronger than the dollar.”00:17:07 In reality though, the dollar is stronger00:17:08 with a much wider reach.00:17:10 You can’t just look at currency values—00:17:12 even the British pound is pricier than the dollar.00:17:14 Plus, some Middle East currencies00:17:16 are pricier than the dollar—00:17:18 say, Kuwait, Bahrain, and Oman—00:17:19 they all cost more than the dollar.00:17:21 But which do you think is stronger: dollar hegemony,00:17:24 or those nations’ currencies?00:17:25 Clearly, it’s the dollar—00:17:26 so you can’t just look at the exchange rate.00:17:28 What truly matters is how many folks use the dollar.00:17:31 If the United States keeps pushing deglobalization endlessly,00:17:34 then those nations will have no normal avenues00:17:36 to get the dollar,00:17:37 so they will seek out alternatives.00:17:39 For instance, when the dollar liquidity is ample,00:17:41 trade between China and Brazil can be settled in dollars,00:17:44 since China holds vast sums of them.00:17:46 China can use the dollar to buy Brazilian soybeans,00:17:49 and via that, Brazil earns dollars.00:17:52 But if the dollar grows ever scarcer,00:17:54 China can use its Chinese Yuan to buy Brazil’s soybeans,00:17:57 sidestepping the dollar via local currency settlement.00:18:00 Then, once Brazil has Chinese Yuan,00:18:01 it can procure Chinese goods—say, electric vehicles —00:18:04 and thereby sidestep the dollar, too.00:18:06 If the dollar grows ever scarcer,00:18:08 that will, in fact, weaken dollar hegemony itself.00:18:12 You can’t just look at the U S Dollar Index level,00:18:14 nor just its exchange rate—00:18:16 neither signifies dollar hegemony.00:18:18 In fact, deglobalization inherently harms dollar hegemony.00:18:22 For instance, let’s look at the twenty twenty five tariff war—00:18:24 which serves as a prime example of deglobalization.00:18:27 Back then, both the U S Dollar Index and US stocks00:18:30 saw sharp declines,00:18:31 but U S Treasuries moved differently from market norms.00:18:34 This chart shows the weekly ten year U S Treasury yield.00:18:37 We can see that when the tariff war broke out00:18:40 in april twenty twenty five,00:18:41 the U S Treasury yield first climbed, then dipped.00:18:43 Overall, its range of change wasn’t all that great;00:18:46 compared to the trends both before and after,00:18:48 the volatility during this period00:18:50 wasn't very large at all.00:18:52 Normally, when a tariff war—a black swan phenomenon—arises,00:18:56 A falling dollar and dropping US stocks are quite normal,00:19:00 but the U S Treasury yield should dip, not rise.00:19:04 In reality, the U S Treasury yield first climbed for a spell,00:19:07 then eased down slowly.00:19:08 Normally, when a black swan event erupts,00:19:10 some capital will flee the US stock market00:19:13 and flow into the U S Treasury market,00:19:15 thereby pushing Treasury rates down.00:19:17 This means that back then,00:19:18 funds didn’t leave the stock market for the bond market,00:19:21 but rather flowed elsewhere.00:19:23 So, where did that capital flow to? The answer: the euro.00:19:27 Plus, the U S German ten year Treasury Bund00:19:29 yield spread narrowed back then,00:19:31 which also buoyed the euro and sank the dollar.00:19:35 Let’s look at the euro to dollar exchange rate back then.00:19:38 Once the tariff war broke out, the euro saw a sharp rise—00:19:41 so, why did that happen?00:19:42 That’s because some funds departed the U S market00:19:45 and flowed into Europe.00:19:47 The situation back then was: this deglobalization move—00:19:50 the tariff war—caused the U S Dollar Index to plunge sharply.00:19:53 Had the US stock market dipped further back then,00:19:56 that would have eroded the U S Dollar Index even more.00:19:59 So, back then, Donald Trump had to pick TACO; else,00:20:02 with those two factors combined,00:20:04 the U S Dollar Index would have tumbled far too fast.00:20:09 If you don’t get what that means,00:20:10 try thinking about it in reverse.00:20:12 Back then, the tariff war—a deglobalization move—00:20:14 had already caused the U S Dollar Index to dip.00:20:16 If Donald Trump did nothing00:20:17 and let the US stock market keep sliding,00:20:19 the U S Dollar Index would have dropped even faster—00:20:22 faster than Trump and Scott Bessent could have foreseen.00:20:25 So, on tariffs, Donald Trump had to pivot.00:20:28 To get that capital back,00:20:29 Donald Trump had to coerce European nations00:20:31 to invest in the United States.00:20:33 So, post april twenty twenty five,00:20:34 you saw Donald Trump visiting many nations,00:20:37 starting with the Middle East.00:20:39 Kicking off from the Middle East,00:20:40 a wave of investment in the United States surged—00:20:42 this nation announced hundreds of billions in investment,00:20:45 that one, trillions!00:20:46 From that point on,00:20:47 the US stock market kicked off another rally.00:20:49 So, it’s as if Donald Trump and Scott Bessent,00:20:52 via various means,00:20:53 gave the dollar a shot in the arm—or rather, a stimulant.00:20:57 The ensuing US Iraq War had this effect, too.00:20:59 But let’s stress this again:00:21:01 this was merely a stimulant—or a shot in the arm—00:21:04 its effect is fleeting.00:21:06 As long as the United States remains00:21:08 in a state of deglobalization,00:21:10 the dollar’s hegemony will wane, not strengthen.00:21:13 Plus, before the tariff war broke out,00:21:14 Donald Trump spoke daily about weaning the U S economy00:21:16 off its addictions00:21:17 and slashing America’s debt—00:21:18 that’s what he harped on about all the time.00:21:20 But once the tariff war broke out,00:21:21 Donald Trump stopped talking about those topics.00:21:23 Donald Trump chose to go all in on AI,00:21:25 forcing the globe to invest in the US,00:21:28 and ultimately, he opted to prop up the stock market.00:21:31 In other words, post tariff war,00:21:32 Donald Trump’s strategy did a one hundred and eighty.00:21:36 In sum, the world economy00:21:37 is now in a phase of deglobalization,00:21:39 which in itself erodes dollar hegemony.00:21:42 The United States is now deeply worried00:21:44 about an economic recession,00:21:46 since that, paired with deglobalization,00:21:48 could spur more capital to flee U S shores.00:21:51 Let’s contrast this with the nineteen eighties00:21:53 and see how the United States, via top down design,00:21:56 bolstered its dollar hegemony step by step back then.00:21:59 Look at Powell now—00:22:00 does he have what it takes to bolster faith in the dollar00:22:03 and re establish its hegemony?00:22:05 For the past twenty years,00:22:06 the U S has been printing money non stop.00:22:08 Suddenly, Warsh wants to buck twenty years of history,00:22:11 yet his only tools are a simple Interest Rate Hike00:22:13 and Balance Sheet Reduction—00:22:15 which CANNOT bolster dollar hegemony.00:22:17 To bolster dollar hegemony,00:22:18 he’d need a whole suite of top down designs;00:22:21 just look back to the nineteen eighties,00:22:23 and you’ll see what I mean.00:22:25 Let’s see how the United States built—or rather, bolstered—00:22:29 its dollar hegemony back then.00:22:31 It breaks down into two phases:00:22:32 phase one was before the collapse of the Soviet Union;00:22:35 phase two, after.00:22:36 First, before the collapse of the Soviet Union,00:22:39 what did the United States do? On the economic front,00:22:41 there was the Marshall Plan,00:22:43 which funneled vast sums of the dollar into Europe.00:22:46 Once Europe got the dollar, it had to use it to buy U S goods,00:22:49 since Europe back then was utterly devastated.00:22:51 Post World War two, Europe lay in ruins;00:22:53 to rebuild, Europeans00:22:54 needed to import American machinery and equipment.00:22:57 So, back then,00:22:58 the United States provided Europe00:23:00 with vast dollar loans and credit.00:23:02 Once Europe got hold of the dollar,00:23:04 it, in turn, bought U S goods—that inflow and outflow00:23:06 kickstarted the dollar’s initial circulation.00:23:09 the East’s the Belt and Road Initiative00:23:11 is, in fact, China’s version of the Marshall Plan.00:23:14 Over the past decade,00:23:15 China has offered substantial Chinese Yuan aid00:23:17 to nations along the Belt and Road Initiative.00:23:20 So, once these nations get that Chinese Yuan aid,00:23:22 they then purchase Chinese goods,00:23:24 which forms a rudimentary version of the Yuan00:23:26 flowing back overseas.00:23:27 China’s BRI is its Marshall Plan.00:23:30 So, having covered the economic angle,00:23:31 let’s look at it from a political one:00:23:33 from a political standpoint,00:23:34 the United States’ strategy is to win over every nation00:23:37 it can.00:23:37 Via the Cold War, the Iron Curtain, and ideology,00:23:40 the United States won over Europe.00:23:42 So, beyond winning over Europe, to broaden the dollar’s reach,00:23:46 more nations must be brought on board.00:23:48 For instance, the energy hub—i.e.,00:23:50 the Middle East—and the manufacturing hub—i.e., Asia.00:23:54 If the energy hub is brought into the dollar system,00:23:57 and the manufacturing hub is also drawn into that system,00:24:00 then the dollar stands to be bolstered.00:24:03 Thus, the U S courted Saudi Arabia00:24:05 to establish the petrodollar,00:24:06 bolstering its purchasing power.00:24:08 Meanwhile, Margaret Thatcher and Reagan00:24:10 pushed neoliberal capitalism,00:24:12 courting Asia00:24:12 to further bolster the dollar’s purchasing power.00:24:15 Plus, on the political front,00:24:17 the United States has long championed slogans00:24:19 of liberty and democracy.00:24:21 Let’s look at Reagan’s term—00:24:22 it began in nineteen eighty one,00:24:23 and then in nineteen eighty two,00:24:25 the the seventeenth of august Communique was signed.00:24:28 The U S pledged to phase down arms sales to Taiwan.00:24:31 In nineteen eighty three,00:24:33 the United States00:24:33 eased its tech export controls toward China—00:24:36 a move that stands in stark contrast to today.00:24:39 Then, in nineteen eighty four,00:24:40 Reagan visited China to promote cooperation in trade,00:24:43 investment, education, tech, and nuclear energy.00:24:46 Then, in nineteen eighty five,00:24:48 the U S China nuclear cooperation agreement was passed,00:24:51 allowing the U S to provide China with civilian nuclear tech.00:24:55 You can see that China US cooperation was ramping up.00:24:58 In nineteen eighty six, U S warships first visited China,00:25:01 and by nineteen eighty eight,00:25:02 China used its own rockets00:25:04 to launch U S commercial satellites.00:25:06 Back then, the United States was doing all it could00:25:09 to win over every nation it could—00:25:11 wooing Europe, the Middle East, and Asia.00:25:13 This shows how the United States00:25:15 used political means to broaden the dollar’s reach.00:25:19 Let’s look at this chart on the right;00:25:20 Reagan’s term began in nineteen eighty one.00:25:22 We can see that since nineteen eighty one,00:25:25 China’s foreign exchange reserves00:25:26 have kept climbing, and climbing.00:25:29 from prior single digit—or even negative—figures,00:25:31 it gradually climbed to double,00:25:33 then even triple and four digit levels.00:25:35 So, from the standpoint of foreign exchange reserves,00:25:38 Reagan plus Margaret Thatcher’s neoliberal capitalism,00:25:41 which spurred China to amass vast USD00:25:43 foreign exchange reserves—00:25:44 this served as the dollar’s overseas reservoir.00:25:47 Shifting from economics and politics,00:25:49 let's look at the military.00:25:50 Back then, the United States rallied a host of nations00:25:53 via NATO,00:25:54 and the Gulf War,00:25:55 from august nineteen ninety to early nineteen ninety one,00:25:58 directly showcased its immense military might.00:26:01 The Soviet Union collapsed that year.00:26:04 Via military means, the U S once more00:26:06 proved the might of its armed forces.00:26:08 From a tech standpoint, the nineteen eighty five Plaza Accord00:26:11 and the nineteen eighty six U S Japan00:26:13 Semiconductor Agreement00:26:14 quashed the nation00:26:15 that could have challenged America’s tech standing—00:26:17 namely, Japan.00:26:18 The nineteen eighty five Plaza Accord was key,00:26:20 but so was the nineteen eighty six00:26:21 U S Japan Semiconductor Accord.00:26:23 which dealt a direct blow to Japan’s semiconductor industry00:26:25 and bolstered U S tech standing.00:26:27 Via history, we can see that back then,00:26:29 for the United States to build its dollar hegemony,00:26:31 it required a whole suite of top level designs.00:26:34 spanning politics, economy, military, and tech—00:26:36 a full, top down framework.00:26:38 Look at Kevin Warsh’s current policy:00:26:39 Interest Rate Hike and Balance Sheet Reduction.00:26:42 Plus, Balance Sheet Reduction seems impossible now,00:26:45 since the Federal Reserve has been forced to restart RMP—00:26:48 and restarting RMP proves that BSR just can’t happen.00:26:51 As we’ve said many times,00:26:52 the United States’ bank reserves,00:26:54 as a share of total commercial bank assets,00:26:56 have dropped to a very, very low level.00:26:59 nearing that of the COVID nineteen pandemic era.00:27:01 So, Balance Sheet Reduction is now near impossible;00:27:03 what remains to be seen00:27:04 is how long this rate hike cycle can last.00:27:06 I think there’s little room to raise interest rates00:27:09 in ’twenty seven;00:27:09 plus, time wise,00:27:10 we’re really only looking at two windows:00:27:12 January and March.00:27:13 If we compare Kevin Warsh’s policy00:27:15 set against that of the nineteen eighties,00:27:17 you can see that the eighties00:27:19 featured a whole, cohesive system.00:27:21 Right now, Kevin Warsh’s Interest Rate00:27:23 Hike and Balance Sheet Reduction00:27:25 is just a temporary fix00:27:26 to uphold the dollar’s credibility for a spell—00:27:28 it can’t alter the overall trend.00:27:30 If Kevin Warsh, Scott Bessent, and Donald Trump00:27:33 wish to reclaim dollar hegemony,00:27:34 they must redesign the trade system00:27:36 and reform the U S tax code.00:27:38 Bear in mind: in the era of fiat currency,00:27:40 currency itself IS debt;00:27:41 the dollar EQUALS U S Treasuries,00:27:43 and U S Treasuries EQUAL the dollar.00:27:45 So, the dollar’s credit rests on U S debt’s credit,00:27:47 which in turn rests on America’s fiscal health.00:27:50 But this spawns a conflict,00:27:51 since the dollar must meet global demands,00:27:54 yet its finances stem solely from within the United States—00:27:57 those fiscal funds.00:27:58 Taxes come from within the United States,00:28:00 yet they must meet the needs of the entire world—00:28:03 both domestic AND foreign— which creates an imbalance.00:28:07 Once U S finances break down,00:28:08 the dollar and U S Treasuries will suffer.00:28:11 So, how to bolster the credibility of the dollar00:28:13 and U S Treasuries?00:28:14 Simple: reform America’s tax system.00:28:16 Getting those multinationals to pay their taxes properly00:28:18 can bolster the dollar’s credit and the credit00:28:20 of U S Treasuries.00:28:21 So, the keys lie in redesigning the trade system00:28:24 and overhauling the U S tax code.00:28:26 But what’s the issue?00:28:27 The U S political system runs on money politics,00:28:30 with these corporate giants funding that very money politics.00:28:34 So, getting these multinational giants to pay taxes?00:28:36 That’s incredibly tough.00:28:38 If the United States fails to enact tax reform at home,00:28:41 it can only deflect that conflict—by striking hard abroad.00:28:44 For instance, re: China—00:28:45 while the strife stems from within the U S,00:28:48 if it won’t reform its tax system,00:28:49 it can only deflect that strife abroad.00:28:51 We can compare today’s situation00:28:53 to that of the nineteen eighties.00:28:55 We can see that, on the political front,00:28:57 the United States now has friction with Europe,00:29:00 and it has friction with Japan and South Korea, too.00:29:03 Even the United States can’t rally Canada,00:29:05 right on its own doorstep.00:29:06 China and Canada were, for a spell,00:29:08 the only two nations00:29:09 that slapped retaliatory tariffs on the United States—00:29:12 just those two—such that00:29:13 whatever tariffs America levied on you,00:29:15 they’d hit the US back with the same tariffs.00:29:18 If the United States can’t even rally Canada,00:29:20 right on its doorstep, then compared to the nineteen eighties,00:29:23 which do you think is stronger?00:29:25 Clearly, the nineteen eighties were stronger!00:29:27 Because back in the nineteen eighties, on the political front,00:29:30 the United States rallied all nations00:29:32 it could—even China.00:29:33 So, you can imagine just how shrewd the United States00:29:36 was, politically,00:29:36 back in the nineteen eighties.00:29:39 Looking now, how foolish the United States is00:29:41 on the political front!00:29:42 And militarily, it can no longer prove00:29:43 it stands alone as the top dog.00:29:45 The Russo Ukrainian War and the US Iraq War00:29:47 remain unresolved to this day;00:29:49 back then, via the Gulf War,00:29:50 the United States showcased its might,00:29:52 and that very same year, the Soviet Union collapsed.00:29:55 Economically, last century,00:29:56 the United States championed globalization;00:29:58 now, it’s pushing deglobalization,00:29:59 and its technological hegemony is being challenged by China.00:30:03 Via comparison, you’ll find that last century,00:30:05 the dollar had a whole suite of top level designs.00:30:08 but today, the United States lacks such top down design.00:30:11 plus, there’s constant infighting between the two parties—00:30:13 now it’s the Dems, now the GOP, back to the Dems,00:30:15 then back to the GOP—swapping almost every four years.00:30:18 So, when discussing dollar hegemony,00:30:20 don’t just eye the U S Dollar Index level.00:30:23 If you just discuss the DXY,00:30:25 you're really talking about the dollar versus the euro,00:30:28 Japanese yen, British Pound, and CAD.00:30:30 the Swedish Krona , and the Swiss Franc—00:30:32 what you’re really comparing00:30:33 is the performance of those economies themselves,00:30:36 not dollar hegemony itself.00:30:37 If you just look at exchange rate levels,00:30:39 you’d find the Chinese Yuan00:30:40 has been the strongest currency for the past two years.00:30:42 since the dollar is climbing versus other currencies,00:30:45 and the Chinese Yuan is climbing versus the dollar, too.00:30:48 When the tariff war broke out,00:30:49 we stressed time and again00:30:51 that the Chinese Yuan00:30:52 would surely trend upwards in the long run.00:30:55 Since the twenty twenty five tariff war,00:30:56 the Chinese Yuan has kept climbing in value.00:30:58 The exchange rate’s level00:31:00 doesn’t denote dollar hegemony itself.00:31:02 For instance, let’s look at the U S Dollar Index .00:31:04 Even though the dot com bubble burst00:31:06 in the early twenty hundreds00:31:07 and the subprime mortgage crisis hit in two thousand eight,00:31:10 back then, no one questioned the dollar’s hegemony.00:31:12 Back then, all felt the United States00:31:14 remained the world’s most powerful nation.00:31:16 From early two thousand to two thousand eight,00:31:18 no one questioned dollar hegemony’s standing,00:31:20 yet the U S Dollar Index kept sliding downwards.00:31:22 Post the two thousand eight subprime mortgage crisis,00:31:25 the United States’ political, economic, and military00:31:28 might all dipped,00:31:28 yet the U S Dollar Index soared.00:31:30 Can you explain THAT via dollar hegemony?00:31:33 Clearly not, since during that later period,00:31:35 dollar hegemony was waning,00:31:37 yet the U S Dollar Index kept climbing.00:31:39 Back then, no one questioned dollar hegemony,00:31:41 yet the U S Dollar Index kept falling—00:31:43 so how do you explain THAT?00:31:45 Hence, you can’t gauge dollar hegemony00:31:47 via the U S Dollar Index .00:31:49 Plus, a key time point was around november twenty eleven,00:31:52 which also corresponded to that low point nearby.00:31:55 Back then, Barack Obama gave a speech in Australia,00:31:58 formally announcing the U S00:32:00 strategic pivot to the Asia Pacific.00:32:02 So, that means00:32:03 the United States began brewing deglobalization00:32:06 back then; as deglobalization gradually set in,00:32:08 the U S Dollar Index surged.00:32:10 As we said at the start of this video,00:32:12 ever since the United States began its deglobalization push,00:32:14 vast sums of the dollar have flowed back home from overseas.00:32:17 Looking at the U S Dollar Index through capital reflux00:32:19 is actually more accurate than dollar hegemony.00:32:22 Let’s get back to that top level design;00:32:23 we just covered how the U S built its dollar hegemony00:32:26 before the collapse of the Soviet Union.00:32:28 So, post collapse of the Soviet Union,00:32:29 what did the United States do?00:32:31 Post the collapse of the Soviet Union,00:32:33 the United States had no foe—00:32:34 thus, it no longer needed to strive hard00:32:36 to win over other nations.00:32:37 Before the Soviet collapse,00:32:39 the U S strove hard to win over Europe,00:32:41 the Middle East, and Asia.00:32:43 But after the Soviet collapse,00:32:44 a unipolar world with multiple strong powers emerged,00:32:47 and America's goal shifted00:32:48 to suppressing any nation that could become number two.00:32:51 e.g., Japan, Europe, and China.00:32:54 In Asia, the nineteen ninety three Yinhe Incident broke out.00:32:58 In the Middle East,00:32:59 a series of wars broke out after the Soviet collapse.00:33:01 In Europe, the nineteen ninety nine Kosovo War—i.00:33:04 e., the bombing of Yugoslavia—00:33:05 severely battered the Euro’s exchange rate.00:33:08 plus the twenty thirteen Alstom case00:33:10 and the current Russo Ukrainian and Middle East War.00:33:12 Because before, Europe could use the euro00:33:15 to buy Russian oil and gas.00:33:17 So, all told, post the collapse of the Soviet Union,00:33:19 the playbook for dollar hegemony shifted fundamentally.00:33:22 Today, the dollar hegemony playbook is: trade deficit,00:33:25 plus seizing high end markets,00:33:26 plus quashing the number two player.00:33:28 So, onto our second topic:00:33:29 re examining the war between the United States and Iran00:33:32 from a monetary standpoint.00:33:34 Say you’re an American—00:33:35 viewing things from the U S standpoint—00:33:37 how would you halt the Chinese Yuan’s internationalization00:33:40 and bolster dollar hegemony?00:33:41 We’ve laid out four points below.00:33:43 From the standpoint of lowest cost and highest gain,00:33:46 the first thing you could do is to bolster dollar hegemony00:33:49 via negotiations—00:33:50 before resorting to assassinating Ayatollah Ali Khamenei.00:33:53 Specifically, use lifting sanctions as bait00:33:55 to compel Iran00:33:56 to accept the petrodollar and broaden the dollar’s reach.00:34:00 The U S knows China’s Belt and Road Initiative00:34:02 is its version of the Marshall Plan,00:34:04 so its goal is to thwart00:34:05 the internationalization of the yuan.00:34:08 From the United States’ standpoint,00:34:10 and considering the lowest cost,00:34:11 the best approach is to win over the nations00:34:14 along the Silk Road.00:34:15 For instance, keep up talks with Iran00:34:17 before bombing Ayatollah Ali Khamenei.00:34:20 If Iran accepts the petrodollar,00:34:21 the U S can gradually lift sanctions on it;00:34:24 via such means,00:34:25 America can steadily infiltrate Iran’s economy.00:34:28 Strategically speaking, the United States00:34:30 attempting to control Iran is sound,00:34:31 since it’s a key node for the Belt and Road Initiative ,00:34:34 and controlling Iran could halt that BRI’s progress.00:34:37 But this time, the tactics executed were a huge failure.00:34:40 First, before the United States strikes Iran,00:34:43 it should boost its oil and ammo stockpiles,00:34:45 and THEN go after Iran.00:34:47 Clearly, this time,00:34:48 Donald Trump didn’t stockpile ammo and oil beforehand;00:34:51 he assumed he could win a swift victory,00:34:52 so he made no adequate preparations.00:34:54 Second, Donald Trump should have struck *00:34:56 after* the midterm election—00:34:57 meaning, in twenty twenty seven.00:34:59 Militarily speaking, this time,00:35:00 the United States struck Iran with no springboard.00:35:03 Let’s look at the map:00:35:04 if the United States truly wishes to overthrow Iran,00:35:06 the best course of action would be00:35:08 to first seize control of Iraq,00:35:10 then Afghanistan, and only then attempt to topple Iran.00:35:13 But the U S has withdrawn from Afghanistan.00:35:16 now, it’s gradually pulling troops from Iraq;00:35:18 without that springboard, rashly00:35:20 trying to topple Iran’s regime00:35:22 stands a huge chance of failing.00:35:24 So, from a military standpoint,00:35:25 that would be a most ill fated venture;00:35:28 given these points, what the United States ought to do most00:35:31 is win over Iran,00:35:32 not strike at it.00:35:33 Let’s flip this around:00:35:35 if China wishes to curb America’s geopolitical influence00:35:38 on a strategic level,00:35:40 what ought it do?00:35:41 China should court Canada, Mexico, Cuba, Panama, and Venezuela—00:35:46 yes, that’s what China ought to do.00:35:49 Hence, these nations are targets for us to win over,00:35:52 not ones for military strikes.00:35:54 For instance, if we wish to contain the United States,00:35:56 we’d surely manage our international ties00:35:58 with these nations well00:35:59 and turn them into our allies.00:36:01 China won’t send carrier battle groups to bomb Canada,00:36:05 nor will it send them to strike Mexico,00:36:08 Panama, Venezuela, or Cuba.00:36:10 We’d travel far to strike these nations.00:36:12 Without logistical supply lines,00:36:13 even if we destroy the local government,00:36:15 it’d be tough for us00:36:16 to prop up a regime there that obeys our commands.00:36:19 After all, given the vast cultural and historical gaps00:36:22 and the distance, our approach must be00:36:24 to win them over, not destroy them.00:36:27 By contrast, for the U S to fly all that way00:36:29 to bomb Iran would be a mistaken choice.00:36:32 The logic applies here, too.00:36:34 While the U S has military bases nearby,00:36:36 to subvert a nation of such scale ...00:36:39 the lowest cost, highest yield approach is, in fact,00:36:42 economic wooing, not military destruction.00:36:46 Now, let’s touch upon Iran’s economy—00:36:47 its economic lifeline00:36:48 lies in the hands of the Islamic Revolutionary Guard Corps .00:36:51 If you wish to control Iran,00:36:52 the first question you must ponder is00:36:54 how to curb00:36:54 the Islamic Revolutionary Guard Corps’s economic clout.00:36:57 This is vital— the key lies00:36:59 in how to bolster that second leg of Iran’s economy.00:37:02 The reason Iran’s economy00:37:04 hinges so much on the Islamic Revolutionary Guard Corps00:37:07 is that said Corps is its chief economic pillar.00:37:09 If you wish to dismantle Iran’s economy,00:37:11 you must bolster that second leg—00:37:13 that second pillar—00:37:14 which, simply put, is the so called private sector,00:37:17 or the non state run economy.00:37:19 What the U S should do00:37:20 is bolster Iran’s domestic private and comprador capital00:37:24 to economically weaken00:37:26 the Islamic Revolutionary Guard Corps’s grip on the economy.00:37:30 Once the Iranian government00:37:32 secures a second source of tax revenue,00:37:34 its reliance on the Islamic Revolutionary Guard Corps00:37:36 will wane.00:37:37 Back home, this occurred during early Reform and Opening up.00:37:40 Some capitalists grow quite large—00:37:42 for instance, that “Belt Brother” who went to jail recently;00:37:45 at his peak, his influence was immense.00:37:47 local gov’t officials, upon seeing him, had to bow and scrape.00:37:50 China’s regime is deemed quite stable,00:37:52 yet over the past ten to twenty years,00:37:53 plenty of rebels have still emerged.00:37:55 For a regime like Iran’s, ten to twenty years00:37:57 is ample time to spawn scores of rebels.00:37:59 This plan has two major hurdles.00:38:02 The first hurdle is how to balance the interests00:38:04 of Israel and Saudi Arabia;00:38:05 the second is the constant flip flopping in U S politics.00:38:08 Democratic Party one minute,00:38:09 Republican Party the next; Dem, then GOP.00:38:11 the United States finds it tough to execute long term plans00:38:14 spanning over a decade;00:38:15 thus, from a realistic standpoint,00:38:17 this scheme faces hefty hurdles.00:38:19 Next, let’s move to the next topic.00:38:21 Does AI need a top down or a bottom up revolution?00:38:25 The reason I want to chat about this topic00:38:27 is that I watched an interview recently.00:38:29 The guest in that interview00:38:30 likened the recent dip in US stocks00:38:32 to a drop seen during the dot com bubble.00:38:35 Here is the S and P five hundred.00:38:37 He posits that the recent dip in US stocks00:38:39 marks *this* downturn—00:38:40 meaning, he forecasts a further rise00:38:42 of nearly sixty eight percent00:38:43 for US stocks down the line.00:38:45 This is the S and P five hundred;00:38:46 now let’s look at the NASDAQ—00:38:48 which, over that same period,00:38:49 saw a nearly two hundred and eighty percent rise.00:38:53 I think this analogy is quite flawed.00:38:55 Many guests, when pondering historical trends,00:38:58 tend to reference past candlestick chart data,00:39:01 or, put another way, past valuation levels.00:39:03 But they often overlook the most crucial historical context;00:39:06 if you ignore that context,00:39:08 you risk making errors regarding the grand cycles—00:39:10 so, what does that mean?00:39:12 Say this world runs according to the Kondratiev cycle.00:39:15 Say a cycle lasts sixty years;00:39:16 let’s count from nineteen ninety one’s00:39:18 collapse of the Soviet Union—00:39:19 or, say, nineteen ninety—as that cycle’s start.00:39:21 So, if you look at past candlestick chart trends00:39:25 or valuation levels00:39:26 from this time frame,00:39:27 that’s perfectly fine.00:39:29 but once it enters its downturn phase,00:39:31 Referencing past trends then becomes problematic,00:39:33 since they lie in differing historical phases,00:39:36 so you can’t just blindly apply00:39:37 past candlestick chart patterns.00:39:39 Back then, after the US stock market00:39:42 dropped by over thirty percent,00:39:43 it still managed a hefty surge—00:39:45 and that surge had its own historical context.00:39:49 This isn’t to say we can fully reuse00:39:51 or just copy that playbook now.00:39:53 For instance, before the dot com bubble burst,00:39:55 why did the US stock market, after dropping thirty percent,00:39:58 still manage to see such a massive surge?00:40:00 Key reasons were00:40:01 the collapse of the Soviet Union00:40:03 and the Asian financial crisis.00:40:05 Post Soviet collapse,00:40:06 vast resources and energy flowed to Western nations00:40:08 led by the U S00:40:10 Post the Asian financial crisis,00:40:11 vast sums of capital flowed into the United States—00:40:14 lots of funds, energy, resources, and talent all poured in.00:40:18 Even a junk asset could be bid sky high!00:40:21 And re: talent—00:40:22 what a true shame that is.00:40:24 Many professors in the United States00:40:26 have Russian or Soviet backgrounds.00:40:28 Can today’s situation be compared to the Soviet collapse?00:40:31 Clearly, not.00:40:32 Let’s look at the S and P five hundred:00:40:34 back then, the US stock market saw a rise,00:40:36 then a pullback,00:40:37 and right here, it retested that market high.00:40:40 Then, come the late nineteen ninety one00:40:42 collapse of the Soviet Union,00:40:44 the US stock market saw a huge surge00:40:46 that lasted right up until the dot com bubble ended.00:40:50 This spot marks a super crucial pullback—00:40:52 it affirmed that post the collapse of the Soviet Union,00:40:55 the United States had become the world’s top dog.00:40:57 This pullback correlated strongly00:40:59 with the Asian financial crisis00:41:01 back then.00:41:02 The S and P five hundred dropped by over twenty percent,00:41:04 and the NASDAQ fell by more than thirty percent,00:41:07 followed by a huge surge upwards.00:41:09 This surge drew funds from Asia back over.00:41:12 Back then, the Asian financial crisis was entirely different;00:41:15 today, the U S economy hinges heavily on AI,00:41:18 which, in turn,00:41:18 relies deeply on the various chips made in Asia.00:41:22 the United States can’t go it alone.00:41:24 Back then, the Soviet economy was vastly skewed,00:41:27 over developing heavy industry00:41:28 while neglecting light industry.00:41:30 In contrast, modern day China can produce nearly all goods00:41:33 and is balancing the growth of its primary,00:41:35 secondary, and tertiary industry.00:41:38 Though China’s agriculture was long overlooked,00:41:40 it now persists in developing the New Rural Area,00:41:43 constantly pouring funds into the farming sector.00:41:47 By comparison, whose economy is more skewed?00:41:49 the United States’ current GDP and stock market growth00:41:52 hinge heavily on AI,00:41:53 with all sorts of resources being poured into that sector.00:41:56 Beyond the AI sector,00:41:57 nearly all other industries are in a slump—00:41:59 including, but not limited to, real estate.00:42:01 Nowadays, NATO isn’t of one mind, either—00:42:03 each member state is fighting its own battles,00:42:05 with its own hidden agendas.00:42:07 Relations between the United States and Europe00:42:09 aren’t great either,00:42:10 so they can’t unite as one.00:42:11 At the time, the Soviet Union expanded geopolitically,00:42:14 worsening ties with China and invading Afghanistan.00:42:17 By contrast,00:42:18 Back then, the Soviet Union sank into a war quagmire;00:42:21 China did not,00:42:22 but Europe found itself mired in the Russia Ukraine mess,00:42:25 and the United States, in the Middle East.00:42:27 The United States and Europe00:42:29 are keen to drag China into the fray—00:42:31 they badly want to spur China and Japan to go to war,00:42:34 since once China falls into that quagmire00:42:36 of a war against Japan,00:42:38 Then, Europe and the United States00:42:39 could break free and impose sanctions on China.00:42:42 Should a Sino Japanese War break out,00:42:44 capital from Asia would flee en masse—00:42:46 fleeing to Europe, and fleeing to the United States.00:42:49 So, both of them are hoping for a Sino Japanese War.00:42:53 Also, Sino Japanese issues are international;00:42:55 taking Taiwan back is domestic.00:42:57 International conflicts might face all sorts of sanctions;00:43:00 while internal affairs might see sanctions too,00:43:03 the threat is far lesser.00:43:04 We’ll get back to this later—00:43:06 but if Sino Japanese relations are to be resolved,00:43:08 I see only four ways to do so, though we’ve listed three here.00:43:12 In fact, there’s one more way:00:43:13 solving things via peaceful means.00:43:15 Say, China keeps imposing economic sanctions on Japan—00:43:18 rare earth sanctions—to crash Japan’s economy.00:43:21 Besides this peaceful approach,00:43:22 the other three are all non peaceful ones.00:43:24 First, the first one is reclaiming Taiwan.00:43:27 if, during China’s reunification with Taiwan,00:43:29 Japan refrains from intervening,00:43:31 then Japan’s right wing00:43:32 will lose their voice in its political arena.00:43:34 That’s point one; point two is:00:43:35 during the Taiwan reunification,00:43:37 Japan chooses to intervene.00:43:38 if Japan proactively intervenes,00:43:40 then China can justifiably strike at Japan.00:43:44 The third option: use North Korea to deter Japan,00:43:46 since North Korea faces full blown sanctions already.00:43:49 So, for North Korea, as long as it isn’t militarily overthrown,00:43:52 economic sanctions mean little to it.00:43:54 If China wishes to take on Japan,00:43:56 it must find a party unafraid of sanctions.00:43:58 For a nation with ample military might00:44:00 and a steadfast political stance,00:44:02 North Korea is the ideal choice.00:44:04 We’ll dive deeper into this topic00:44:05 in a future geopolitics video.00:44:07 Plus, North Korea wields nuclear weapons,00:44:09 so other nations dare not mess with it;00:44:11 it even has missiles that can strike the U S mainland.00:44:15 Plus, behind North Korea lie Russia00:44:16 and a certain major power in the East;00:44:18 so, from a pragmatic standpoint,00:44:20 these three approaches are quite fitting00:44:22 ways to handle things.00:44:23 In sum, today’s geopolitical,00:44:25 political, and military landscapes00:44:26 are totally unlike those of the dot com bubble era.00:44:29 Don’t expect the U S stock market to surge00:44:31 sixty eight percent00:44:31 or even two hundred and eighty percent again.00:44:34 Right now, the United States00:44:35 wants to pool all its resources and energy00:44:37 to see AGI reach godhood,00:44:39 fantasizing that via this AGI, it can achieve AI hegemony.00:44:42 But the question is: even if AI knows all,00:44:44 can it turn that knowledge into goods?00:44:47 Clearly not.00:44:48 Unless all jobs can be replaced by robots,00:44:51 that knowledge must be converted into commodities00:44:55 via socially necessary labor.00:44:58 If that sounds confusing, let’s take an example:00:45:00 say, AI knows how to build a house.00:45:03 for home building—how deep to dig the pits,00:45:05 how much rebar to lay,00:45:06 hooking up water, power, and natural gas—00:45:08 AI might know how to do all that;00:45:09 it can speed up the design process,00:45:11 but it can’t turn that knowledge into real world goods.00:45:16 It can only speed up the design process,00:45:19 but it can’t actually build the house.00:45:21 Plus, throughout that whole process,00:45:23 you’d need to consult with government departments.00:45:25 When building homes, you have to factor in how many parks,00:45:28 elementary schools, and hospitals to build nearby,00:45:30 how to lay out transport routes, and so on.00:45:33 All such matters demand coordination00:45:34 across government departments;00:45:36 it’s not like you can just whip up a design00:45:38 and have it turn straight into a commodity.00:45:40 So, don’t ever think that once the United States nails AGI,00:45:42 it can replace everything—that’s just not realistic.00:45:45 Plus, we don’t need to fixate on these tech issues.00:45:48 AI’s real issue isn’t the tech side,00:45:50 but the social system—or rather, the relations of production,00:45:52 which is to say, the issue of distribution.00:45:54 AI’s biggest issue is: if AI truly becomes god like,00:45:57 then how can regular folks benefit from that AI economy—00:46:01 that’s the most, Missouri ST crucial question.00:46:03 If AI displaces most folks’ jobs,00:46:05 then average people’s incomes will steadily shrink,00:46:08 leading ultimately to deflation.00:46:10 Once deflation kicks in, things get very tricky,00:46:13 since deflation implies that00:46:15 your current economic and monetary systems00:46:17 are performing poorly.00:46:19 Right now, the United States is going all in on AI,00:46:21 pinning its hopes on AI00:46:23 achieving godhood to solve problems00:46:25 across all three sectors—00:46:26 what’s dubbed a top down revolution.00:46:29 Once AI ascends to godhood,00:46:30 it will tackle the tertiary industry,00:46:31 then the secondary industry,00:46:32 and then the primary industry—that’s the U S idea.00:46:34 As long as AI becomes godlike,00:46:35 it seems all problems would be solved.00:46:37 So, given the real world context,00:46:39 let’s see what “bottom up” or “top down” truly means.00:46:42 Bottom up means datafying the primary,00:46:44 secondary, and tertiary industries,00:46:47 amassing vast amounts of data from all three.00:46:50 then paired with advanced AI models00:46:53 to foster a bottom up reform.00:46:56 Such reform is a sound one, but top down is far tougher—00:47:01 and that’s the path the United States is on now.00:47:05 Step one is easy to take.00:47:07 since the U S holds vast tertiary industry data,00:47:09 For instance, tons of AI code data, multimedia data, and so on—00:47:13 vast swaths of platform content—00:47:14 are in the hands of the United States.00:47:16 For instance, tons of social media00:47:18 and all sorts of code platforms00:47:20 are all in the United States’ hands.00:47:22 So, using this data,00:47:23 they can swiftly churn out AI written code and AI multimedia.00:47:28 but once you get to step two,00:47:29 the secondary industry will face a dearth of data.00:47:33 So, what constitutes data for the secondary industry?00:47:36 Say, when you machine a part,00:47:38 what temperature must you maintain?00:47:40 What are the tolerances?00:47:41 Much of this data resides in China’s hands:00:47:44 the U S holds vast amounts of tertiary industry data,00:47:46 whereas China holds vast amounts of secondary industry data.00:47:49 So, for the United States,00:47:51 AI writing code and generating multimedia is quite easy.00:47:54 But if the United States wants to build robots—00:47:57 or, use AI for production—00:47:58 well, that gets much tougher.00:48:00 the United States lacks such data—00:48:02 for instance, having AI design a high speed rail line:00:48:04 how each part should be designed,00:48:06 how they fit together,00:48:07 and what to watch out for throughout the whole process.00:48:10 None of that data exists,00:48:11 since the United States itself00:48:13 lacks a high speed rail supply chain;00:48:15 AI must be given access to such industrial data to proceed.00:48:20 Such data is crucial for the Robotics Industry;00:48:22 if the United States wishes to acquire this industrial data,00:48:26 it must rally its allies.00:48:28 Since Japan and South Korea handle production00:48:30 and Europe has industries too,00:48:32 the US must team up with allies for more comprehensive data.00:48:36 But these allies won’t hand over this data for nothing.00:48:40 Because the United States deals in Closed source AI;00:48:42 if you run Closed source AI,00:48:44 providing you with data poses data security risks for them.00:48:47 But what if you were doing Open Source AI?00:48:49 These allies might even wish to use your AI models—00:48:51 thus, the United States must resort to forceful means00:48:54 to acquire that data.00:48:55 For instance, if you don’t cooperate with the United States,00:48:58 they hike up your tariffs or sanction your industries—00:49:01 that’s what you call aggression.00:49:03 Plus, the United States must quash00:49:05 all sorts of Open Source AI;00:49:06 else, their Closed source AI00:49:07 will face losses outweighing gains.00:49:09 They opted for top down reform,00:49:11 and such top down reforms are bound to show aggression.00:49:14 Such top down revolutions, historically,00:49:17 have all been outwardly aggressive.00:49:19 For instance, a bourgeois revolution carried out top down—00:49:23 so long as it keeps its king or emperor—00:49:26 qualifies as a top down revolution.00:49:28 Such top down revolutions tend to be aggressive.00:49:32 For instance, top down reforms in places like Japan,00:49:34 Tsarist Russia, Germany, and Britain00:49:36 all bore aggressive traits—00:49:38 and they all waged wars.00:49:39 I feel that a bottom up approach is the more ideal way—00:49:42 meaning, you first datafy the primary,00:49:44 secondary, and tertiary industries.00:49:46 For instance, when you farm, you amass tons of data—00:49:49 we gather that data via drones and satellites00:49:51 to datafy these industries.00:49:53 Once datafied, you pair that with models—00:49:55 let me give you an example about an oil pipeline.00:49:58 This project helps oil firms analyze00:50:01 where weak spots might crop up along that oil pipeline.00:50:05 The oil firm can then use this fixed model00:50:07 to check for certain weak spots00:50:09 and remedy them ahead of time to minimize losses.00:50:12 This data all comes from industrial processes—00:50:15 tangible, real world data.00:50:16 This pipeline—laid beneath the sea,00:50:18 across land,00:50:19 through deserts, over plateaus, and atop permafrost—00:50:23 yields entirely different data sets.00:50:26 You can’t just slap a simple model onto it;00:50:29 you must first gather pertinent industrial data00:50:33 to yield any real world utility.00:50:35 This example illustrates a bottom up reform:00:50:38 you must first gather all this data00:50:40 before you can use AI models to analyze it.00:50:44 Without that data, AI models can’t aid you—00:50:47 they can only offer up a one size fits all answer.00:50:50 So, do you think these oil firms00:50:52 would just hand over that data00:50:53 to you for nothing?00:50:55 They won’t, due to data leakage concerns;00:50:57 they’d rather use open source models00:51:00 since that lets them gain data sovereignty.00:51:03 Lastly, for this video, we want to touch on a side topic.00:51:05 We’ll keep chatting about this in our geopolitics00:51:08 video! Market00:51:08 rumors suggest that00:51:09 in the latter half of twenty twenty seven,00:51:11 China’s EUV lithography machine00:51:12 might announce some major breakthroughs!00:51:14 I don't know if this news is true;00:51:16 I've just heard this rumor,00:51:18 but I can't verify whether it's factual.00:51:21 What I know is that some key components have passed muster.00:51:24 but whether the EUV prototype can score a major breakthrough,00:51:26 I don’t know;00:51:27 all I know is that for EUV,00:51:28 some key components have been successfully tested.00:51:30 but full domestic production isn’t possible just yet.00:51:33 Whether this news is true or not doesn’t matter;00:51:36 what matters is the logic behind it.00:51:38 We see the U S reviving its semiconductor industry;00:51:42 Japan, South Korea, and Taiwan,00:51:43 China, expanding theirs; and China working on EUV lithography.00:51:48 With so many regions making chips,00:51:51 this means that someday soon, supply will spike.00:51:55 This rising supply00:51:56 will cause semiconductor gross margins to steadily fall.00:51:59 If China’s EUV lithography machine achieves a breakthrough,00:52:02 it will drive high end semiconductor margins to rock bottom.00:52:06 Not just the United States’00:52:08 semiconductor gross margins will dip—00:52:09 China’s will, too.00:52:10 Right now, there are three supply chains.00:52:12 The U S is reviving its semiconductor output,00:52:15 making one; China, including Taiwan, a second;00:52:17 and Japan and South Korea a third—00:52:19 at least three chip supply chains.00:52:21 Future, once the world re enters Globalization00:52:23 two point oh and all these trade barriers are dismantled.00:52:26 Then, China’s chips will flood the market—00:52:29 along with its electric vehicles and phones—00:52:31 surging into the marketplace swiftly.00:52:34 At that point,00:52:35 it’ll come down to who makes chips more efficiently.00:52:38 If China boasts higher chip production efficiency,00:52:40 then once trade barriers are lifted,00:52:42 its chips could dismantle00:52:43 vast swathes of the chip supply chain.00:52:45 This is like the collapse of the Soviet Union.00:52:48 Prior to the Soviet collapse00:52:49 Both the U S and Soviet Union mass produced weaponry.00:52:52 The Soviet Union churned out00:52:53 tons of nuke warheads and weaponry;00:52:55 the United States did the same—00:52:56 lots of nuke warheads and gear.00:52:57 Both churned out tons of weaponry.00:52:59 But the world doesn’t need this many nuke warheads,00:53:02 this many tanks, or this many aircraft carriers.00:53:05 Once the world entered Globalization00:53:07 one point oh—an era of peace and development—00:53:09 then, weapons became surplus.00:53:11 Weapons made by the Soviet Union00:53:12 would flood the market at rock bottom prices—00:53:14 selling for next to nothing.00:53:16 Back then, many Chinese entrepreneurs00:53:18 imported Soviet warships,00:53:19 then scrapped them and sold the steel as scrap.00:53:21 Meanwhile, the United States also churned out tons of weapons,00:53:24 leading to a surplus—00:53:25 except the U S used the Middle East War00:53:27 to burn through those weapons.00:53:29 In sum, at least00:53:30 three chip supply chains are taking shape worldwide.00:53:34 Someday, if the world re enters Globalization00:53:37 two point oh—back to peace and development—00:53:39 those three chip supply chains will become surplus.00:53:42 For instance, if one day down the line,00:53:44 the United States opens up its auto market,00:53:46 China made electric vehicles could swamp U S car factories.00:53:49 Similarly, the U S, Japan,00:53:50 South Korea, and China are all ramping up chip production—00:53:53 even some Southeast Asian nations are joining in.00:53:56 If someday down the line,00:53:57 the world ushers in peace and development anew,00:53:59 many supply chains will face surpluses.00:54:01 But that’s all for later—just side notes,00:54:03 so feel free to just listen in.00:54:05 since we remain far from the Globalization two point oh era,00:54:08 and far from peace and development.00:54:10 Those are topics for another day;00:54:12 that’s all for today’s video.</p></article></body></html>

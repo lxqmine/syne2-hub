@@ -697,9 +697,9 @@ body.work article.doc .meta {
 body { background:#fff; margin:0; }
 </style></head>
 <body class="work"><article class="doc"><ul>
-<li>来源：<code>https://space.bilibili.com/1039025435/dynamic</code></li>
+<li>来源：`https://space.bilibili.com/1039025435/dynamic`</li>
 <li>抓取：2026-11-24，两页共 25 条（本页 13 + 下一页 12），本文只看最近一周 6 条和 11-16 那条作背景</li>
-<li>账号：<code>九天揽月-二狗-章鱼哥</code>（mid 144775445），已订阅该 UP 充电</li>
+<li>账号：`九天揽月-二狗-章鱼哥`（mid 144775445），已订阅该 UP 充电</li>
 </ul>
 <p>---</p>
 <h2>〇、先说鉴权（这是他问的那件事）</h2>
@@ -715,15 +715,15 @@ body { background:#fff; margin:0; }
 <li><strong><code>features</code> 只决定返回结构</strong>（opus 化、大图、投票），不决定解锁。带不带都能看。</li>
 <li><strong>解锁靠的是 SESSDATA（登录态）+ 该账号订阅了这个 UP 的充电</strong>。没登录时下发的不是空正文，而是一个&quot;墙&quot;：</li>
 </ol>
-<p><code>major.type = MAJOR_TYPE_BLOCKED</code>、<code>blocked.blocked_type = 3</code>、<code>title = &quot;热点图文速评专属动态&quot;</code>、<code>hint_message = &quot;加入当前UP主的「6元档包月充电」即可解锁观看&quot;</code>、<code>button.text = &quot;6元充电&quot;</code>。</p>
+<p><code>major.type = MAJOR_TYPE_BLOCKED</code>、`blocked.blocked_type = 3<code>、`title = &quot;热点图文速评专属动态&quot;</code>、`hint_message = &quot;加入当前UP主的「6元档包月充电」即可解锁观看&quot;<code>、`button.text = &quot;6元充电&quot;</code>。</p>
 <ol>
-<li><strong>纯 CLI 直连会被风控</strong>：只带 SESSDATA 用 fetch 直连 → <code>{&quot;code&quot;:-412,&quot;message&quot;:&quot;request was banned&quot;}</code>。要在浏览器上下文里发（<code>credentials:'include'</code>），或者补齐整套浏览器指纹 cookie（<code>buvid3</code>/<code>buvid4</code>/<code>buvid_fp</code>/<code>bili_ticket</code>/<code>b_lsid</code> 等）。同一个请求，在页面里 eval 就通，在 node 里 fetch 就 412。</li>
+<li><strong>纯 CLI 直连会被风控</strong>：只带 SESSDATA 用 fetch 直连 → <code>{&quot;code&quot;:-412,&quot;message&quot;:&quot;request was banned&quot;}</code>。要在浏览器上下文里发（<code>credentials:'include'</code>），或者补齐整套浏览器指纹 cookie（`buvid3<code>/</code>buvid4<code>/</code>buvid_fp<code>/</code>bili_ticket<code>/</code>b_lsid` 等）。同一个请求，在页面里 eval 就通，在 node 里 fetch 就 412。</li>
 </ol>
-<p>复现脚本：<code>.tmp/dyn_page.mjs</code>（登录 + 页面内 fetch，落 <code>.tmp/dyn_page.json</code>）、<code>.tmp/dyn_test2.mjs</code>（清 cookie 对照，验证墙）、<code>.tmp/dyn_parse.mjs</code>（解析 opus 正文）。</p>
+<p>复现脚本：`.tmp/dyn_page.mjs<code>（登录 + 页面内 fetch，落 </code>.tmp/dyn_page.json<code>）、`.tmp/dyn_test2.mjs</code>（清 cookie 对照，验证墙）、`.tmp/dyn_parse.mjs`（解析 opus 正文）。</p>
 <p>---</p>
 <h2>一、这一周他说了什么（六条，按时间）</h2>
 <h3>11-17 14:39｜视频</h3>
-<p>就是昨天转录整理的那条（<code>BV15qs66qEGh</code>，英伟达/黄金铜/上证科创）。动态本身无正文。</p>
+<p>就是昨天转录整理的那条（`BV15qs66qEGh`，英伟达/黄金铜/上证科创）。动态本身无正文。</p>
 <h3>11-20 02:33｜「黄金」（5 图）</h3>
 <p>一句话：「动态没办法在文字当中插入图片，所以直接截图。」——正文是图，文字信息为零。</p>
 <h3>11-22 04:46｜「黄金 + 美股」（11 图）</h3>

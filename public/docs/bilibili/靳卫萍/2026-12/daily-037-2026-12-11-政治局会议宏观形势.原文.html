@@ -700,9 +700,9 @@ body { background:#fff; margin:0; }
 <h2>原文</h2>
 <p><strong>未转写。</strong> 三条路都走不通，逐条记下来：</p>
 <ol>
-<li><strong>平台字幕</strong>：<code>allow_submit=false</code>，报错原文「这一条没有可用字幕（通常是充电或未开放字幕投稿）：aid=117759681758465 cid=44352081851」。</li>
-<li><strong>ASR（faster-whisper medium）</strong>：<code>tools/media/v2t.py --force-asr --model medium</code> 退出码 2，日志里唯一有效的一行是「平台字幕没有通过」，随后无音频输出。原因是这条属<strong>充电专属</strong>，取流接口对未充电用户的请求返回的是降级流/空流。</li>
-<li><strong>cookie</strong>：<code>.social/cookies.json</code> 的 bilibili 段有 13 条、含 SESSDATA，v2t 已自动带 <code>--cookies</code>，仍然失败。</li>
+<li><strong>平台字幕</strong>：`allow_submit=false`，报错原文「这一条没有可用字幕（通常是充电或未开放字幕投稿）：aid=117759681758465 cid=44352081851」。</li>
+<li><strong>ASR（faster-whisper medium）</strong>：`tools/media/v2t.py --force-asr --model medium` 退出码 2，日志里唯一有效的一行是「平台字幕没有通过」，随后无音频输出。原因是这条属<strong>充电专属</strong>，取流接口对未充电用户的请求返回的是降级流/空流。</li>
+<li><strong>cookie</strong>：`.social/cookies.json<code> 的 bilibili 段有 13 条、含 SESSDATA，v2t 已自动带 </code>--cookies`，仍然失败。</li>
 </ol>
 <h2>备注</h2>
 <ul>

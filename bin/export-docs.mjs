@@ -3,6 +3,7 @@
 // 命名保持原样（daily-NNN-YYYY-MM-DD-名字.原文.md），另生成同名 .html。
 // 用法：node hub/bin/export-docs.mjs [--only 2026-12]
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -11,7 +12,7 @@ const ROOT = resolve(HERE, '../../..');
 const SRC = join(ROOT, 'agent/knowledge/社交平台输入');
 const OUT = join(ROOT, 'agent/hub/public/docs');
 
-const { mdToHtml } = await import(pathToFileURL(join(ROOT, 'trading/dev/tools/report/gongwen/md.mjs')).href);
+const mdToHtml = (md) => execFileSync(join(ROOT, '.venv/Scripts/python.exe'), [join(ROOT, 'trading/dev/tools/report/gongwen/md.py')], { input: md, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const CSS = readFileSync(join(ROOT, 'trading/dev/tools/report/gongwen/report.css'), 'utf8');
 const DOC_CSS = readFileSync(join(ROOT, 'agent/hub/style/doc-archive.css'), 'utf8');
 

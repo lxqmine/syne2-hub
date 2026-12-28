@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Turning Sampling Uncertainty into Risk Guarantees for MLLM-Based Video Temporal Grounding](2026-12/daily-112-2026-12-24-2612.41065.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Post-hoc Pareto selection of trees for fairness-aware random forests](2026-12/daily-111-2026-12-24-2612.41119.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Deslopper](2026-12/daily-110-2026-12-24-2612.41139.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models](2026-12/daily-109-2026-12-24-2612.41143.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Spatial World Model: Spatially Structured Latent Dynamics and Planning](2026-12/daily-108-2026-12-24-2612.41156.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Exploring Argumentative Knowledge in LLMs through Large-Scale Materialization](2026-12/daily-107-2026-12-24-2612.41160.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [When Should Robot-Use Agents Forget?](2026-12/daily-106-2026-12-24-2612.41181.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [MIF-Diag: LLM-based metric-log fusion for metrics-insufficient fault diagnosis in big-data platforms](2026-12/daily-105-2026-12-24-2612.41219.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Parrot: Pareto-Guided Search for Compositional Perturbation Testing of Deep Learning Systems](2026-12/daily-104-2026-12-24-2612.41227.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites](2026-12/daily-103-2026-12-24-2612.41229.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [DuetQ: Jointly Optimizing Codebooks and Assignments for Low-Bit Post-Training Quantization](2026-12/daily-102-2026-12-24-2612.41241.%E5%8E%9F%E6%96%87.md) |

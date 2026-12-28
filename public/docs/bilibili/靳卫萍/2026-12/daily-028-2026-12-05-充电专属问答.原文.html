@@ -701,7 +701,7 @@ body { background:#fff; margin:0; }
 <li>人物：靳卫萍（mid 504018708）</li>
 <li>动态时间：2026-12-05 09:20（DYNAMIC_TYPE_COMMON_SQUARE，动态 id 1278285569900675112）</li>
 <li>类型：充电专属问答的动态提醒，正文只有一句「我回复了@天高云淡cquptyj的充电专属问答，快来围观吧～」，后接充电问答列表链接 <code>https://www.bilibili.com/charge/h5/qa-list?mid=504018708&amp;navhide=1&amp;prePage=dynamic</code></li>
-<li>取法：<code>x/polymer/web-dynamic/v1/opus/detail</code> 返回 <code>{code:0, msg:&quot;0&quot;, text:&quot;&quot;}</code>；<code>module_dynamic.desc.text</code> 只有上面那一句提醒；问答正文在充电专属页面内，非充电身份读不到。</li>
+<li>取法：`x/polymer/web-dynamic/v1/opus/detail<code> 返回 </code>{code:0, msg:&quot;0&quot;, text:&quot;&quot;}<code>；`module_dynamic.desc.text</code> 只有上面那一句提醒；问答正文在充电专属页面内，非充电身份读不到。</li>
 </ul>
 <h2>说明</h2>
 <p><strong>未取到原文。</strong>原因：这条是充电专属问答的入口动态，问答正文在 <code>charge/h5/qa-list</code> 页面内按充电身份鉴权，当前会话不是她的充电用户，接口返回空。没有用转述顶替。</p>
