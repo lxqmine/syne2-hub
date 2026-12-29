@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Beyond Deepfakes: Mechanisms, Harms and Controls in Documented Generative-AI Misinformation](2026-12/daily-033-2026-12-26-2612.42958.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [HyperBall on the GPU, with Most of Its Error Removed](2026-12/daily-032-2026-12-27-2612.43103.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [CommunityMix: Pretraining Data Mixture through Metadata Community Detection](2026-12/daily-031-2026-12-27-2612.43960.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Pushes in a Burst Share Their Clicks: Randomized Evidence from a Notification Filter](2026-12/daily-030-2026-12-28-2612.44087.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Faster community notes responses to conspiracy-related claims in Japan](2026-12/daily-029-2026-12-28-2612.44206.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Contrastive Motif Co-membership Regularized Symmetric Nonnegative Matrix Factorization for Community Detection](2026-12/daily-028-2026-12-28-2612.44957.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [What Online Attention Measures and Misses: Evidence from Fresh Produce Markets](2026-12/daily-027-2026-12-28-2612.45059.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Influence Minimization Made Simple](2026-12/daily-026-2026-12-28-2612.45067.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Mining Community Profiles in LLM-Contaminated Social Data](2026-12/daily-025-2026-12-24-2612.40361.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Invoking the rules: how editors cite policies across Wikipedia language editions](2026-12/daily-024-2026-12-24-2612.40774.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [SocietyFold: Adaptive Multi-Scale Simulation with a Social World Model](2026-12/daily-023-2026-12-24-2612.41259.%E5%8E%9F%E6%96%87.md) |

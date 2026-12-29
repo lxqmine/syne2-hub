@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [SoK: Economics for Decentralization](2026-12/daily-120-2026-12-28-2612.45046.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [SpliceServe: Making Position-Independent KV Caching Pay Off for Concurrent Reasoning](2026-12/daily-119-2026-12-28-2612.45125.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving](2026-12/daily-118-2026-12-28-2612.45137.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [GreenEdge: A Modular Platform for Environmental Data Collection and NDVI Edge Inferencing](2026-12/daily-117-2026-12-28-2612.45225.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [RACO-DAM: Hybrid Stochastic-Metaheuristic CO2 Well Placement and Injection Optimisation, Johansen Formation](2026-12/daily-116-2026-12-28-2612.45243.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [The Bit Complexity of Leader Election on Oriented Rings](2026-12/daily-115-2026-12-28-2612.45251.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines](2026-12/daily-114-2026-12-28-2612.45300.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [A Theory of Collective Communications](2026-12/daily-113-2026-12-28-2612.45381.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [FedSim: Topology-Aware Simulation of Geo-Distributed Federated Learning](2026-12/daily-112-2026-12-22-2612.37848.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [The Overlooked Potential of Memory Sharing in Serverless Computing](2026-12/daily-111-2026-12-22-2612.37892.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Software-Defined Temporal Super-Resolution of GPU Power Sensing for LLM Inference](2026-12/daily-110-2026-12-22-2612.38030.%E5%8E%9F%E6%96%87.md) |

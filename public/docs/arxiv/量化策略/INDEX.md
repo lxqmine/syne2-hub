@@ -2,6 +2,9 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [State-Conditional Trading Behavior Across Onchain Execution Identities](2026-12/daily-012-2026-12-25-2612.41768.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Who Watches the Trader? A Control Architecture and Factorial Simulation for LLM/Agentic AI Safety in Financial Decision-Making](2026-12/daily-011-2026-12-27-2612.43316.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [How Much Does the Fill Model Matter? Fill Realism, Volume Matching and Placebo Tests in Market-Making Simulations on Binance Perpetuals](2026-12/daily-010-2026-12-27-2612.43433.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency](2026-12/daily-009-2026-12-24-2612.40434.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision](2026-12/daily-008-2026-12-22-2612.36065.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals](2026-12/daily-007-2026-12-18-2612.34649.%E5%8E%9F%E6%96%87.md) |

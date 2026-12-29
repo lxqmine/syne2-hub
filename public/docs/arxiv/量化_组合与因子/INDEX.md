@@ -2,6 +2,7 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Minimising Portfolio Tail Risk via Extreme-Value Distributionally Robust Optimisation](2026-12/daily-012-2026-12-26-2612.42477.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Which Covariance Errors Matter for Interest Rate Hedging? Evidence from Yield Curve Reconstruction](2026-12/daily-011-2026-12-24-2612.40368.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Thermodynamics of Asset Allocation](2026-12/daily-010-2026-12-24-2612.41262.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Similar Returns, Similar Holdings? A Partial Membership Approach to Comparing Mutual Funds](2026-12/daily-009-2026-12-24-2612.41277.%E5%8E%9F%E6%96%87.md) |
