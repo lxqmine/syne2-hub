@@ -2,6 +2,10 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Opinion-conviction decoupling explains late-campaign electoral swings and how socio-technical counter-strategies neutralize them](2026-12/daily-037-2026-12-25-2612.42423.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Bursty dynamics reveal hidden coordination without observable links](2026-12/daily-036-2026-12-26-2612.42775.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Beyond Hybrid TLS: Fail-Closed Post-Quantum Tunnels to Web Sites from an Unmodified Browser](2026-12/daily-035-2026-12-26-2612.42945.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [When Do LLM Agents Reproduce Human Social Structure? An Identifiability Audit of Generative Social Simulators](2026-12/daily-034-2026-12-29-2612.46719.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Beyond Deepfakes: Mechanisms, Harms and Controls in Documented Generative-AI Misinformation](2026-12/daily-033-2026-12-26-2612.42958.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [HyperBall on the GPU, with Most of Its Error Removed](2026-12/daily-032-2026-12-27-2612.43103.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [CommunityMix: Pretraining Data Mixture through Metadata Community Detection](2026-12/daily-031-2026-12-27-2612.43960.%E5%8E%9F%E6%96%87.md) |

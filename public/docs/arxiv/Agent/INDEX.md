@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker](2026-12/daily-128-2026-12-29-2612.47046.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Discovering Efficient Formulas from Code World Models](2026-12/daily-127-2026-12-29-2612.47064.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Rethinking Evaluation Awareness in LLMs: What are we Measuring?](2026-12/daily-126-2026-12-29-2612.47083.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots](2026-12/daily-125-2026-12-29-2612.47105.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Grounding Video Understanding in 4D Motion Evidence](2026-12/daily-124-2026-12-29-2612.47136.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [PixelWorld: Physically Consistent Video Generation with Pixel Programming](2026-12/daily-123-2026-12-29-2612.47147.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Trojan Workers in Decentralized LLM Inference](2026-12/daily-122-2026-12-29-2612.47153.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations](2026-12/daily-121-2026-12-29-2612.47164.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Don't Let the Agent Choose the Evidence: AgentBounds for Preventing Out-of-Scope Actions](2026-12/daily-120-2026-12-28-2612.45306.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Probabilistic Reasoning Over Visual Evidence for Compositional VQA](2026-12/daily-119-2026-12-28-2612.45335.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Constant Share: Compute-Optimal Recursive Self-Improvement](2026-12/daily-118-2026-12-28-2612.45343.%E5%8E%9F%E6%96%87.md) |
