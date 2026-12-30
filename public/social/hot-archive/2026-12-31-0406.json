@@ -1,0 +1,1586 @@
+{
+  "updatedAt": "2026-12-30T20:06:09.499Z",
+  "top": 20,
+  "platforms": [
+    {
+      "key": "tgb",
+      "label": "淘股吧 · 题材热榜",
+      "act": "hot",
+      "at": "2026-12-30T20:05:37.935Z",
+      "rawCount": 292,
+      "count": 20,
+      "ok": true,
+      "asOf": null,
+      "items": [
+        {
+          "rank": 1,
+          "title": "金属空气电池概念",
+          "meta": "涨停 0 · 涨 5 · 跌 2 · 热比 1.43"
+        },
+        {
+          "rank": 2,
+          "title": "中美海运",
+          "meta": "涨停 0 · 涨 19 · 跌 8 · 热比 1.51"
+        },
+        {
+          "rank": 3,
+          "title": "中证A50成分股",
+          "meta": "涨停 0 · 涨 42 · 跌 8 · 热比 1.37"
+        },
+        {
+          "rank": 4,
+          "title": "锂电池材料",
+          "meta": "涨停 6 · 涨 73 · 跌 33 · 热比 1.32"
+        },
+        {
+          "rank": 5,
+          "title": "航运港口",
+          "meta": "涨停 0 · 涨 33 · 跌 13 · 热比 1.45"
+        },
+        {
+          "rank": 6,
+          "title": "磷化工",
+          "meta": "涨停 1 · 涨 20 · 跌 7 · 热比 1.31"
+        },
+        {
+          "rank": 7,
+          "title": "银行",
+          "meta": "涨停 0 · 涨 40 · 跌 0 · 热比 1.03"
+        },
+        {
+          "rank": 8,
+          "title": "汇金证金持股",
+          "meta": "涨停 0 · 涨 69 · 跌 16 · 热比 1.22"
+        },
+        {
+          "rank": 9,
+          "title": "券商重组预期",
+          "meta": "涨停 1 · 涨 8 · 跌 10 · 热比 1.2"
+        },
+        {
+          "rank": 10,
+          "title": "煤炭概念",
+          "meta": "涨停 0 · 涨 16 · 跌 5 · 热比 1.29"
+        },
+        {
+          "rank": 11,
+          "title": "破净整理",
+          "meta": "涨停 2 · 涨 89 · 跌 28 · 热比 1.17"
+        },
+        {
+          "rank": 12,
+          "title": "反内卷概念",
+          "meta": "涨停 2 · 涨 63 · 跌 39 · 热比 1.25"
+        },
+        {
+          "rank": 13,
+          "title": "小金属",
+          "meta": "涨停 1 · 涨 29 · 跌 12 · 热比 1.39"
+        },
+        {
+          "rank": 14,
+          "title": "金属铜",
+          "meta": "涨停 0 · 涨 18 · 跌 11 · 热比 1.45"
+        },
+        {
+          "rank": 15,
+          "title": "四代核电钍基熔盐",
+          "meta": "涨停 0 · 涨 10 · 跌 6 · 热比 1.29"
+        },
+        {
+          "rank": 16,
+          "title": "AI安全",
+          "meta": "涨停 4 · 涨 17 · 跌 13 · 热比 1.11"
+        },
+        {
+          "rank": 17,
+          "title": "中药",
+          "meta": "涨停 0 · 涨 16 · 跌 9 · 热比 1.16"
+        },
+        {
+          "rank": 18,
+          "title": "俄乌重建",
+          "meta": "涨停 1 · 涨 14 · 跌 12 · 热比 1.41"
+        },
+        {
+          "rank": 19,
+          "title": "高股息",
+          "meta": "涨停 0 · 涨 51 · 跌 31 · 热比 1.09"
+        },
+        {
+          "rank": 20,
+          "title": "沙特合作概念",
+          "meta": "涨停 0 · 涨 17 · 跌 14 · 热比 1.24"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:37 CST"
+    },
+    {
+      "key": "ths",
+      "label": "同花顺 · 热股榜",
+      "act": "hot",
+      "at": "2026-12-30T20:05:38.034Z",
+      "rawCount": 100,
+      "count": 20,
+      "ok": true,
+      "asOf": null,
+      "items": [
+        {
+          "rank": 1,
+          "title": "启明星辰 002439",
+          "meta": "热度 8.3万 · 涨跌 10.0207%"
+        },
+        {
+          "rank": 2,
+          "title": "龙蟠科技 603906",
+          "meta": "热度 7.4万 · 涨跌 10%"
+        },
+        {
+          "rank": 3,
+          "title": "天融信 002212",
+          "meta": "热度 6.0万 · 涨跌 1.7561%"
+        },
+        {
+          "rank": 4,
+          "title": "九阳股份 002242",
+          "meta": "热度 5.2万 · 涨跌 -10%"
+        },
+        {
+          "rank": 5,
+          "title": "东方海洋 002086",
+          "meta": "热度 5.1万 · 涨跌 -10.0147%"
+        },
+        {
+          "rank": 6,
+          "title": "榕基软件 002474",
+          "meta": "热度 4.8万 · 涨跌 9.9855%"
+        },
+        {
+          "rank": 7,
+          "title": "贵州茅台 600519",
+          "meta": "热度 4.8万 · 涨跌 2.3499%"
+        },
+        {
+          "rank": 8,
+          "title": "峨眉山A 000888",
+          "meta": "热度 4.8万 · 涨跌 -7.9127%"
+        },
+        {
+          "rank": 9,
+          "title": "电科网安 002268",
+          "meta": "热度 4.3万 · 涨跌 -1.1094%"
+        },
+        {
+          "rank": 10,
+          "title": "二六三 002467",
+          "meta": "热度 4.1万 · 涨跌 1.1438%"
+        },
+        {
+          "rank": 11,
+          "title": "吉大正元 003029",
+          "meta": "热度 3.4万 · 涨跌 10.0154%"
+        },
+        {
+          "rank": 12,
+          "title": "电科数字 600850",
+          "meta": "热度 3.0万 · 涨跌 9.9935%"
+        },
+        {
+          "rank": 13,
+          "title": "太极股份 002368",
+          "meta": "热度 2.7万 · 涨跌 5.075%"
+        },
+        {
+          "rank": 14,
+          "title": "中新赛克 002912",
+          "meta": "热度 2.7万 · 涨跌 10.0193%"
+        },
+        {
+          "rank": 15,
+          "title": "中安科 600654",
+          "meta": "热度 2.6万 · 涨跌 9.8639%"
+        },
+        {
+          "rank": 16,
+          "title": "西安饮食 000721",
+          "meta": "热度 2.5万 · 涨跌 0.1153%"
+        },
+        {
+          "rank": 17,
+          "title": "三六零 601360",
+          "meta": "热度 2.4万 · 涨跌 0.1996%"
+        },
+        {
+          "rank": 18,
+          "title": "时代万恒 600241",
+          "meta": "热度 2.4万 · 涨跌 9.9424%"
+        },
+        {
+          "rank": 19,
+          "title": "东信和平 002017",
+          "meta": "热度 2.3万 · 涨跌 -0.0945%"
+        },
+        {
+          "rank": 20,
+          "title": "中国长城 000066",
+          "meta": "热度 2.3万 · 涨跌 -2.5526%"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:38 CST"
+    },
+    {
+      "key": "xueqiu",
+      "label": "雪球 · 热股榜",
+      "act": "hot",
+      "at": "2026-12-30T20:05:38.210Z",
+      "rawCount": 0,
+      "count": 0,
+      "ok": false,
+      "asOf": null,
+      "items": [],
+      "fetchedAt": "2026-12-31 04:05:38 CST"
+    },
+    {
+      "key": "em_hot",
+      "label": "东财 · 股吧人气榜",
+      "act": "hot",
+      "at": "2026-12-30T20:05:38.635Z",
+      "rawCount": 20,
+      "count": 20,
+      "ok": true,
+      "items": [
+        {
+          "rank": 1,
+          "title": "启明星辰 SZ002439",
+          "meta": "人气排名 1"
+        },
+        {
+          "rank": 2,
+          "title": "龙蟠科技 SH603906",
+          "meta": "人气排名 2"
+        },
+        {
+          "rank": 3,
+          "title": "榕基软件 SZ002474",
+          "meta": "人气排名 3 · 上期 1"
+        },
+        {
+          "rank": 4,
+          "title": "吉大正元 SZ003029",
+          "meta": "人气排名 4 · 上期 1"
+        },
+        {
+          "rank": 5,
+          "title": "天融信 SZ002212",
+          "meta": "人气排名 5 · 上期 -2"
+        },
+        {
+          "rank": 6,
+          "title": "电科数字 SH600850",
+          "meta": "人气排名 6 · 上期 5"
+        },
+        {
+          "rank": 7,
+          "title": "章源钨业 SZ002378",
+          "meta": "人气排名 7 · 上期 1"
+        },
+        {
+          "rank": 8,
+          "title": "石大胜华 SH603026",
+          "meta": "人气排名 8 · 上期 1"
+        },
+        {
+          "rank": 9,
+          "title": "三六零 SH601360",
+          "meta": "人气排名 9 · 上期 -3"
+        },
+        {
+          "rank": 10,
+          "title": "中安科 SH600654",
+          "meta": "人气排名 10 · 上期 5"
+        },
+        {
+          "rank": 11,
+          "title": "恩捷股份 SZ002812",
+          "meta": "人气排名 11 · 上期 1"
+        },
+        {
+          "rank": 12,
+          "title": "中新赛克 SZ002912",
+          "meta": "人气排名 12 · 上期 7"
+        },
+        {
+          "rank": 13,
+          "title": "盛和资源 SH600392",
+          "meta": "人气排名 13 · 上期 -6"
+        },
+        {
+          "rank": 14,
+          "title": "中铝国际 SH601068",
+          "meta": "人气排名 14 · 上期 6"
+        },
+        {
+          "rank": 15,
+          "title": "中国海诚 SZ002116",
+          "meta": "人气排名 15 · 上期 10"
+        },
+        {
+          "rank": 16,
+          "title": "盛龙股份 SZ001257",
+          "meta": "人气排名 16 · 上期 1"
+        },
+        {
+          "rank": 17,
+          "title": "鼎胜新材 SH603876",
+          "meta": "人气排名 17 · 上期 6"
+        },
+        {
+          "rank": 18,
+          "title": "中铁装配 SZ300374",
+          "meta": "人气排名 18"
+        },
+        {
+          "rank": 19,
+          "title": "东方海洋 SZ002086",
+          "meta": "人气排名 19 · 上期 -9"
+        },
+        {
+          "rank": 20,
+          "title": "中国一重 SH601106",
+          "meta": "人气排名 20 · 上期 4"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:38 CST"
+    },
+    {
+      "key": "weibo",
+      "label": "微博 · 热搜",
+      "act": "hot",
+      "at": "2026-12-30T20:05:38.818Z",
+      "rawCount": 52,
+      "count": 20,
+      "ok": true,
+      "asOf": null,
+      "items": [
+        {
+          "rank": 1,
+          "title": "现在就出发",
+          "meta": "热度 9.0万"
+        },
+        {
+          "rank": 2,
+          "title": "#美顺与长生作者没等到开播#",
+          "meta": "热度 8.9万"
+        },
+        {
+          "rank": 3,
+          "title": "#2027年这些新规将影响你我#",
+          "meta": "热度 8.5万"
+        },
+        {
+          "rank": 4,
+          "title": "跨晚上京东抽大奖买同款看独家直播",
+          "meta": "热度 8.4万"
+        },
+        {
+          "rank": 5,
+          "title": "#这种后背痛不是肩周炎是心梗#",
+          "meta": "热度 8.4万"
+        },
+        {
+          "rank": 6,
+          "title": "#科技巨头承认破坏性扫描纸质书训练AI#",
+          "meta": "热度 7.9万"
+        },
+        {
+          "rank": 7,
+          "title": "董子健评论区现状",
+          "meta": "热 热度 7.6万"
+        },
+        {
+          "rank": 8,
+          "title": "跨年看林冲痛快清算拿下大结果",
+          "meta": "热度 7.4万"
+        },
+        {
+          "rank": 9,
+          "title": "#蒙淇淇为孙怡发声#",
+          "meta": "热 热度 7.4万"
+        },
+        {
+          "rank": 10,
+          "title": "#许晴快58岁了#",
+          "meta": "热度 7.3万"
+        },
+        {
+          "rank": 11,
+          "title": "#越来越多攻击者尝试入侵银行系统#",
+          "meta": "热度 7.0万"
+        },
+        {
+          "rank": 12,
+          "title": "小米机器人洗衣叠衣超25分钟",
+          "meta": "热度 6.8万"
+        },
+        {
+          "rank": 13,
+          "title": "#吴宜泽这是承认了吗#",
+          "meta": "热 热度 6.7万"
+        },
+        {
+          "rank": 14,
+          "title": "#爆料人还在锤孙怡#",
+          "meta": "沸 热度 6.5万"
+        },
+        {
+          "rank": 15,
+          "title": "#金价700多专柜1000多的原因#",
+          "meta": "热度 6.3万"
+        },
+        {
+          "rank": 16,
+          "title": "拿外卖没穿衣服被机器人拍",
+          "meta": "热度 5.7万"
+        },
+        {
+          "rank": 17,
+          "title": "导明",
+          "meta": "热度 5.7万"
+        },
+        {
+          "rank": 18,
+          "title": "#吴宜泽明日将举行粉丝见面会#",
+          "meta": "热度 5.7万"
+        },
+        {
+          "rank": 19,
+          "title": "三星堆时间管理中",
+          "meta": "热度 5.7万"
+        },
+        {
+          "rank": 20,
+          "title": "#宫百万已玩上新玩具活泼不少#",
+          "meta": "热度 5.7万"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:38 CST"
+    },
+    {
+      "key": "weibo_fin",
+      "label": "微博 · 财经热搜（关键词筛）",
+      "act": "hot",
+      "at": "2026-12-30T20:05:38.875Z",
+      "rawCount": 52,
+      "count": 2,
+      "ok": true,
+      "asOf": null,
+      "items": [
+        {
+          "rank": 1,
+          "title": "#越来越多攻击者尝试入侵银行系统#",
+          "meta": "热度 7.0万"
+        },
+        {
+          "rank": 2,
+          "title": "#金价700多专柜1000多的原因#",
+          "meta": "热度 6.3万"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:38 CST"
+    },
+    {
+      "key": "douyin",
+      "label": "抖音 · 热榜",
+      "act": "hot",
+      "at": "2026-12-30T20:05:39.753Z",
+      "rawCount": 51,
+      "count": 20,
+      "ok": true,
+      "asOf": null,
+      "items": [
+        {
+          "rank": 1,
+          "title": "总书记@所有人",
+          "meta": "热度 - · 视频 1"
+        },
+        {
+          "rank": 2,
+          "title": "总台央视跨年晚会来了",
+          "meta": "热度 11489035 · 视频 1"
+        },
+        {
+          "rank": 3,
+          "title": "中方在安理会上驳斥美方造谣抹黑",
+          "meta": "热度 11264640 · 视频 1"
+        },
+        {
+          "rank": 4,
+          "title": "明年“国补”继续",
+          "meta": "热度 11153174 · 视频 1"
+        },
+        {
+          "rank": 5,
+          "title": "后来就2027了",
+          "meta": "热度 11151677 · 视频 1"
+        },
+        {
+          "rank": 6,
+          "title": "古巴驻华大使感谢中方支持",
+          "meta": "热度 10545225 · 视频 1"
+        },
+        {
+          "rank": 7,
+          "title": "展示我的跨年穿搭",
+          "meta": "热度 10545211 · 视频 1"
+        },
+        {
+          "rank": 8,
+          "title": "听永乐大钟108响迎新年",
+          "meta": "热度 9427641 · 视频 1"
+        },
+        {
+          "rank": 9,
+          "title": "浓眉加盟勇士",
+          "meta": "热度 9406705 · 视频 1"
+        },
+        {
+          "rank": 10,
+          "title": "追梦结束14年勇士生涯",
+          "meta": "热度 9392463 · 视频 1"
+        },
+        {
+          "rank": 11,
+          "title": "2027KPL春季赛开战",
+          "meta": "热度 9344932 · 视频 1"
+        },
+        {
+          "rank": 12,
+          "title": "原来跨年许愿真的有用",
+          "meta": "热度 9298325 · 视频 1"
+        },
+        {
+          "rank": 13,
+          "title": "年末将至请健康请幸福请顺利",
+          "meta": "热度 9282597 · 视频 1"
+        },
+        {
+          "rank": 14,
+          "title": "湖南耒阳供水注入有害物质系谣言",
+          "meta": "热度 9257419 · 视频 1"
+        },
+        {
+          "rank": 15,
+          "title": "愤怒的小鸟游戏上线",
+          "meta": "热度 9216865 · 视频 1"
+        },
+        {
+          "rank": 16,
+          "title": "再见2026你好2027",
+          "meta": "热度 9203120 · 视频 1"
+        },
+        {
+          "rank": 17,
+          "title": "生成你的专属食物网名",
+          "meta": "热度 9202697 · 视频 1"
+        },
+        {
+          "rank": 18,
+          "title": "我的年度满足时刻",
+          "meta": "热度 9176436 · 视频 1"
+        },
+        {
+          "rank": 19,
+          "title": "过年气氛组炒货已就位",
+          "meta": "热度 8976218 · 视频 1"
+        },
+        {
+          "rank": 20,
+          "title": "吃上懒羊羊同款青草蛋糕",
+          "meta": "热度 8691063 · 视频 1"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:39 CST"
+    },
+    {
+      "key": "douyin_fin",
+      "label": "抖音 · 财经热榜（关键词筛）",
+      "act": "hot",
+      "at": "2026-12-30T20:05:40.011Z",
+      "rawCount": 51,
+      "count": 0,
+      "ok": false,
+      "asOf": null,
+      "items": [],
+      "fetchedAt": "2026-12-31 04:05:40 CST"
+    },
+    {
+      "key": "bilibili",
+      "label": "B站 · 热门",
+      "act": "hot",
+      "at": "2026-12-30T20:05:40.554Z",
+      "rawCount": 20,
+      "count": 20,
+      "ok": true,
+      "asOf": "1798337126",
+      "items": [
+        {
+          "rank": 1,
+          "title": "一口气了解2026全球经济",
+          "meta": "日常 · 播放 221.7万 · 弹幕 12537",
+          "url": "https://www.bilibili.com/video/BV1ay2Gz9Eb3"
+        },
+        {
+          "rank": 2,
+          "title": "不会有更强的阵容了！唐诗宋词大决战，李白苏轼李清照开麦硬刚",
+          "meta": "人文历史 · 播放 194.8万 · 弹幕 6032",
+          "url": "https://www.bilibili.com/video/BV1gE1ZzLE8B"
+        },
+        {
+          "rank": 3,
+          "title": "“鸿茅药酒案”医生谭秦东去世：一篇2000阅读的文章，竟引来跨省抓捕！",
+          "meta": "日常 · 播放 65.5万 · 弹幕 2958",
+          "url": "https://www.bilibili.com/video/BV1uz2MzrEtq"
+        },
+        {
+          "rank": 4,
+          "title": "总统、总理斗法，“公民团”扬言火烧国会！《北洋时代15》",
+          "meta": "人文历史 · 播放 10.0万 · 弹幕 242",
+          "url": "https://www.bilibili.com/video/BV1hk2yzLEwM"
+        },
+        {
+          "rank": 5,
+          "title": "《原神》特别EP -「雪落」MV",
+          "meta": "MV · 播放 171.9万 · 弹幕 7816",
+          "url": "https://www.bilibili.com/video/BV1jH2KzLEki"
+        },
+        {
+          "rank": 6,
+          "title": "地图上显示倒闭的希望小学，还有24个学生和一个“不靠谱”的校长",
+          "meta": "家居房产 · 播放 146.6万 · 弹幕 1714",
+          "url": "https://www.bilibili.com/video/BV1AQ2MzYESY"
+        },
+        {
+          "rank": 7,
+          "title": "一口气看完貔柴解说的《人民的名义》（这一口气其实也不短）",
+          "meta": "影视杂谈 · 播放 33.3万 · 弹幕 329",
+          "url": "https://www.bilibili.com/video/BV1dw2NzuEDp"
+        },
+        {
+          "rank": 8,
+          "title": "在你首页上躺一会",
+          "meta": "搞笑 · 播放 59.2万 · 弹幕 3272",
+          "url": "https://www.bilibili.com/video/BV1Yw22znEgh"
+        },
+        {
+          "rank": 9,
+          "title": "悬疑神剧，高分完结！两季剧情无缝衔接，10年伏笔回收续写！韩剧《信号》续作《第二个信号》第四期",
+          "meta": "影视杂谈 · 播放 17.8万 · 弹幕 756",
+          "url": "https://www.bilibili.com/video/BV1mT2yzuEWK"
+        },
+        {
+          "rank": 10,
+          "title": "2026,你会如何描述这一年？",
+          "meta": "竞技体育 · 播放 88.5万 · 弹幕 3431",
+          "url": "https://www.bilibili.com/video/BV1cv1ZzeER8"
+        },
+        {
+          "rank": 11,
+          "title": "《假如你是一个成纤维细胞》主人手一痒抠下痂，你又白干了？",
+          "meta": "科学科普 · 播放 208.4万 · 弹幕 415",
+          "url": "https://www.bilibili.com/video/BV1Kt2TzcEu7"
+        },
+        {
+          "rank": 12,
+          "title": "春晚小品《美队与钢铁侠》-复联5 加长篇",
+          "meta": "鬼畜剧场 · 播放 61.5万 · 弹幕 302",
+          "url": "https://www.bilibili.com/video/BV1E72BzMEK1"
+        },
+        {
+          "rank": 13,
+          "title": "细品一下最近的评论区，完全绷不住",
+          "meta": "社科·法律·心理 · 播放 87.7万 · 弹幕 672",
+          "url": "https://www.bilibili.com/video/BV14U2kzYEmc"
+        },
+        {
+          "rank": 14,
+          "title": "来感受王勃笔下的滕王阁",
+          "meta": "MV · 播放 56.4万 · 弹幕 2763",
+          "url": "https://www.bilibili.com/video/BV1CeStz4EqA"
+        },
+        {
+          "rank": 15,
+          "title": "【苏星河】一个国产软件里，究竟塞了多少功能？",
+          "meta": "数码 · 播放 130.0万 · 弹幕 5877",
+          "url": "https://www.bilibili.com/video/BV1b42FzmEsU"
+        },
+        {
+          "rank": 16,
+          "title": "个人原创志怪动画《成仙》开番了",
+          "meta": "影视剪辑 · 播放 110.3万 · 弹幕 562",
+          "url": "https://www.bilibili.com/video/BV1je2WzcEtq"
+        },
+        {
+          "rank": 17,
+          "title": "她每一次突破极限，都是我在突破劳动法《主角光环制造局》【可灵AI动画百万挑战赛】",
+          "meta": "原创音乐 · 播放 127.4万 · 弹幕 1472",
+          "url": "https://www.bilibili.com/video/BV1JU2wz3Exb"
+        },
+        {
+          "rank": 18,
+          "title": "“少年不识愁滋味，为赋新词强说愁”",
+          "meta": "音乐综合 · 播放 85.5万 · 弹幕 191",
+          "url": "https://www.bilibili.com/video/BV1Bb2czNEme"
+        },
+        {
+          "rank": 19,
+          "title": "网红零食避雷第一期来啦！！",
+          "meta": "美食测评 · 播放 100.1万 · 弹幕 1643",
+          "url": "https://www.bilibili.com/video/BV1zP2FzYE68"
+        },
+        {
+          "rank": 20,
+          "title": "Молчание",
+          "meta": "影视剪辑 · 播放 292.8万 · 弹幕 1564",
+          "url": "https://www.bilibili.com/video/BV16J1fzYEg1"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:40 CST"
+    },
+    {
+      "key": "bilibili_fin",
+      "label": "B站 · 知识区财经商业排行",
+      "act": "ranking",
+      "at": "2026-12-30T20:05:40.630Z",
+      "rawCount": 94,
+      "count": 8,
+      "ok": true,
+      "asOf": "1743416469",
+      "items": [
+        {
+          "rank": 1,
+          "title": "美国刹不住的贸易逆差，根本原因是什么?",
+          "meta": "财经商业 · 播放 779.3万 · 弹幕 9275",
+          "url": "https://www.bilibili.com/video/BV1Pho9YrEre"
+        },
+        {
+          "rank": 2,
+          "title": "马斯克突然辞职，但凡当初看点中国历史，也不至于被犹太人算计而不自知",
+          "meta": "财经商业 · 播放 189.4万 · 弹幕 2340",
+          "url": "https://www.bilibili.com/video/BV1e9Z8YhEz3"
+        },
+        {
+          "rank": 3,
+          "title": "马斯克辞职！斯克变法，最终还是变成了百日维新！",
+          "meta": "财经商业 · 播放 75.4万 · 弹幕 882",
+          "url": "https://www.bilibili.com/video/BV1bPZhY9EUE"
+        },
+        {
+          "rank": 4,
+          "title": "【JUMP】新《白雪公主》还是不够大胆",
+          "meta": "财经商业 · 播放 71.2万 · 弹幕 1192",
+          "url": "https://www.bilibili.com/video/BV16dZiYWEms"
+        },
+        {
+          "rank": 5,
+          "title": "白酒暴跌67%！啤酒式微， 强爽8度如何撬动80亿市场？",
+          "meta": "财经商业 · 播放 113.4万 · 弹幕 1744",
+          "url": "https://www.bilibili.com/video/BV1VpZpYzEGE"
+        },
+        {
+          "rank": 6,
+          "title": "又遥遥领先了！胖东来“恶性”涨薪上热搜？",
+          "meta": "财经商业 · 播放 57.5万 · 弹幕 1746",
+          "url": "https://www.bilibili.com/video/BV19VZrYtEf7"
+        },
+        {
+          "rank": 7,
+          "title": "驾照竟然还有这么多隐藏用法！",
+          "meta": "财经商业 · 播放 110.8万 · 弹幕 35",
+          "url": "https://www.bilibili.com/video/BV11to9YkE1i"
+        },
+        {
+          "rank": 8,
+          "title": "霸王茶姬，其实是一家伪装成奶茶店的“咖啡馆”",
+          "meta": "财经商业 · 播放 85.1万 · 弹幕 960",
+          "url": "https://www.bilibili.com/video/BV1KYZEYjE4q"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:40 CST"
+    },
+    {
+      "key": "em",
+      "label": "东财 · 7x24",
+      "act": "fast_news",
+      "at": "2026-12-30T20:05:40.738Z",
+      "rawCount": 20,
+      "count": 20,
+      "ok": true,
+      "asOf": "2026-12-31 03:51:14",
+      "items": [
+        {
+          "rank": 1,
+          "title": "A股2026 告别极致分化 结构归于均衡",
+          "meta": "2026-12-31 03:51:14"
+        },
+        {
+          "rank": 2,
+          "title": "WTI原油期货结算价为每桶76.36美元，下跌2.57美元，跌幅3.26%。",
+          "meta": "2026-12-31 03:36:36"
+        },
+        {
+          "rank": 3,
+          "title": "俄称库尔斯克州遭袭已致18死40伤",
+          "meta": "2026-12-31 03:17:51"
+        },
+        {
+          "rank": 4,
+          "title": "恒指期货夜盘收跌0.74%，报22599点，低水125点。",
+          "meta": "2026-12-31 03:08:26"
+        },
+        {
+          "rank": 5,
+          "title": "美联储会议纪要：所有与会者均支持在12月会议上提高利率",
+          "meta": "2026-12-31 03:03:02"
+        },
+        {
+          "rank": 6,
+          "title": "美联储即将发布会议纪要，纳斯达克100指数指数跌幅扩大至1%，标普跌1%，纳指跌1.2%，半",
+          "meta": "2026-12-31 02:58:33"
+        },
+        {
+          "rank": 7,
+          "title": "开云CEO为称古驰豪客是“疯子”的言论公开道歉 承认自己言辞过火",
+          "meta": "2026-12-31 02:57:42"
+        },
+        {
+          "rank": 8,
+          "title": "欧洲股市连涨九日 有望连续第四年上涨",
+          "meta": "2026-12-31 02:54:33"
+        },
+        {
+          "rank": 9,
+          "title": "以军袭击加沙地带多地致2人死亡10人受伤",
+          "meta": "2026-12-31 02:45:23"
+        },
+        {
+          "rank": 10,
+          "title": "美国再延长古巴东部部分空域飞行限制",
+          "meta": "2026-12-31 02:43:23"
+        },
+        {
+          "rank": 11,
+          "title": "黎巴嫩军方称未在遭以军袭击的车辆上发现武器弹药",
+          "meta": "2026-12-31 02:40:22"
+        },
+        {
+          "rank": 12,
+          "title": "两架美国航空公司飞机穿越古巴领空",
+          "meta": "2026-12-31 02:38:22"
+        },
+        {
+          "rank": 13,
+          "title": "LVMH与爱马仕继承人尼古拉·皮埃什达成和解。",
+          "meta": "2026-12-31 02:37:23"
+        },
+        {
+          "rank": 14,
+          "title": "消息人士称，黑客在入侵谷歌的同时曾试图攻破Anthropic，但未能成功。",
+          "meta": "2026-12-31 02:36:22"
+        },
+        {
+          "rank": 15,
+          "title": "上期所原油期货夜盘收跌3.16%，报549元/桶。沪金主力合约收跌1.26%，报759元/克",
+          "meta": "2026-12-31 02:32:21"
+        },
+        {
+          "rank": 16,
+          "title": "几内亚比绍首批野生水产品启运中国",
+          "meta": "2026-12-31 02:28:12"
+        },
+        {
+          "rank": 17,
+          "title": "布伦特原油期货日内跌3%，报84.6美元/桶。",
+          "meta": "2026-12-31 02:23:13"
+        },
+        {
+          "rank": 18,
+          "title": "马斯克：曾短暂暂停使用Anthropic服务 争端已迅速解决",
+          "meta": "2026-12-31 02:18:00"
+        },
+        {
+          "rank": 19,
+          "title": "美联储周三隔夜逆回购协议（RRP）使用规模为6亿美元。",
+          "meta": "2026-12-31 02:16:35"
+        },
+        {
+          "rank": 20,
+          "title": "据报道，空中客车料将实现2026年交付超过850架飞机的目标。",
+          "meta": "2026-12-31 02:16:16"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:40 CST"
+    },
+    {
+      "key": "cls",
+      "label": "财联社 · 电报",
+      "act": "roll",
+      "at": "2026-12-30T20:05:40.840Z",
+      "rawCount": 20,
+      "count": 20,
+      "ok": true,
+      "asOf": "1798659112",
+      "items": [
+        {
+          "rank": 1,
+          "title": "财联社12月31日电，WTI原油期货结算价为每桶76.36美元，下跌2.57美元，跌幅3.2",
+          "meta": "阅读 1.8万"
+        },
+        {
+          "rank": 2,
+          "title": "俄称库尔斯克州遭袭已致18死40伤",
+          "meta": "阅读 2.2万"
+        },
+        {
+          "rank": 3,
+          "title": "财联社12月31日电，恒指期货夜盘收跌0.74%，报22599点，低水125点。",
+          "meta": "阅读 2.6万"
+        },
+        {
+          "rank": 4,
+          "title": "美联储会议纪要：所有与会者均支持在12月会议上提高利率",
+          "meta": "阅读 3.3万"
+        },
+        {
+          "rank": 5,
+          "title": "财联社12月31日电，标普500指数跌幅扩大至1%。",
+          "meta": "阅读 2.8万"
+        },
+        {
+          "rank": 6,
+          "title": "开云CEO为称古驰豪客是“疯子”的言论公开道歉 承认自己言辞过火",
+          "meta": "阅读 3.7万"
+        },
+        {
+          "rank": 7,
+          "title": "欧洲股市连涨九日 有望连续第四年上涨",
+          "meta": "阅读 3.1万"
+        },
+        {
+          "rank": 8,
+          "title": "以军袭击加沙地带多地致2人死亡10人受伤",
+          "meta": "阅读 4.1万"
+        },
+        {
+          "rank": 9,
+          "title": "美国再延长古巴东部部分空域飞行限制",
+          "meta": "阅读 3.8万"
+        },
+        {
+          "rank": 10,
+          "title": "黎巴嫩军方称未在遭以军袭击的车辆上发现武器弹药",
+          "meta": "阅读 3.5万"
+        },
+        {
+          "rank": 11,
+          "title": "财联社12月31日电，LVMH与爱马仕继承人尼古拉·皮埃什达成和解。",
+          "meta": "阅读 4.5万"
+        },
+        {
+          "rank": 12,
+          "title": "财联社12月31日电，消息人士称，黑客在入侵谷歌的同时曾试图攻破Anthropic，但未能成",
+          "meta": "阅读 4.1万"
+        },
+        {
+          "rank": 13,
+          "title": "两架美国航空公司飞机穿越古巴领空",
+          "meta": "阅读 4.2万"
+        },
+        {
+          "rank": 14,
+          "title": "财联社12月31日电，上期所原油期货夜盘收跌3.16%，报549元/桶。沪金主力合约收跌1.",
+          "meta": "阅读 3.8万"
+        },
+        {
+          "rank": 15,
+          "title": "财联社12月31日电，布伦特原油期货日内跌3%，报84.6美元/桶。",
+          "meta": "阅读 4.9万"
+        },
+        {
+          "rank": 16,
+          "title": "马斯克：曾短暂暂停使用Anthropic服务 双方争端已迅速解决",
+          "meta": "阅读 4.5万"
+        },
+        {
+          "rank": 17,
+          "title": "财联社12月31日电，美联储周三隔夜逆回购协议（RRP）使用规模为6亿美元。",
+          "meta": "阅读 4.9万"
+        },
+        {
+          "rank": 18,
+          "title": "财联社12月31日电，据报道，空中客车料将实现2026年交付超过850架飞机的目标。",
+          "meta": "阅读 4.9万"
+        },
+        {
+          "rank": 19,
+          "title": "财联社12月31日电，美国至1月1日当周石油钻井总数报477口，前值477口。",
+          "meta": "阅读 5.3万"
+        },
+        {
+          "rank": 20,
+          "title": "普京与特朗普就乌克兰、古巴等问题进行电话交谈",
+          "meta": "阅读 5.0万"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:40 CST"
+    },
+    {
+      "key": "hn",
+      "label": "Hacker News · Newest",
+      "act": "newest",
+      "at": "2026-12-30T20:05:41.726Z",
+      "rawCount": 20,
+      "count": 20,
+      "ok": true,
+      "asOf": "2026-12-30T19:58:52Z",
+      "items": [
+        {
+          "rank": 1,
+          "title": "I parse the NBA's injury report PDFs to warn fantasy players",
+          "meta": "points 1 · 评论 0",
+          "url": "https://courtriskradar.com/"
+        },
+        {
+          "rank": 2,
+          "title": "Show HN: BloodyPDF v0.3.0 is officially live",
+          "meta": "points 1 · 评论 0",
+          "url": "https://github.com/warp143-cyber/bloodypdf"
+        },
+        {
+          "rank": 3,
+          "title": "Advanced BioProcess Development Unit Virtual Tour",
+          "meta": "points 1 · 评论 1",
+          "url": "https://my.matterport.com/show/?m=ZXdmvHefRHj"
+        },
+        {
+          "rank": 4,
+          "title": "Pentagon warns China is gearing up for Taiwan",
+          "meta": "points 1 · 评论 0",
+          "url": "https://www.politico.com/news/2026/12/30/pentagon-warns-china-is-gearing-up-for-taiwan-01230603"
+        },
+        {
+          "rank": 5,
+          "title": "The Almanack of Paul Graham",
+          "meta": "points 3 · 评论 1",
+          "url": "https://drive.google.com/file/d/1HRgpRso4GDLOXdT933V1mAFjgkEerZL-/view?usp=drivesdk"
+        },
+        {
+          "rank": 6,
+          "title": "Show HN: Software Factory as Agent via OS",
+          "meta": "points 10 · 评论 0",
+          "url": "https://news.ycombinator.com/item?id=51123482"
+        },
+        {
+          "rank": 7,
+          "title": "Ask HN: DeepSeek v4.1 Flash 1214 ate through my monthly",
+          "meta": "points 2 · 评论 0",
+          "url": "https://news.ycombinator.com/item?id=51123478"
+        },
+        {
+          "rank": 8,
+          "title": "Show HN: Karon – Read-only runtime SBoM, CVE and EOL inventory (<10 MiB binary)",
+          "meta": "points 1 · 评论 0",
+          "url": "https://github.com/karon-sh/karon"
+        },
+        {
+          "rank": 9,
+          "title": "Nvidia inspector \"paid off\" in $2.5B Super Micro China chip scheme, suit claims",
+          "meta": "points 1 · 评论 0",
+          "url": "https://www.cbsnews.com/news/smugglers-nvidia-scheme-china-chips-lawsuit/"
+        },
+        {
+          "rank": 10,
+          "title": "Show HN: WhisperDesk – Offline browser Whisper audio transcriber (WebGPU/WASM)",
+          "meta": "points 1 · 评论 0",
+          "url": "https://whisperdesk-five.vercel.app"
+        },
+        {
+          "rank": 11,
+          "title": "A Database Written in Blood",
+          "meta": "points 1 · 评论 0",
+          "url": "https://clickhouse.com/blog/a-database-written-in-blood"
+        },
+        {
+          "rank": 12,
+          "title": "Spool: Messaging for AI agent swarms in Rust and Python",
+          "meta": "points 1 · 评论 0",
+          "url": "https://github.com/matt-quant-heads-io/spool"
+        },
+        {
+          "rank": 13,
+          "title": "Terminal Graphics Kit",
+          "meta": "points 2 · 评论 1",
+          "url": "https://www.tgk.dev/"
+        },
+        {
+          "rank": 14,
+          "title": "Post-Millennium Problem 6",
+          "meta": "points 2 · 评论 0",
+          "url": "https://johncarlosbaez.wordpress.com/2026/12/30/post-millennium-problem-6/"
+        },
+        {
+          "rank": 15,
+          "title": "Google's AI Code Stolen over Christmas",
+          "meta": "points 2 · 评论 2",
+          "url": "https://text.npr.org/nx-s1-6096162"
+        },
+        {
+          "rank": 16,
+          "title": "Great Bell of Dhammazedi",
+          "meta": "points 1 · 评论 0",
+          "url": "https://en.wikipedia.org/wiki/Great_Bell_of_Dhammazedi"
+        },
+        {
+          "rank": 17,
+          "title": "China revives EV subsidies of nearly $2k and cuts off gas cars",
+          "meta": "points 1 · 评论 1",
+          "url": "https://electrek.co/2026/12/30/china-ev-subsidies-2027-gas-cars-cut-off/"
+        },
+        {
+          "rank": 18,
+          "title": "A field guide to worlds made with AI",
+          "meta": "points 1 · 评论 1",
+          "url": "https://generativeworldbuilders.com/"
+        },
+        {
+          "rank": 19,
+          "title": "AI is going to kill us all",
+          "meta": "points 4 · 评论 1",
+          "url": "https://news.ycombinator.com/item?id=51123267"
+        },
+        {
+          "rank": 20,
+          "title": "Me bench Caveman. Good say, small save",
+          "meta": "points 1 · 评论 0",
+          "url": "https://quesma.com/blog/does-caveman-make-ai-coding-cheaper/"
+        }
+      ],
+      "fetchedAt": "2026-12-31 04:05:41 CST"
+    },
+    {
+      "key": "x_world",
+      "label": "X · 趋势 · 全球",
+      "act": "trends",
+      "at": "2026-12-30T20:05:51.356Z",
+      "ok": false,
+      "error": "Command failed: ssh -o BatchMode=yes syne TOK='AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF",
+      "items": [],
+      "fetchedAt": "2026-12-31 04:05:51 CST"
+    },
+    {
+      "key": "x_us",
+      "label": "X · 趋势 · 美国",
+      "act": "trends",
+      "at": "2026-12-30T20:06:00.405Z",
+      "ok": false,
+      "error": "Command failed: ssh -o BatchMode=yes syne TOK='AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF",
+      "items": [],
+      "fetchedAt": "2026-12-31 04:06:00 CST"
+    },
+    {
+      "key": "x_jp",
+      "label": "X · 趋势 · 日本",
+      "act": "trends",
+      "at": "2026-12-30T20:06:09.499Z",
+      "ok": false,
+      "error": "Command failed: ssh -o BatchMode=yes syne TOK='AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF",
+      "items": [],
+      "fetchedAt": "2026-12-31 04:06:09 CST"
+    }
+  ],
+  "diff": {
+    "from": "2026-12-30-1511.json",
+    "to": "2026-12-31-0406.json",
+    "platforms": {
+      "tgb": {
+        "added": [],
+        "dropped": [],
+        "up": [],
+        "down": []
+      },
+      "ths": {
+        "added": [
+          "龙蟠科技 603906",
+          "贵州茅台 600519",
+          "电科数字 600850",
+          "太极股份 002368",
+          "中新赛克 002912",
+          "中安科 600654",
+          "时代万恒 600241",
+          "中国长城 000066"
+        ],
+        "dropped": [
+          "英洛华 000795",
+          "格尔软件 603232",
+          "恒宝股份 002104",
+          "兰石重装 603169",
+          "秦川机床 000837",
+          "海能达 002583",
+          "安妮股份 002235",
+          "国光电器 002045"
+        ],
+        "up": [
+          {
+            "title": "九阳股份 002242",
+            "from": 12,
+            "to": 4
+          }
+        ],
+        "down": [
+          {
+            "title": "西安饮食 000721",
+            "from": 4,
+            "to": 16
+          },
+          {
+            "title": "三六零 601360",
+            "from": 6,
+            "to": 17
+          },
+          {
+            "title": "东信和平 002017",
+            "from": 11,
+            "to": 19
+          }
+        ]
+      },
+      "xueqiu": {
+        "added": [],
+        "dropped": [
+          "贵州茅台 SH600519",
+          "MINIMAX-W 00100",
+          "宇信科技 SZ300674",
+          "宁德时代 SZ300750",
+          "中际旭创 SZ300308",
+          "峨眉山A SZ000888",
+          "比亚迪 SZ002594",
+          "深演智能 02723",
+          "天融信 SZ002212",
+          "启明星辰 SZ002439"
+        ],
+        "up": [],
+        "down": []
+      },
+      "em_hot": {
+        "added": [
+          "电科数字 SH600850",
+          "章源钨业 SZ002378",
+          "石大胜华 SH603026",
+          "中安科 SH600654",
+          "恩捷股份 SZ002812",
+          "中新赛克 SZ002912",
+          "中铝国际 SH601068",
+          "中国海诚 SZ002116",
+          "盛龙股份 SZ001257",
+          "鼎胜新材 SH603876"
+        ],
+        "dropped": [
+          "西安饮食 SZ000721",
+          "英洛华 SZ000795",
+          "兰石重装 SH603169",
+          "秦川机床 SZ000837",
+          "贵州茅台 SH600519",
+          "峨眉山Ａ SZ000888",
+          "中国长城 SZ000066",
+          "宁德时代 SZ300750",
+          "二六三 SZ002467",
+          "电科网安 SZ002268"
+        ],
+        "up": [
+          {
+            "title": "龙蟠科技 SH603906",
+            "from": 7,
+            "to": 2
+          },
+          {
+            "title": "榕基软件 SZ002474",
+            "from": 15,
+            "to": 3
+          },
+          {
+            "title": "吉大正元 SZ003029",
+            "from": 11,
+            "to": 4
+          }
+        ],
+        "down": [
+          {
+            "title": "三六零 SH601360",
+            "from": 3,
+            "to": 9
+          },
+          {
+            "title": "盛和资源 SH600392",
+            "from": 5,
+            "to": 13
+          },
+          {
+            "title": "东方海洋 SZ002086",
+            "from": 10,
+            "to": 19
+          }
+        ]
+      },
+      "weibo": {
+        "added": [
+          "现在就出发",
+          "#美顺与长生作者没等到开播#",
+          "#2027年这些新规将影响你我#",
+          "跨晚上京东抽大奖买同款看独家直播",
+          "#这种后背痛不是肩周炎是心梗#",
+          "#科技巨头承认破坏性扫描纸质书训练AI#",
+          "董子健评论区现状",
+          "跨年看林冲痛快清算拿下大结果",
+          "#蒙淇淇为孙怡发声#",
+          "#许晴快58岁了#"
+        ],
+        "dropped": [
+          "#多国提醒民众备现金#",
+          "中美日韩APP下载量排名变化",
+          "#流动中国添活力#",
+          "#沈腾贾冰早就提醒金晨祸从口出#",
+          "#国补取消后的第一波新机#",
+          "#李嘉格与男友领证#",
+          "喵娲娲能安排下我的年终奖吗",
+          "#詹姆斯因浓眉拒绝勇士#",
+          "纯稚ID被改成陈礼根张庆波",
+          "央视跨年阵容官宣"
+        ],
+        "up": [],
+        "down": []
+      },
+      "weibo_fin": {
+        "added": [
+          "#越来越多攻击者尝试入侵银行系统#",
+          "#金价700多专柜1000多的原因#"
+        ],
+        "dropped": [
+          "#黄金保值神话破灭#",
+          "#有银行紧急通知拔U盾#",
+          "黄金"
+        ],
+        "up": [],
+        "down": []
+      },
+      "douyin": {
+        "added": [
+          "总书记@所有人",
+          "总台央视跨年晚会来了",
+          "中方在安理会上驳斥美方造谣抹黑",
+          "明年“国补”继续",
+          "展示我的跨年穿搭",
+          "听永乐大钟108响迎新年",
+          "2027KPL春季赛开战",
+          "原来跨年许愿真的有用",
+          "湖南耒阳供水注入有害物质系谣言",
+          "再见2026你好2027"
+        ],
+        "dropped": [
+          "大国外交 机遇清单",
+          "明年哪些消费能享“国补”",
+          "小蛋糕才是糕手跨年硬通货",
+          "湖人主场大胜火箭",
+          "2026不扫兴2027更尽兴",
+          "AI诗人演唱会你听过吗",
+          "大使看中国山海共赴约",
+          "火影创作者年会太有活了",
+          "广西交规原来有这么多惩罚方式",
+          "“宁波地铁发生爆炸”系谣言"
+        ],
+        "up": [
+          {
+            "title": "后来就2027了",
+            "from": 17,
+            "to": 5
+          }
+        ],
+        "down": [
+          {
+            "title": "浓眉加盟勇士",
+            "from": 3,
+            "to": 9
+          },
+          {
+            "title": "追梦结束14年勇士生涯",
+            "from": 2,
+            "to": 10
+          },
+          {
+            "title": "年末将至请健康请幸福请顺利",
+            "from": 8,
+            "to": 13
+          }
+        ]
+      },
+      "douyin_fin": {
+        "added": [],
+        "dropped": [
+          "明年哪些消费能享“国补”"
+        ],
+        "up": [],
+        "down": []
+      },
+      "bilibili": {
+        "added": [
+          "总统、总理斗法，“公民团”扬言火烧国会！《北洋时代15》",
+          "《原神》特别EP -「雪落」MV",
+          "地图上显示倒闭的希望小学，还有24个学生和一个“不靠谱”的校长",
+          "一口气看完貔柴解说的《人民的名义》（这一口气其实也不短）",
+          "在你首页上躺一会",
+          "悬疑神剧，高分完结！两季剧情无缝衔接，10年伏笔回收续写！韩剧《信号》续作《第二个信号》第四期",
+          "《假如你是一个成纤维细胞》主人手一痒抠下痂，你又白干了？",
+          "春晚小品《美队与钢铁侠》-复联5 加长篇",
+          "细品一下最近的评论区，完全绷不住",
+          "来感受王勃笔下的滕王阁"
+        ],
+        "dropped": [
+          "假如孔乙己是2026年的程序员",
+          "许飞到底被围剿了么？许飞的命不是命么？今天分析一下谣言传播模型！【互联网破案-4】",
+          "马戛尔尼·访华：乾隆无知，错过工业革命？【乾隆往事】",
+          "【巫师】中国企业，今年谁最赚，谁最亏，谁最抽象？",
+          "十年神作，两季封神！一口气十小时看完《信号》1-2季，爆肝12万字横跨一年！殿堂级悬疑巨作，每一秒都在反转！",
+          "中式家长逼疯浙大教授？扭曲中式恐怖致命节奏说唱，教授幸福者退让了【中国新说唱4】",
+          "流氓终成台湾王晶 黑帮逼死一代笑星【中国娱乐·台湾篇02】",
+          "一个人去沈阳搓澡，再战洗浴文化～",
+          "假如四大名著买了合订本是一种什么体验",
+          "这段前奏,能让多少人在同一秒开口?《爱爱爱》20周年纪念视频丨HOPICO"
+        ],
+        "up": [],
+        "down": [
+          {
+            "title": "2026,你会如何描述这一年？",
+            "from": 5,
+            "to": 10
+          },
+          {
+            "title": "【苏星河】一个国产软件里，究竟塞了多少功能？",
+            "from": 6,
+            "to": 15
+          },
+          {
+            "title": "Молчание",
+            "from": 15,
+            "to": 20
+          }
+        ]
+      },
+      "bilibili_fin": {
+        "added": [],
+        "dropped": [],
+        "up": [],
+        "down": []
+      },
+      "em": {
+        "added": [
+          "A股2026 告别极致分化 结构归于均衡",
+          "WTI原油期货结算价为每桶76.36美元，下跌2.57美元，跌幅3.26%。",
+          "俄称库尔斯克州遭袭已致18死40伤",
+          "恒指期货夜盘收跌0.74%，报22599点，低水125点。",
+          "美联储会议纪要：所有与会者均支持在12月会议上提高利率",
+          "美联储即将发布会议纪要，纳斯达克100指数指数跌幅扩大至1%，标普跌1%，纳指跌1.2%，半",
+          "开云CEO为称古驰豪客是“疯子”的言论公开道歉 承认自己言辞过火",
+          "欧洲股市连涨九日 有望连续第四年上涨",
+          "以军袭击加沙地带多地致2人死亡10人受伤",
+          "美国再延长古巴东部部分空域飞行限制"
+        ],
+        "dropped": [
+          "今年以来公募分红超1900亿元",
+          "土耳其放宽对冲基金对个股的投资限制",
+          "机构：工业需求稳定成长 预计2031年红外线感测市场规模将达21.97亿美元",
+          "冰岛总理弗罗斯塔多蒂尔将访华",
+          "国家知识产权局完善配套规则 保障新商标法顺利实施",
+          "ETF两市成交额4462.27亿 较上一交易日减少163.99亿",
+          "市场监管总局开展信用监管数据回流试点 助力优化营商环境",
+          "收盘播报",
+          "英国12月Nationwide房价指数环比下降0.4%",
+          "国内商品期货收盘，主力合约多数下跌。跌幅方面，LPG、甲醇跌超4%，聚丙烯、聚乙烯、原油、沪"
+        ],
+        "up": [],
+        "down": []
+      },
+      "cls": {
+        "added": [
+          "财联社12月31日电，WTI原油期货结算价为每桶76.36美元，下跌2.57美元，跌幅3.2",
+          "俄称库尔斯克州遭袭已致18死40伤",
+          "财联社12月31日电，恒指期货夜盘收跌0.74%，报22599点，低水125点。",
+          "美联储会议纪要：所有与会者均支持在12月会议上提高利率",
+          "财联社12月31日电，标普500指数跌幅扩大至1%。",
+          "开云CEO为称古驰豪客是“疯子”的言论公开道歉 承认自己言辞过火",
+          "欧洲股市连涨九日 有望连续第四年上涨",
+          "以军袭击加沙地带多地致2人死亡10人受伤",
+          "美国再延长古巴东部部分空域飞行限制",
+          "黎巴嫩军方称未在遭以军袭击的车辆上发现武器弹药"
+        ],
+        "dropped": [
+          "土耳其放宽对冲基金对个股的投资限制",
+          "财联社12月30日电，中国台湾今日股市交易呈现外资净卖超164.4亿元新台币。",
+          "今年以来公募分红超1900亿元",
+          "机构：工业需求稳定成长 预计2031年红外线感测市场规模将达21.97亿美元",
+          "ETF收盘：锂电池ETF工银领涨3.49% 机器人ETF鹏华领跌4.05%",
+          "冰岛总理弗罗斯塔多蒂尔将访华",
+          "国家知识产权局完善配套规则 保障新商标法顺利实施",
+          "ETF两市成交额4462.27亿 同比减少163.99亿",
+          "收评：创业板指冲高回落跌0.19% 全市场超4100只个股下挫",
+          "市场监管总局开展信用监管数据回流试点 助力优化营商环境"
+        ],
+        "up": [],
+        "down": []
+      },
+      "hn": {
+        "added": [
+          "I parse the NBA's injury report PDFs to warn fantasy players",
+          "Show HN: BloodyPDF v0.3.0 is officially live",
+          "Advanced BioProcess Development Unit Virtual Tour",
+          "Pentagon warns China is gearing up for Taiwan",
+          "The Almanack of Paul Graham",
+          "Show HN: Software Factory as Agent via OS",
+          "Ask HN: DeepSeek v4.1 Flash 1214 ate through my monthly",
+          "Show HN: Karon – Read-only runtime SBoM, CVE and EOL inventory (<10 MiB binary)",
+          "Nvidia inspector \"paid off\" in $2.5B Super Micro China chip scheme, suit claims",
+          "Show HN: WhisperDesk – Offline browser Whisper audio transcriber (WebGPU/WASM)"
+        ],
+        "dropped": [
+          "Production Guardrails from Shipping AI Video Adapters to Open-Source Editors",
+          "Who else misses The Grove – Fillmore?",
+          "Organizing Intelligence",
+          "Negative Text Feedback Loops",
+          "Join this project submission based vibecoders association and view creativity",
+          "Job Losses, Cyber Chaos, and 100K Robots – Are we ready for it",
+          "Developer",
+          "Understanding RL through one trajectory",
+          "Show HN: Apricus – A Browser Engine from Scratch",
+          "Meta's Billion-Dollar Push to Gobble Up the Books"
+        ],
+        "up": [],
+        "down": []
+      },
+      "x_world": {
+        "added": [],
+        "dropped": [],
+        "up": [],
+        "down": []
+      },
+      "x_us": {
+        "added": [],
+        "dropped": [],
+        "up": [],
+        "down": []
+      },
+      "x_jp": {
+        "added": [],
+        "dropped": [],
+        "up": [],
+        "down": []
+      }
+    }
+  }
+}
