@@ -2,6 +2,7 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Preaching to the Choir: Audience Curation and Controversial Sharing on Digital Platforms](2026-12/daily-038-2026-12-30-2612.49055.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Opinion-conviction decoupling explains late-campaign electoral swings and how socio-technical counter-strategies neutralize them](2026-12/daily-037-2026-12-25-2612.42423.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Bursty dynamics reveal hidden coordination without observable links](2026-12/daily-036-2026-12-26-2612.42775.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Beyond Hybrid TLS: Fail-Closed Post-Quantum Tunnels to Web Sites from an Unmodified Browser](2026-12/daily-035-2026-12-26-2612.42945.%E5%8E%9F%E6%96%87.md) |

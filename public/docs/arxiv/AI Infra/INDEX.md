@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [ACE-SL: Analog Computing Empowered Split Learning For Wireless Edge Intelligence](2026-12/daily-136-2026-12-30-2612.48300.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Closing the OR-Library instances of the 0-1 Multidimensional Knapsack Problem with 30 constraints and 250 variables by parallel resolution search](2026-12/daily-135-2026-12-30-2612.48590.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System](2026-12/daily-134-2026-12-30-2612.48596.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Fully asynchronous simulation of sparse spiking networks](2026-12/daily-133-2026-12-30-2612.48624.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Beyond Raw Simulation FPS: Durable Multi-Solver Physics-State Production on Multi-GPU Nodes](2026-12/daily-132-2026-12-30-2612.48625.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [AIGENT: AI Governance Enforcement via Non-Invasive Classification of Machine Learning Workloads](2026-12/daily-131-2026-12-30-2612.48724.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs](2026-12/daily-130-2026-12-30-2612.48743.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme](2026-12/daily-129-2026-12-30-2612.49098.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [DistriMend: LLM Agents for Runtime Repair of Distributed Computing Services in Orbit](2026-12/daily-128-2026-12-29-2612.46481.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Tandem: A Unified-Memory Dual-Engine Inference System for MiniMax-H3-Image on AMD Ryzen AI MAX+ 395](2026-12/daily-127-2026-12-29-2612.46549.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Read Once, Loop Many: Fast Long-Context Decoding for Looped Language Models](2026-12/daily-126-2026-12-29-2612.46794.%E5%8E%9F%E6%96%87.md) |

@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [LOOM: A General-Purpose Data System Design for Pushing Verifiable Environments to the Capability Frontier](2026-12/daily-136-2026-12-30-2612.48987.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Recalibrated Routing for LLM Judges: Optimizing Classification Metrics On A Budget](2026-12/daily-135-2026-12-30-2612.49041.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions](2026-12/daily-134-2026-12-30-2612.49042.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench](2026-12/daily-133-2026-12-30-2612.49047.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [How Many Answers Should We Retry: The Limits of Re-optimization after Conformal Calibration](2026-12/daily-132-2026-12-30-2612.49050.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation](2026-12/daily-131-2026-12-30-2612.49083.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs](2026-12/daily-130-2026-12-30-2612.49102.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks](2026-12/daily-129-2026-12-30-2612.49141.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker](2026-12/daily-128-2026-12-29-2612.47046.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Discovering Efficient Formulas from Code World Models](2026-12/daily-127-2026-12-29-2612.47064.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Rethinking Evaluation Awareness in LLMs: What are we Measuring?](2026-12/daily-126-2026-12-29-2612.47083.%E5%8E%9F%E6%96%87.md) |
