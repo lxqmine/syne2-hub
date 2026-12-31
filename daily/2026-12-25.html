@@ -103,5 +103,5 @@ curl -s -m 5 http://127.0.0.1:4321/api/v1/sentiment/cycle
 node tools/report/verify.mjs 2026-12-25
 </code></pre>
 <p>注：<code>calc.py</code> 输出 <code>.tmp/report1225/calc.json</code>（legu、涨停池、债券、指数日线、货币供应、PE）；<code>intraday-flow.mjs</code> 走同花顺回落口径；情绪接口 500 是今日实况。以上五条命令的读数口径分别是：idx.mjs 走腾讯行情快照；calc.py 走 akshare（新浪日线索、legu、涨停池、债券、货币供应、PE），写 <code>.tmp/report1225/calc.json</code>；intraday-flow.mjs 走同花顺行业即时净额，东财限流时自动回落。若东财限流解除，主力四档可以用 <code>node tools/report/fetch.mjs --date 2026-12-25 --out .tmp/report1225/facts.json</code> 重取，那时三套资金口径就能互相校验。</p>
-<footer>自动生成 · syne2 · 2026-12-30</footer>
+<footer>自动生成 · syne2 · 2026-12-31</footer>
 </div></body></html>
