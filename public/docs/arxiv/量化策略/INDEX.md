@@ -2,6 +2,9 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [The Cost of Waiting When Mean Reversion Fails to Pay What Investors Capture after Execution and Costs](2026-12/daily-017-2026-12-30-2612.49486.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Priority Fees and Hedge Design in Cross-Venue Arbitrage between Centralized and Decentralized Exchanges](2026-12/daily-016-2026-12-31-2612.50312.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Optimal Execution Games with Power-Law Transient Impact](2026-12/daily-015-2026-12-31-2612.50826.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [PropAMMs: Liquidity Innovation and the Reincarnation of the Sandwich Attack](2026-12/daily-014-2026-12-29-2612.46032.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [TickSSM 4: Bounded-Drive Oscillatory State Space Models for Full Limit Order Book Microstructure Forecasting](2026-12/daily-013-2026-12-29-2612.47039.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [State-Conditional Trading Behavior Across Onchain Execution Identities](2026-12/daily-012-2026-12-25-2612.41768.%E5%8E%9F%E6%96%87.md) |

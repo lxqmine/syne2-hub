@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [Understanding the Principles and Techniques of Efficient LLM Inference](2026-12/daily-144-2026-12-31-2612.51084.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts](2026-12/daily-143-2026-12-31-2612.51092.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory](2026-12/daily-142-2026-12-31-2612.51103.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading](2026-12/daily-141-2026-12-31-2612.51113.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning](2026-12/daily-140-2026-12-31-2612.51117.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models](2026-12/daily-139-2026-12-31-2612.51122.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning](2026-12/daily-138-2026-12-31-2612.51130.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior](2026-12/daily-137-2026-12-31-2612.51184.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [LOOM: A General-Purpose Data System Design for Pushing Verifiable Environments to the Capability Frontier](2026-12/daily-136-2026-12-30-2612.48987.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Recalibrated Routing for LLM Judges: Optimizing Classification Metrics On A Budget](2026-12/daily-135-2026-12-30-2612.49041.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions](2026-12/daily-134-2026-12-30-2612.49042.%E5%8E%9F%E6%96%87.md) |

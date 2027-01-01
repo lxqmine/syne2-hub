@@ -2,6 +2,14 @@
 
 | 日期 | 论文 |
 |---|---|
+| 2026-12/da | [XTwin: A Zero-Middleware Governance and Reliability Microkernel for Always-On LLM Agents](2026-12/daily-144-2026-12-31-2612.50241.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving](2026-12/daily-143-2026-12-31-2612.50314.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [The Quality Cost of Training Temporal Node Embeddings Without Cross-Shard Communication](2026-12/daily-142-2026-12-31-2612.50335.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Fast Tokens, Slow Agents: Diagnosing and Eliminating Harness Bottlenecks in Visual-Feedback Coding Agents](2026-12/daily-141-2026-12-31-2612.50341.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs](2026-12/daily-140-2026-12-31-2612.50342.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Paper In, Proof Out: Near-Automatic Verification of Distributed Systems Proofs](2026-12/daily-139-2026-12-31-2612.50512.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Global Connectivity in Implicit Graphs via Independent Local Computations: The Gaussian Moat Problem at Trillion-Prime Scale](2026-12/daily-138-2026-12-31-2612.50591.%E5%8E%9F%E6%96%87.md) |
+| 2026-12/da | [Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving](2026-12/daily-137-2026-12-31-2612.50965.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [ACE-SL: Analog Computing Empowered Split Learning For Wireless Edge Intelligence](2026-12/daily-136-2026-12-30-2612.48300.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Closing the OR-Library instances of the 0-1 Multidimensional Knapsack Problem with 30 constraints and 250 variables by parallel resolution search](2026-12/daily-135-2026-12-30-2612.48590.%E5%8E%9F%E6%96%87.md) |
 | 2026-12/da | [Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System](2026-12/daily-134-2026-12-30-2612.48596.%E5%8E%9F%E6%96%87.md) |
