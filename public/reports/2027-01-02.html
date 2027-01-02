@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027-01-02 每日机理报告</title>
+<style>
+/* 公文版式（GB/T 9704-2012《党政机关公文格式》）
+   字号一律用 pt，跟 Word 里的「号」对得上：
+     标题      二号（22pt）小标宋
+     正文      三号（16pt）仿宋，行距 28pt，首行缩进 2 字
+     一级标题  三号黑体；二级标题 三号楷体；三级标题 三号仿宋加粗
+     表格/代码 小四（12pt）
+   版心 156mm × 225mm，上边距 37mm、左边距 28mm。 */
+
+:root {
+  --ink: #000;
+  --body: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #b8b8b8;
+  --body-size: 16pt;
+  --body-lh: 26pt;
+  --track: 0;
+  --title-size: 22pt;
+  --small: 12pt;
+  --kai: KaiTi, "楷体", "KaiTi_GB2312", STKaiti, serif;
+  --fang: FangSong, "仿宋", "FangSong_GB2312", STFangsong, serif;
+  --hei: SimHei, "黑体", "Microsoft YaHei", sans-serif;
+  --song: STZhongsong, "华文中宋", "方正小标宋简体", SimSun, "宋体", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--body);
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  letter-spacing: var(--track);
+}
+
+/* 紧凑开关：加 .loose 回到标准 28 磅行距、零字距 */
+body.loose {
+  --body-lh: 28pt;
+  --track: 0;
+}
+
+/* ── 工作档（body.work）：一级标题小三 15pt、二级四号 14pt、正文小四 12pt、行距 20pt ── */
+body.work {
+  --body-size: 13pt;
+  --body-lh: 23pt;
+  --title-size: 20pt;
+  --track: 0.01em;
+}
+
+body.work h1.doctitle {
+  line-height: 28pt;
+  margin: 14pt 0 4pt;
+}
+
+body.work article h2 {
+  font-family: var(--hei);
+  font-size: 16pt;
+  line-height: 24pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h3 {
+  font-family: var(--kai);
+  font-size: 14.5pt;
+  line-height: 22pt;
+  margin: 10pt 0 0;
+}
+
+body.work article h4 {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  font-weight: 700;
+  margin: 10pt 0 0;
+}
+
+body.work article table.md {
+  font-size: 11.5pt;
+  line-height: 18pt;
+}
+
+body.work .abstract .label,
+body.work .abstract .abs-body {
+  font-size: 13pt;
+  line-height: 23pt;
+}
+
+/* ── IH 档（body.ih）：照 IH.docx 的实测参数
+   纸 A4 210×297；页边距 上下 25.4mm、左右 31.75mm（版心 146.5mm）
+   字体 等线；正文 10.5pt（五号）；行距按文档网格 15.6pt；字距 0（kern 2pt 是开 kerning 不是紧缩）
+   标题 12pt（小四）加粗、左对齐；正文左对齐、无首行缩进；段间靠一个空行（15.6pt）
+   表格 10.5pt 细线；强调用加粗（原文件里红 FF0000 / 蓝 0070C0 加粗）── */
+body.ih {
+  --body-size: 10.5pt;
+  --body-lh: 15.6pt;
+  --title-size: 18pt;
+  --small: 10.5pt;
+  --track: 0;
+  --deng: "等线", DengXian, "Microsoft YaHei", sans-serif;
+  font-family: var(--deng);
+}
+
+/* 段间 8pt、标题前后分开给，行距仍是网格的 15.6pt */
+body.ih.ih-gap article p,
+body.ih.ih-gap article ul,
+body.ih.ih-gap article ol { margin: 0 0 8pt; }
+
+body.ih .page { width: 146.5mm; }
+
+body.ih h1.doctitle {
+  font-family: "Times New Roman", var(--deng);
+  font-size: 18pt;
+  line-height: 26pt;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0;
+  margin: 0 0 12pt;
+}
+
+body.ih .byline,
+body.ih .docno { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article h2 {
+  font-family: var(--deng);
+  font-size: 12pt;
+  line-height: 18pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 12pt 0 4pt;
+}
+
+body.ih article h3 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 8pt 0 2pt;
+}
+
+body.ih article h4 {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  font-weight: 700;
+  text-indent: 0;
+  margin: 6pt 0 2pt;
+}
+
+body.ih article p {
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  text-indent: 0;
+  text-align: left;
+}
+
+body.ih article ul,
+body.ih article ol { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; }
+
+body.ih article table.md {
+  width: 100%;
+  table-layout: fixed;
+  font-family: var(--deng);
+  font-size: 10.5pt;
+  line-height: 15.6pt;
+  border: 1px solid #000;
+}
+
+body.ih article table.md th,
+body.ih article table.md td { border: 1px solid #000; padding: 2pt 4pt; text-align: left; }
+
+body.ih article pre,
+body.ih article .codeblock pre { font-size: 10pt; line-height: 14pt; }
+
+body.ih .abstract { border: 0; padding: 0; margin: 0 0 15.6pt; }
+body.ih .abstract .label { font-family: var(--deng); font-size: 10.5pt; font-weight: 700; letter-spacing: 0; }
+body.ih .abstract .abs-body { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+body.ih ul.kpi { font-family: var(--deng); font-size: 10.5pt; line-height: 15.6pt; text-indent: 0; }
+
+/* 版心：156mm 宽，模拟 A4 去掉左右边距 */
+.page {
+  width: 156mm;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+/* ── 抬头 ─────────────────────────────── */
+.masthead { margin: 0 0 8pt; }
+
+.masthead .organ {
+  font-family: var(--hei);
+  font-size: var(--small);
+  line-height: 20pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+}
+
+.docno {
+  display: flex;
+  justify-content: space-between;
+  gap: 12pt;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  margin-top: 2pt;
+}
+
+h1.doctitle {
+  font-family: var(--song);
+  font-size: var(--title-size);
+  line-height: 34pt;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+  margin: 18pt 0 6pt;
+  letter-spacing: 0.5pt;
+}
+
+.byline {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 20pt;
+  color: var(--muted);
+  text-align: center;
+  margin: 0 0 22pt;
+}
+
+/* ── 内容提要（非公文元素，按公文语感写成纯文本） ── */
+.abstract {
+  margin: 0 0 14pt;
+  padding: 0;
+  border: 0;
+}
+
+.abstract .label {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--ink);
+  margin: 0;
+  text-indent: 2em;
+}
+
+.abstract .abs-body {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+.abstract .abs-body p { margin: 0; }
+
+ul.kpi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18pt;
+  list-style: none;
+  margin: 6pt 0 0;
+  padding: 0 0 0 2em;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 20pt;
+  color: var(--muted);
+}
+
+ul.kpi li { display: flex; gap: 4pt; }
+
+ul.kpi li strong {
+  font-weight: 400;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 导航（只在屏幕上出现，打印隐藏） ── */
+nav.tabs {
+  display: flex;
+  gap: 16pt;
+  margin: 0 0 16pt;
+  padding: 0 0 6pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.tabs button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--fang);
+  font-size: 11pt;
+  line-height: 18pt;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+nav.tabs button:hover { color: var(--body); }
+
+nav.tabs button[aria-selected="true"],
+nav.tabs button.on { color: var(--ink); }
+
+/* ── 正文 ─────────────────────────────── */
+main { display: block; }
+
+article h2 {
+  font-family: var(--hei);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 0;
+}
+
+article h3 {
+  font-family: var(--kai);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article h4 {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 10pt 0 0;
+  text-indent: 2em;
+}
+
+article p {
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  margin: 0;
+  text-indent: 2em;
+  text-align: left;
+}
+
+article ul, article ol {
+  margin: 0;
+  padding: 0 0 0 2em;
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+}
+
+article li {
+  margin: 0;
+  text-indent: 0;
+  text-align: left;
+}
+
+article blockquote {
+  margin: 0;
+  padding: 0 0 0 2em;
+  border: 0;
+  background: none;
+  font-family: var(--kai);
+  color: var(--body);
+}
+
+article blockquote p { text-indent: 0; }
+
+article code {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.9em;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+
+.codeblock {
+  margin: 4pt 0 6pt;
+  padding: 0 0 0 10pt;
+  border-left: 2px solid var(--rule);
+  background: none;
+}
+
+.codeblock .codelang {
+  display: block;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 9pt;
+  line-height: 16pt;
+  letter-spacing: 1pt;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+article .codeblock pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+}
+
+article .codeblock code {
+  display: block;
+  font-size: 10.5pt;
+  line-height: 17pt;
+  color: #333;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── 表格 ─────────────────────────────── */
+article table.md {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 4pt 0 8pt;
+  font-family: var(--fang);
+  font-size: var(--small);
+  line-height: 18pt;
+}
+
+article table.md th,
+article table.md td {
+  border: 1px solid var(--rule);
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+  color: var(--body);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+article table.md th {
+  font-family: var(--hei);
+  background: #f2f2f2;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* 跨页时表头重复 */
+article table.md thead { display: table-header-group; }
+article table.md tr { page-break-inside: avoid; }
+
+article table.md td.num,
+article table.md th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 时间轴 ───────────────────────────── */
+.tl {
+  margin: 6pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 0 10pt;
+  margin: 0;
+}
+
+.tl-time {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 11pt;
+  line-height: 26pt;
+  color: var(--muted);
+}
+
+.tl-text {
+  font-family: var(--fang);
+  font-size: 14pt;
+  line-height: 26pt;
+  color: var(--body);
+  text-indent: 0;
+}
+
+/* ── 落款 ─────────────────────────────── */
+.signoff {
+  margin: 32pt 0 0;
+  text-align: right;
+  font-family: var(--fang);
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  color: var(--body);
+  padding-right: 4em;
+}
+
+.signoff span { display: block; }
+
+footer.colophon {
+  margin: 18pt 0 0;
+  font-family: var(--fang);
+  font-size: 10.5pt;
+  line-height: 18pt;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer.colophon p { margin: 0; text-indent: 0; }
+
+.empty {
+  font-family: var(--fang);
+  font-size: 12pt;
+  line-height: 24pt;
+  color: var(--muted);
+  margin: 4pt 0;
+  text-indent: 2em;
+}
+
+/* ── 打印：A4，版心 156×225mm ─────────── */
+@media print {
+  @page { size: A4; margin: 37mm 28mm 35mm 26mm; }
+  .page { width: auto; max-width: none; padding: 0; }
+  nav.tabs { display: none; }
+  article h2, article h3 { page-break-after: avoid; }
+  article table.md tr { page-break-inside: avoid; }
+  .signoff { page-break-inside: avoid; }
+}
+
+/* 只三列的表格：按 30/35/35 分，不然 24+26+26 只占 76% */
+
+/* 标题不许跟后面的表格分家 */
+article h2, article h3, article h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 打印：表格按内容排、行不被拉高 */
+article table.md {
+  table-layout: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+article table.md tr {
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/* 五列表格（概念榜）：板块/涨幅/成交额/主力/领涨股 */
+
+/* 列宽：只对"正好 N 列"的表格生效，别让规则串表 */
+article table.md:has(th:nth-child(3):last-child) th:nth-child(1) { width: 30%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(2) { width: 35%; }
+article table.md:has(th:nth-child(3):last-child) th:nth-child(3) { width: 35%; }
+
+article table.md:has(th:nth-child(4):last-child) th:nth-child(1) { width: 26%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(2) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(3) { width: 24%; }
+article table.md:has(th:nth-child(4):last-child) th:nth-child(4) { width: 26%; }
+
+article table.md:has(th:nth-child(5):last-child) th:nth-child(1) { width: 22%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(2) { width: 12%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(3) { width: 18%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(4) { width: 20%; }
+article table.md:has(th:nth-child(5):last-child) th:nth-child(5) { width: 28%; }
+
+article table.md:has(th:nth-child(6):last-child) th:nth-child(1) { width: 12%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(2) { width: 20%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(3) { width: 22%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(4) { width: 18%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(5) { width: 14%; }
+article table.md:has(th:nth-child(6):last-child) th:nth-child(6) { width: 14%; }
+
+article table.md:has(th:nth-child(8):last-child) th:nth-child(1) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(2) { width: 18%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(3) { width: 11%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(4) { width: 9%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(5) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(6) { width: 13%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(7) { width: 12%; }
+article table.md:has(th:nth-child(8):last-child) th:nth-child(8) { width: 13%; }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="organ">SYNE . 每日机理报告</div>
+    <div class="docno"><span></span><span></span></div>
+    <h1 class="doctitle">2027-01-02 每日机理报告</h1>
+    
+  </header>
+
+  
+
+  <main>
+  <article>
+<p>数据截至 2026-12-31 收盘（2027-01-02 为元旦假期，全部读数按上一交易日收盘口径）。所有数字当场取，取不到的进第七节缺口表，不估不编。</p>
+<h2>一、一句话结论</h2>
+<p>元旦休市，读数停在 12-31 收官：放量普涨、小盘领跑、红利收跌，沪深300 收 3985.80 站上 MA20（3971.92），但距 14000 亿量线还差 906.18 亿；01-04 先看中东开盘与量能，再看位置与高度。</p>
+<h2>二、今日读数表</h2>
+<table class="md"><thead><tr><th>指标</th><th>读数</th><th>分位/对比</th><th>来源</th></tr></thead><tbody>
+<tr><td>沪深300</td><td>3985.80（+0.89%）</td><td>上日 3950.52，+35.28 点；高 3991.66 低 3943.57；振幅 1.22%</td><td>腾讯行情</td></tr>
+<tr><td>上证指数</td><td>3610.97（+0.76%）</td><td>上日 3583.57，+27.40 点</td><td>腾讯行情</td></tr>
+<tr><td>深证成指</td><td>10497.77（+1.68%）</td><td>上日 10324.18，+173.59 点</td><td>腾讯行情</td></tr>
+<tr><td>创业板指</td><td>2227.20（+1.45%）</td><td>上日 2195.34，+31.86 点</td><td>腾讯行情</td></tr>
+<tr><td>科创50</td><td>1238.45（+1.69%）</td><td>上日 1217.91，+20.54 点</td><td>腾讯行情</td></tr>
+<tr><td>上证50</td><td>2817.38（+0.80%）</td><td>上日 2794.98，+22.40 点</td><td>腾讯行情</td></tr>
+<tr><td>中证500</td><td>6444.33（+2.11%）</td><td>上日 6311.39，+132.94 点</td><td>腾讯行情</td></tr>
+<tr><td>中证1000</td><td>6007.67（+2.18%）</td><td>上日 5879.39，+128.28 点；当日最强</td><td>腾讯行情</td></tr>
+<tr><td>中证红利</td><td>5639.17（−0.49%）</td><td>上日 5667.06，−27.89 点；唯一收跌</td><td>腾讯行情</td></tr>
+<tr><td>红利指数</td><td>3403.59（−0.78%）</td><td>上日 3430.28，−26.69 点</td><td>腾讯行情</td></tr>
+<tr><td>两市成交额</td><td>13093.82 亿</td><td>上证 6041.22 + 深证 7052.60 自算；距 14000 亿差 906.18 亿</td><td>腾讯行情自算</td></tr>
+<tr><td>上证成交额</td><td>6041.22 亿</td><td>上证换手 0.92%</td><td>腾讯行情</td></tr>
+<tr><td>深证成交额</td><td>7052.60 亿</td><td>深市多 1011.38 亿</td><td>腾讯行情</td></tr>
+<tr><td>沪深300 成交额</td><td>3847.90 亿</td><td>占两市 29.39%</td><td>腾讯行情</td></tr>
+<tr><td>沪深300 换手</td><td>0.56%</td><td>反推流通市值约 68.71 万亿</td><td>腾讯行情自算</td></tr>
+<tr><td>沪深300 MA5</td><td>3930.22</td><td>收盘高 1.41%</td><td>新浪日线自算</td></tr>
+<tr><td>沪深300 MA10</td><td>3944.48</td><td>收盘高 1.05%</td><td>新浪日线自算</td></tr>
+<tr><td>沪深300 MA20</td><td>3971.92</td><td>收盘高 0.35%</td><td>新浪日线自算</td></tr>
+<tr><td>沪深300 MA60</td><td>4037.67</td><td>收盘低 1.28%</td><td>新浪日线自算</td></tr>
+<tr><td>沪深300 RSI14</td><td>57.14</td><td>中性</td><td>新浪日线自算</td></tr>
+<tr><td>20 日波动（vol20）</td><td>9.06</td><td>技术块口径</td><td>新浪日线自算</td></tr>
+<tr><td>涨停家数</td><td>77</td><td>连板 7 家、最高 3 板、封单比 1.96</td><td>东财 push2ex 涨停池</td></tr>
+<tr><td>连板（≥2）</td><td>7</td><td>最高 3 板</td><td>东财涨停池</td></tr>
+<tr><td>最高板</td><td>3 板</td><td>—</td><td>东财涨停池</td></tr>
+<tr><td>最大封单/成交比</td><td>1.96</td><td>—</td><td>东财涨停池</td></tr>
+<tr><td>主力净额</td><td>+73.06 亿</td><td>占成交额 0.56%</td><td>fflow daykline</td></tr>
+<tr><td>超大单净额</td><td>+66.86 亿</td><td>—</td><td>fflow daykline</td></tr>
+<tr><td>大单净额</td><td>+6.20 亿</td><td>—</td><td>fflow daykline</td></tr>
+<tr><td>中单净额</td><td>−47.14 亿</td><td>—</td><td>fflow daykline</td></tr>
+<tr><td>小单净额</td><td>−25.92 亿</td><td>—</td><td>fflow daykline</td></tr>
+<tr><td>中国 10Y 国债</td><td>1.5641%</td><td>2Y 1.1021%；期限利差 0.4620pp</td><td>akshare bond_zh_us_yield_em</td></tr>
+<tr><td>美国 10Y 国债</td><td>5.21%</td><td>5Y 5.04%、2Y 4.98%</td><td>akshare bond_zh_us_yield_em</td></tr>
+<tr><td>中美 10Y 利差</td><td>−3.65pp</td><td>1.5641 − 5.21 自算</td><td>自算</td></tr>
+<tr><td>M2 同比（2026-11）</td><td>7.1%</td><td>余额 361.04 万亿，环比 +0.55%</td><td>akshare macro_china_money_supply_em</td></tr>
+<tr><td>M1 同比（2026-11）</td><td>4.2%</td><td>余额 117.67 万亿，环比 +0.67%</td><td>akshare</td></tr>
+<tr><td>M0 同比（2026-11）</td><td>10.1%</td><td>余额 15.13 万亿，环比 +0.87%</td><td>akshare</td></tr>
+<tr><td>M1−M2 剪刀差</td><td>−2.9pp</td><td>4.2 − 7.1 自算</td><td>自算</td></tr>
+<tr><td>节假日窗口</td><td>休市中（元旦）</td><td>01-01~01-03 休市，01-04 复牌；春节 02-05~02-13</td><td>holiday context</td></tr>
+<tr><td>外部条目</td><td>181 条</td><td>科技 15 / 海外 4 / 情绪 3 / 政策 1 / 其他 158</td><td>external 输入</td></tr>
+<tr><td>大宗商品涨跌≥2%</td><td>0 条</td><td>15 个主连全部缺行情</td><td>commodity watch</td></tr>
+</tbody></table>
+<p>把读数表横着看，有三组对照必须先说清。第一组，中证1000 的 +2.18% 对沪深300 的 +0.89%，超额 +1.29pp；中证500 的 +2.11% 对沪深300，超额 +1.22pp。两组都指向同一天钱在小盘。第二组，中证红利 −0.49% 对中证1000 +2.18%，差 2.67pp；红利指数 −0.78%，也在跌。防御端被卖、进攻端被买，这不是普涨，是换仓。第三组，沪深300 收盘 3985.80 相对 MA20 3971.92 高 0.35%、相对 MA60 4037.67 低 1.28%：位置在短多长空之间，处在一个还没有确认的区间里。这三组数决定了第三节、第四节和第六节里所有判断的方向：重心放在&quot;存量搬家&quot;，不能把 12-31 的 77 家涨停当成趋势的起点。</p>
+<p>还有一组对照发生在资金内部：超大单 +66.86 亿加是大单 +6.20 亿，合计 +73.06 亿；中单 −47.14 亿，小单 −25.92 亿。主力流入、散户流出——这天的上涨不是散户情绪推起来的，是被主动买盘托起来的；但主力加总只占成交额 0.56%，托得动一日，托不动一段。这个结构在第五节算&quot;要多少钱&quot;时还会再用一次。</p>
+<p>外部条目按平台摊开看：今天 external 输入 181 条，覆盖 10 个平台，情绪类 3 条、科技类 15 条、海外类 4 条、政策类 1 条，其余 158 条归入&quot;其他&quot;。淘股吧 12 条题材排名里，AI安全 涨停 11 家、涨 29 家、跌 0 家；网络安全 涨停 13、涨 45、跌 0；数据要素 涨停 11、涨 45、跌 0；云计算 涨停 10、涨 75、跌 3；数字政务 涨停 7、涨 62、跌 2；量子科技信息 涨停 7、涨 39、跌 2。这几组数字说明 12-31 那 77 家涨停的结构是走科技线的——AI安全与网络安全两份加起来 24 家涨停，占了 77 家的三成。科技线若在 01-04 退潮，涨停数会掉得比指数快；科技线若延续，77 家能守住。</p>
+<p>还要说明这组外部条目的一个边界：181 条里真正能对到 A 股板块的只有淘股吧那 12 条题材，其余平台的条目是在讲事件与话题，没法直接换算成涨停家数。热度主题里&quot;科技&quot;占 15 条、政策只有 1 条，说明当天市场的话题集中在技术线，政策面没有新的文件落地；这个分布本身是判断 01-04 高开有没有政策接力的一项依据。</p>
+<p>读数表的来源里要分清两种口径：指数价格、成交额、换手来自腾讯行情快照（12-31 收盘），MA 与 RSI 来自新浪日线重算，涨停池与主力资金来自东财推送，国债与货币供应来自 akshare 的日更与月更。腾讯与东财的成交额口径偶尔会有几亿的差异，今天用腾讯口径的沪 6041.22 亿加深 7052.60 亿得 13093.82 亿；沪深300 的成交额 3847.90 亿与换手 0.56% 用同一份快照字段，因此反推的流通市值 68.71 万亿也是这个口径下的估算值。这份报告里所有百分比涨跌都是收盘价对上日收盘价，不用盘中价。</p>
+<h2>三、机理链（三条，每条给箭头与瓶颈环）</h2>
+<p><strong>链一（地缘→油价→利率→估值）：美以袭击伊朗多处民用基础设施 → 伊朗称打击敌方设施、以军监测到从伊朗方向发射来的导弹 → 伊拉克、叙利亚相继关闭领空 24 小时 → 油价风险溢价上升 → 美国 10Y 5.21% 的通胀预期被强化 → 中美 10Y 利差 −3.65pp 压住国内长端 → 国内 10Y 1.5641% 在低位、估值弹性的来源只剩风险偏好 → 01-04 A 股要替这条链定价。</strong> 今天 15:25 的东财 7x24 快讯连续十条里有七条是美以与伊朗这一件事：领空关闭、航班暂停、使馆通告。14:56 到 15:25 的半小时里，信息从&quot;袭击&quot;升级到&quot;打击敌方设施、装备和舰船&quot;。韩国产业通商部 15:12 的表态是&quot;若油价大幅上涨，将考虑重新实施全国性燃油价格上限&quot;，这句话说明油价对这个区域经济体的通胀已经构成直接压力。</p>
+<p>这条链的传导要经过三道换算：冲突持续多久 → 油价升多少 → 美债通胀预期升多少。其中任何一环断掉，链条就停在原地。美债 10Y 已经站在 5.21% 的高位、2Y 4.98%，说明市场对美国通胀的定价本就不低，中东冲突要再推它一程，需要的是一个持续的油价上行，而不是一天的新闻。国内这边 10Y 只有 1.5641%、中美利差 −3.65pp，意味着外部利率一抬、内部估值就被压。<strong>卡在第一环</strong>：冲突从一次袭击变成持续数周的常态，还是两天后就被压下去，今天的数据回答不了。可观测指标：01-04 布伦特与 WTI 的开盘价、A 股石油与航空的日内涨跌；如果布伦特相对 12-31 收盘涨幅低于 2% 且 A 股低开后半小时内收回，这条链作废。</p>
+<p><strong>链二（存量搬家→小盘风格）：两市成交额 13093.82 亿、未到 14000 亿 → 主力净额 73.06 亿只占成交额 0.56% → 不是增量入场 → 资金只能在存量里换位置 → 中证1000（+2.18%）、中证500（+2.11%）跑赢沪深300（+0.89%）1.29pp 与 1.22pp → 中证红利 −0.49%、红利指数 −0.78%，防御端收跌 → 结论是筹码从红利端搬向小盘，不是总量放大。</strong> 12-31 的五档资金结构自己就给了证据：超大单 +66.86 亿、大单 +6.20 亿，中单 −47.14 亿、小单 −25.92 亿。大单净流入、小单净流出，说明这天的上涨是被主动买盘托起来的，而不是散户情绪推的；但主力加总的 73.06 亿，相对于 13093.82 亿的成交额只有 0.56%，撬不动 1.3 万亿的盘子去持续放量。</p>
+<p>放到两天的纬度看，这条链更像一次节前的仓位调整：12-31 是年末最后一个交易日，机构要做年末净值，把红利换成弹性更大的小盘，当天就能兑现；到了 01-04，这个理由消失，钱留不留得住要看盘面。<strong>卡在第三环</strong>：资金切到小盘之后，接盘的是趋势跟随的资金，还是一日游的游资，取决于次日竞价。可观测指标：01-04 中证1000 对沪深300 的超额是否连续第二日为正（12-31 为 +1.29pp）；红利指数是否继续收跌。如果 01-04 中证1000 跑输沪深300 且红利转正，这条链作废，改读成&quot;权重修复&quot;。</p>
+<p><strong>链三（涨停结构→情绪周期）：涨停 77 家、连板 7 家、最高 3 板、最大封单/成交比 1.96 → 首板约 70 家 → 情绪处在修复段而不是发酵段 → 高度卡在 3 板、空间受限于晋级率 → 01-04 要看连板数与最高板，决定修复能不能变成一段。</strong> 77 家涨停里连板只有 7 家，意味着至少 70 家是首板；首板多、高度低，是典型的&quot;修复日&quot;结构：赚钱效应回来了，但还没到有人敢接力上四板。封单/成交比 1.96 与收盘涨停池口径一致，不低也不高，说明封板资金也在收手，不愿意为连板付溢价。</p>
+<p>情绪周期看三样东西：涨停数、连板高度、封单强度。12-31 涨停 77 家给了第一项，连板 7 家与最高 3 板给了第二项，封单比 1.96 给了第三项。前两项组合起来是&quot;修复&quot;，第三项是&quot;封板资金已经开始退&quot;。三样合起来只能读到&quot;修复的第一天&quot;，读不到&quot;发酵&quot;——发酵需要连板家数成倍增加、高度至少到 4 板。<strong>卡在晋级环</strong>：首板能不能在次日成熟成连板，连板能不能把高度从 3 板推到 4 板。可观测指标：01-04 涨停是否 ≥60 家、连板是否 ≥7 家、最高板是否 ≥4 板；若最高板停在 3 板且连板掉到 5 家以下，修复段作废。</p>
+<h2>四、硬约束四道（每道给上限、用了多少、还剩多少）</h2>
+<p><strong>第一道 货币总量。</strong> 11 月 M2 同比 7.1%、M1 同比 4.2%、M0 同比 10.1%，M1−M2 剪刀差 −2.9pp。M2 余额 361.04 万亿，环比 +0.55%，按这个环比一个月的新增货币约 1.99 万亿；M1 余额 117.67 万亿，环比 +0.67%，M1 同比却从 10 月的 4.4% 落到 4.2%。<strong>上限是实体名义增速所对应的货币供给，用掉的量是 M2 的 7.1%；还剩多少没法直接算——今天取不到 GDP 与社融，进缺口表。</strong> 能确认的是剪刀差为负：货币总量在放，活期存款增速却没跟上，钱没有从定期变成企业可动用的活期。这一道约束的结论是总量不是瓶颈、结构才是——钱要到小盘股里，得先到企业的活期账上。M0 同比 10.1%、环比 +0.87%，是三项里最快的，说明流动性在现金端很充裕，但这部分钱没有变成活期存款，停在体外。要看到 M1 同比回到 5% 以上，才说明企业的钱开始动起来。可观测指标：下月 12 月货币数据里 M1 同比是否回升到 4.5% 以上。</p>
+<p><strong>第二道 资金价格。</strong> 中国 10Y 1.5641%、2Y 1.1021%、期限利差 0.4620pp；美国 10Y 5.21%、5Y 5.04%、2Y 4.98%；中美 10Y 利差 −3.65pp。<strong>上限不是名义利率的下限，而是利差不再走阔的那条线：美国 10Y 停在 5.21%，国内再降 10bp，利差就要从 −3.65pp 走到 −3.75pp，汇率与资本流动的压力把利率往下压死在 1.56% 附近。</strong> 按 1.50% 作为利差不再扩大的止损线，国内 10Y 还剩 0.0641pp 的下行空间；2Y 已经到 1.1021%，期限利差 0.4620pp 说明市场对&quot;再降息&quot;的定价已经有一半落地。这一道的用法是：不要指望靠利率下行再抬估值，估值只能靠盈利与情绪。10Y 与 2Y 的期限利差 0.4620pp 比上月略收，说明短端下得比长端快，曲线在变平；平曲线通常对应经济预期走弱，对应到 A 股就是盈利端不宜给高。</p>
+<p><strong>第三道 筹码。</strong> 两市成交额 13093.82 亿，沪深300 成交额 3847.90 亿、换手 0.56%，用成交额除换手反推流通市值约 68.71 万亿。<strong>要维持 12-31 这种放量普涨，量线得在 14000 亿以上（差额 906.18 亿、6.54% 的放大）；要再推沪深300 涨 1%，按流通市值算需 6871.10 亿净买入，是当日成交额的 52.5%——这是上界，实际做不到。</strong> 已用的筹码是 13093.82 亿的换手，剩下能靠的是中单与小单——而 12-31 这两档是净流出的（中单 −47.14 亿、小单 −25.92 亿）。这一道卡住的是高度：量不上去，指数就只能在 3971.92 到 4037.67 之间磨。上证换手 0.92%、深证换手 2.13%（来自行情快照字段），深市换手明显更高，也印证了热度在深市与小盘一侧。</p>
+<p><strong>第四道 制度。</strong> 涨跌停 10%（创业板/科创 20%）、T+1、连板高度存在&quot;异动&quot;监管；12-09 的口径是&quot;三板均值 +26.10%，三板以上进入监管视野&quot;。<strong>上限是高度：最高 3 板，再上一板就是 4 板（今天 77 家涨停里最高 3 板），只剩 1 板空间；用掉 3 板。</strong> 这一道还管着量化的节奏：T+1 让当天的买入不能当天卖，涨停板上的封单第二天才能兑现，所以连板数就是这座券商的&quot;仓位&quot;。</p>
+<h2>五、可行性（三问，每问给算式与结果）</h2>
+<p><strong>问一：要守住 3971.92（MA20），每天要多少钱？</strong> 算式：承接比例 × 成交额。按 5% 的承接比例，13093.82 亿 × 5% = 654.69 亿/日。12-31 主力净额 +73.06 亿，占这个数的 11.16%，缺口 581.63 亿。如果主力不给这个钱，就只剩中小单，12-31 中单 −47.14 亿、小单 −25.92 亿，方向还是反的。结论：守得住 MA20 靠的是缩量不跌，不是靠买盘托。</p>
+<p>这一问还可以反过来算：若主力每天能给 73.06 亿，能承接的量只占 0.56% 的成交额，不足以撑住 1.3 万亿的盘子；要靠 73.06 亿撑住 3971.92，意味着每天成交额掉到 1300 亿量级。现在 13093.82 亿的成交额与 73.06 亿的主力净额，中间差了一个数量级。<strong>这意味着&quot;守 MA20&quot;这件事在当前量能下是脆弱的，一旦缩量，MA20 会被快速击穿。</strong></p>
+<p><strong>问二：要推动沪深300 再涨 1% 要多少增量？</strong> 算式：流通市值 × 涨幅 ÷ 当日换手。流通市值 = 成交额 ÷ 换手 = 3847.90 ÷ 0.56% = 68.71 万亿；68.71 万亿 × 1% ÷ 0.56% = 1.23 万亿——这是把换手率当交易日周转率的粗算，换成净买入口径就是 6871.10 亿。以 12-31 的 13093.82 亿成交额，要拿出 6871.10 亿净买入意味着当日全部成交的一半都变成净买入，做不到。若按四分之一承接系数折半，也要 1717.78 亿的净买入，仍然超过当日主力的 73.06 亿二十多倍。</p>
+<p>这一问的用法是：不要再指望 1 个交易日里出现&quot;增量行情&quot;；能出现的是&quot;缩量修复&quot;。缩量修复对应的是存量博弈里的板块轮动，一天换一条线，不是指数级别的上涨。若 01-04 沪深300 要涨 1%，需要的是开盘半小时成交额 5000 亿以上、全天 1.4 万亿以上，再加主力净额 ≥300 亿——三个条件同时出现，概率不高。</p>
+<p><strong>问三：要改变预期需要多少时间？</strong> 算式：时滞 × 传导系数。12-31 一天之内沪深300 站上 MA20，说明第一道传导（价格→短期均线）时滞 1 日；但从&quot;站上&quot;到&quot;确认&quot;要连续 3 个交易日收盘在 3971.92 上方，时滞再给 2–3 日。若按每日 0.5% 的修复速度从 3985.80 走到 4037.67（MA60，+1.30%），需要约 3 个交易日。结论：最快 01-07 才能验证&quot;修复&quot;是不是一段行情。</p>
+<p>预期改变还有第二道时滞：从指数站上均线，到资金敢于追高，需要连续两天有赚钱效应（涨停数 ≥60 家、连板 ≥7 家）。12-31 是第一天，01-04 是第二天；两天都满足，才叫&quot;预期改变&quot;。如果 01-04 涨停退回 40 家以下，这一轮预期改变的时间要重新计时。</p>
+<h2>六、形状</h2>
+<table class="md"><thead><tr><th>项</th><th>值</th><th>依据</th></tr></thead><tbody>
+<tr><td>情绪位置</td><td>修复（metric.sentiment 缺口；按涨停 77、连板 7、最高 3 板、封单比 1.96 推）</td><td>12-31 涨停池</td></tr>
+<tr><td>仓位上限</td><td>40%（修复档）；节假日窗口「休市中（元旦）」：不加仓、不追高、仓位不越表</td><td>模板相位表 + holiday context</td></tr>
+<tr><td>持有期限</td><td>3–10 日</td><td>修复档查表；节后第一日观察</td></tr>
+<tr><td>止损位</td><td>3971.92（MA20）收盘破减半；3930.22（MA5）收盘破清</td><td>12-31 收盘站上 MA20 0.35%</td></tr>
+<tr><td>加仓位</td><td>4037.67（MA60）；且需两市成交 ≥14000 亿、涨停 ≥60 家</td><td>MA60 距现价 +1.30%</td></tr>
+</tbody></table>
+<h3>形状的三条解释</h3>
+<p>第一条，情绪位置写&quot;修复&quot;，按涨停 77 家、连板 7 家、最高 3 板、封单比 1.96 推；够不上&quot;发酵&quot;，因为发酵要求连板家数和高度同时打开，而最高只有 3 板；也还没到&quot;退潮&quot;，因为涨停还有 77 家。今天 metric.sentiment 没有可取到的值，这个相位是由涨停池数据推出来的，写在缺口栏。</p>
+<p>第二条，仓位上限 40% 是模板修复档查表值，不是看好；叠加节假日窗口&quot;休市中（元旦）&quot;，01-01 至 01-03 休市、01-04 复牌，窗口口径不加仓、不追高、仓位不越表。这个窗口本身不构成卖出信号。</p>
+<p>第三条，止损位取 3971.92（MA20），因为 12-31 收盘只高 0.35%，位置近、好验证；3930.22（MA5）是短线最后的锚。加仓位 4037.67（MA60）要求成交 ≥14000 亿、涨停 ≥60 家，缺一不可；且 01-04 开盘会跳过这些价位，先按开盘价修正再谈。加仓的条件写得比仓位上限更严，是因为量能缺口 906.18 亿没有补上之前，任何&quot;修复&quot;都只是缩量里的反弹。止损位写两条线，是因为 01-04 可能跳空：跳空低开时以开盘价先算一次，若开盘价已在 3971.92 下方，按减半执行；若开盘价低于 3930.22，直接按清仓处理，不去等收盘确认。</p>
+<h2>七、缺口表（≥5 行）</h2>
+<table class="md"><thead><tr><th>缺口</th><th>为什么重要</th><th>怎么补</th></tr></thead><tbody>
+<tr><td>指数历史 push2 ulist 失败（今日 index.track 无产物）</td><td>指数 MA/RSI 是判断位置的全部底数</td><td>用新浪日线自算补（读数表已标&quot;新浪日线自算&quot;）</td></tr>
+<tr><td>涨跌家数（涨/跌/平）缺失（push2ex getTopicZDFenBu 不可用）</td><td>不能确认 77 家涨停之外的市场宽度</td><td>用涨停 77/连板 7 替代情绪口径，进缺口</td></tr>
+<tr><td>两市成交额 push2 失败</td><td>量线 14000 亿是加仓的第一条件</td><td>用腾讯行情沪 6041.22 + 深 7052.60 自算 13093.82 亿</td></tr>
+<tr><td>主力/超大单只有日级（fflow daykline）</td><td>盘中承接强度无法称量</td><td>01-04 盘中用同接口取分时</td></tr>
+<tr><td>行业资金流（sector_in/sector_out）为空</td><td>12-31 资金去了哪条线缺直接证据</td><td>用涨停池题材统计（AI安全 涨停 11、网络安全 13）替代</td></tr>
+<tr><td>债券源 None（债券日跑失败）</td><td>10Y/2Y 与中美利差是第二道硬约束</td><td>用 akshare bond_zh_us_yield_em 补 12-31 数据</td></tr>
+<tr><td>大宗商品 15 个主连全部无行情（东财期货 RemoteDisconnected）</td><td>中东冲突到油价的传导无法核验</td><td>01-04 开盘前用外盘或期货接口补</td></tr>
+<tr><td>外部条目 181 条，明细只落 12 条（tgb）</td><td>热度主题只覆盖淘股吧一侧</td><td>用 7x24 快讯与东财榜单补</td></tr>
+<tr><td>估值（PE/PB）、融资余额、社融存量缺失</td><td>三道硬约束的&quot;上限&quot;没法完整算</td><td>用 akshare 估值与两融接口补</td></tr>
+<tr><td>中东冲突只有 7x24 十条快讯，没有油价与全文</td><td>链一的第一环要油价数据</td><td>01-04 开盘前查外盘与原油期货</td></tr>
+</tbody></table>
+<h2>八、我可能错在哪（≥5 条）</h2>
+<ol>
+<li>数据：涨停 77 家、连板 7 家、最高 3 板取自东财涨停池，但涨跌家数缺失，77 家之外的市场宽度不知道；这个&quot;修复&quot;可能比实际更暖。</li>
+<li>数据：成交额是腾讯口径（沪 6041.22 + 深 7052.60），沪深300 的 3847.90 亿来自同一口径，占两市 29.39% 按自算得出；东财口径可能略有差异。</li>
+<li>模型：情绪相位用涨停 77、连板 7、封单比 1.96 推成&quot;修复&quot;，metric.sentiment 当天取不到；换一套相位口径可能落到别的档。</li>
+<li>模型：MA20 3971.92 是静态均线，01-04 若跳空低开，价格开盘就在它下方，止损位当天即触发；今天写下的&quot;站上 0.35%&quot;会被跳空作废。</li>
+<li>视角：只看了 A 股 12-31 收盘数据；美以袭击伊朗的 7x24 快讯发生在 01-02 下午，01-04 开盘要补这个过程，报告里的&quot;修复&quot;未经盘面检验。</li>
+<li>数据：大宗商品 15 个主连全部无行情，油价与金价没核，链一的传导无法用数据验证。</li>
+<li>视角：中证红利 −0.49% 可能只是年末最后一日调仓的一次性现象，不能当作风向标；用它反推&quot;风格切换&quot;有过度解读之嫌。</li>
+<li>模型：流通市值 68.71 万亿由成交额除换手反推，是估算值；若真实流通市值偏低，第五节&quot;推涨 1%&quot;所需的金额也会被低估。</li>
+<li>数据：港股与美股的 12-31 收盘没有取，12-31 晚上的美股下跌与 01-02 的中东消息叠加起来的冲击，这里只算了一半。</li>
+</ol>
+<h2>九、明日要核的数（≤5 条可执行）</h2>
+<ol>
+<li>01-04 开盘 30 分钟两市成交额是否 ≥14000 亿（12-31 为 13093.82 亿，差 906.18 亿）；不达量，涨停 77 家与普涨就只是节前调仓。</li>
+<li>沪深300 收盘是否守 3971.92（MA20）；收盘跌破则&quot;修复&quot;作废，减半止损；若同时破 3930.22（MA5）则清。</li>
+<li>涨停是否 ≥60 家、连板是否 ≥7 家、最高板是否到 4 板；最高板停在 3 板且连板 &lt;5 家，修复段作废。</li>
+<li>中证1000 对沪深300 的日超额是否连续第二日为正（12-31 为 +1.29pp）；连续为正才认&quot;小盘是主线&quot;。</li>
+<li>美以冲突后 01-04 开盘：布伦特与 WTI 相对 12-31 的涨跌、沪深300 是否低开；低开且 30 分钟成交额 &lt;12000 亿，止损位上移一格执行。</li>
+</ol>
+<p>节假日窗口：休市中（元旦），01-01~01-03 休市，01-04 复牌；春节 02-05~02-13，距今天 34 天。窗口口径不加仓、不追高、仓位不越表，不构成卖出信号，也不改变第六节写下的仓位上限。</p>
+<h3>01-04 的三种情形</h3>
+<p>情形一（修复延续）：01-04 开盘 30 分钟成交额 ≥14000 亿、涨停 ≥60 家、沪深300 收在 3971.92 上方——修复从一天变成一段，仓位按 40% 上限执行。</p>
+<p>情形二（一日游）：开盘 30 分钟成交额掉到 10000 亿下方、涨停跌到 40 家以下、沪深300 跌回 3971.92 下方——12-31 的普涨只是节前调仓，修复作废，仓位压回中性档。</p>
+<p>情形三（外部冲击）：中东冲突推升油价与美债利率，沪深300 低开且不能回补 3971.92——地缘风险定价压过修复，本报告的&quot;修复&quot;作废，按第四道与第六节的止损执行，等量能重新站到 14000 亿再说。</p>
+<h3>01-04 盘中的观察顺序</h3>
+<p>开盘前先看外盘：布伦特与 WTI 的夜盘涨跌、美债 10Y 是否还在 5.21% 上方。如果油价跳涨而美股走弱，A 股早盘的低开会被放大；如果油价冲高回落，地缘消息就只是噪音。这一步只看两个数，不做判断。</p>
+<p>9:15 到 9:25 的集合竞价看两件事：沪深300 的竞价价格相对 3971.92 的位置，以及竞价量。竞价若开在 3971.92 下方，说明市场先把止损位打到；这时不要去猜它能不能回补，等开盘半小时的成交额出来。</p>
+<p>9:30 到 10:00 看开盘 30 分钟的成交额与涨停数。这两个数决定了当天是&quot;修复延续&quot;还是&quot;一日游&quot;：成交额 14000 亿以上、涨停 60 家以上，才配得上第一节里写的修复；成交额掉到 10000 亿以下、涨停 40 家以下，就按情形二处理。半小时的成交额可以按全天的三分之一粗算，所以看半小时就能大致知道全天量能。</p>
+<p>10:00 到 11:30 看中证1000 与沪深300 的走势差。如果中证1000 的涨幅持续高于沪深300 一个百分点以上，说明 12-31 的小盘主线还在；如果中证1000 走平甚至转负、而沪深300 靠银行与红利撑住，那就是情形三里的&quot;权重修复&quot;，要把本报告的判断反过来读。</p>
+<p>14:30 之后看最高板与连板数。尾盘封板的强度决定次日的高度：如果最高板从 3 板掉到 2 板、连板数掉到 5 家以下，说明晋级环断了，修复段到此为止；如果最高板上了 4 板、连板数站稳 7 家以上，修复段可以从一天变成一段。</p>
+<p>收盘后按第十节复算一遍，把读数表里的每个数复核一次：成交额是否真的到了 14000 亿、涨停数是否与涨停池一致、沪深300 是否在 3971.92 上方。这四个数核对完，才写当天的核账，不提前下结论。</p>
+<h2>十、复算命令</h2>
+<div class="codeblock"><pre><code>cd trading &amp;&amp; ../.venv/Scripts/python.exe dev/tools/report/verify.py 2027-01-02
+curl -s &quot;http://qt.gtimg.cn/q=sh000300,sh000001,sz399001,sz399006,sh000688,sh000016,sh000905,sh000852,sh000922,sh000015&quot; | iconv -f gbk -t utf-8
+python -c &quot;import akshare as ak; print(ak.bond_zh_us_yield_em().tail(1).to_string()); print(ak.macro_china_money_supply_em().head(1).to_string())&quot;
+node agent/tools/news/em.mjs fast --names
+python -m trading.src.lifecycle.tasks.cli run report.daily --date 2027-01-02</code></pre></div>
+  </article>
+  </main>
+
+  <div class="signoff">
+    <span>SYNE 每日机理报告编辑组</span>
+    <span class="sign-date">二〇二七年一月二日</span>
+  </div>
+
+  <footer class="colophon">
+    <p>本页由 tools/report/gongwen 生成;正文一字未改,只做排版.</p>
+  </footer>
+</div>
+</body>
+</html>
